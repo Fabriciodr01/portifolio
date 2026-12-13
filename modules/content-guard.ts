@@ -8,7 +8,6 @@ import { schemas } from '../shared/content-schemas'
 /**
  * Validates every YAML file in content/ against the same zod schemas Nuxt Content uses,
  * and stops the build with a readable message if one is invalid — no half-rendered cards.
- * Also exposes which résumé PDFs exist so the header never links to a missing file.
  */
 export default defineNuxtModule({
   meta: { name: 'content-guard' },
@@ -55,14 +54,5 @@ export default defineNuxtModule({
     if (errors.length) {
       throw new Error(`Invalid content, build stopped:\n  ${errors.join('\n  ')}`)
     }
-
-    const publicDir = join(root, 'public')
-    const profile = parse(readFileSync(join(contentDir, 'profile.yml'), 'utf8')) as {
-      resume: Record<string, string>
-    }
-    const available = { 'en-US': false, 'pt-BR': false } as Record<'en-US' | 'pt-BR', boolean>
-    for (const [locale, p] of Object.entries(profile.resume))
-      available[locale as 'en-US' | 'pt-BR'] = existsSync(join(publicDir, p))
-    nuxt.options.runtimeConfig.public.resumeAvailable = available
   },
 })

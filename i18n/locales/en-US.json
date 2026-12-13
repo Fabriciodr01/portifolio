@@ -19,10 +19,6 @@
     "certificates": "Certificates",
     "contact": "Contact"
   },
-  "header": {
-    "resume": "Résumé",
-    "resumeAria": "Download résumé (PDF, English)"
-  },
   "theme": {
     "label": "Color theme",
     "system": "System",

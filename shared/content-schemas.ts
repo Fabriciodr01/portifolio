@@ -18,7 +18,6 @@ export const schemas = {
       linkedin: z.string().url(),
       github: z.string().url(),
     }),
-    resume: z.object({ 'en-US': z.string(), 'pt-BR': z.string() }),
     languages: z.array(z.object({ name: l10n, level: l10n })),
   }),
   services: z.object({

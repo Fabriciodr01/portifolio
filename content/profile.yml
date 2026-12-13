@@ -15,8 +15,6 @@ openToRemote: true
 kpis:
   - value: −40%
     label: { en-US: Load time on production app, pt-BR: Tempo de carregamento no app em produção }
-  - value: 22 MB → 168 KB
-    label: { en-US: 3D asset cut by a custom pipeline, pt-BR: Asset 3D reduzido por pipeline próprio }
   - value: 2 mo
     label: { en-US: From support to Core Engineering, pt-BR: Do suporte ao time de Core Engineering }
   - value: 40+
@@ -25,9 +23,6 @@ contact:
   email: fabriciodr01@gmail.com
   linkedin: https://www.linkedin.com/in/fabriciodr01
   github: https://github.com/Fabriciodr01
-resume:
-  en-US: /resume/Fabricio_Dias_da_Rosa_Resume_EN.pdf
-  pt-BR: /resume/Fabricio_Dias_da_Rosa_Resume_PT.pdf
 languages:
   - name: { en-US: Portuguese, pt-BR: Português }
     level: { en-US: Native, pt-BR: Nativo }

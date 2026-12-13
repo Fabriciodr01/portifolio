@@ -2,10 +2,7 @@
 import { SECTION_IDS } from '~/utils/sections'
 
 const { t } = useI18n()
-const { locale: lang } = useLocalized()
 const { data: profile } = await useProfile()
-const config = useRuntimeConfig()
-const publicPath = usePublicPath()
 
 const navIds = SECTION_IDS.filter((id) => id !== 'hero')
 const active = useSectionObserver(SECTION_IDS)
@@ -24,13 +21,6 @@ onMounted(() => {
   onScroll()
   window.addEventListener('scroll', onScroll, { passive: true })
   onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
-})
-
-const resumeHref = computed(() => {
-  const loc = lang.value
-  const available = (config.public.resumeAvailable as Record<string, boolean> | undefined)?.[loc]
-  const path = profile.value?.resume[loc]
-  return available && path ? publicPath(path) : null
 })
 </script>
 
@@ -73,18 +63,6 @@ const resumeHref = computed(() => {
       <div class="flex items-center gap-1">
         <LayoutLangSwitch />
         <LayoutThemeToggle />
-        <UiButton
-          v-if="resumeHref"
-          :href="resumeHref"
-          size="sm"
-          variant="secondary"
-          class="ml-2 hidden sm:inline-flex"
-          :aria-label="t('header.resumeAria')"
-          download
-        >
-          <Icon name="lucide:file-down" class="size-4" aria-hidden="true" />
-          {{ t('header.resume') }}
-        </UiButton>
 
         <button
           ref="menuButton"
@@ -102,7 +80,6 @@ const resumeHref = computed(() => {
           v-model:open="menuOpen"
           :nav-ids="navIds"
           :active="active"
-          :resume-href="resumeHref"
           @closed="menuButton?.focus()"
         />
       </div>

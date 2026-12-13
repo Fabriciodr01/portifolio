@@ -19,10 +19,6 @@
     "certificates": "Certificados",
     "contact": "Contato"
   },
-  "header": {
-    "resume": "Currículo",
-    "resumeAria": "Baixar currículo (PDF, português)"
-  },
   "theme": {
     "label": "Tema de cores",
     "system": "Sistema",

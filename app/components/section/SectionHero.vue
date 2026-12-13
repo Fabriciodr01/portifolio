@@ -1,9 +1,13 @@
 <script setup lang="ts">
 import type { ProfileCollectionItem } from '@nuxt/content'
 
-defineProps<{ profile: ProfileCollectionItem }>()
+const props = defineProps<{ profile: ProfileCollectionItem }>()
 const { t } = useI18n()
 const l = useLocalized()
+// Avoid an empty cell: 3 tiles sit in one row, 2 or 4 in a 2-column grid (4 across on large screens).
+const kpiGrid = computed(() =>
+  props.profile.kpis.length % 3 === 0 ? 'sm:grid-cols-3' : 'grid-cols-2 lg:grid-cols-4',
+)
 </script>
 
 <template>
@@ -37,7 +41,8 @@ const l = useLocalized()
 
       <h2 class="sr-only">{{ t('hero.kpiLabel') }}</h2>
       <dl
-        class="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-md border border-border bg-border lg:grid-cols-4"
+        class="mt-14 grid gap-px overflow-hidden rounded-md border border-border bg-border"
+        :class="kpiGrid"
       >
         <UiKpiTile v-for="kpi in profile.kpis" :key="kpi.value" :value="kpi.value" :label="l.t(kpi.label)" />
       </dl>

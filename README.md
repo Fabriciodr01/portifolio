@@ -15,19 +15,18 @@ pnpm lint && pnpm typecheck && pnpm test && pnpm test:e2e
 
 ## Edit content
 
-All résumé content lives in `content/*.yml` (both languages side by side). UI labels live in
+All CV content lives in `content/*.yml` (both languages side by side). UI labels live in
 `i18n/locales/*.json`. A file that doesn't match its schema stops the build with a message naming the field.
 
-| What                                            | Where                                                             |
-| ----------------------------------------------- | ----------------------------------------------------------------- |
-| Name, headline, KPIs, contact, languages        | `content/profile.yml`                                             |
-| "What I do" cards                               | `content/services.yml`                                            |
-| Jobs                                            | `content/experience.yml`                                          |
-| Projects (max 3; `planned` shows "Coming soon") | `content/projects.yml`                                            |
-| Skills                                          | `content/skills.yml`                                              |
-| Education                                       | `content/education.yml`                                           |
-| Certificates (one file each)                    | `content/certificates/` — run `pnpm cert:new`                     |
-| Résumé PDFs                                     | `public/resume/` (the header button appears once the file exists) |
+| What                                            | Where                                         |
+| ----------------------------------------------- | --------------------------------------------- |
+| Name, headline, KPIs, contact, languages        | `content/profile.yml`                         |
+| "What I do" cards                               | `content/services.yml`                        |
+| Jobs                                            | `content/experience.yml`                      |
+| Projects (max 3; `planned` shows "Coming soon") | `content/projects.yml`                        |
+| Skills                                          | `content/skills.yml`                          |
+| Education                                       | `content/education.yml`                       |
+| Certificates (one file each)                    | `content/certificates/` — run `pnpm cert:new` |
 
 ## Deploy
 

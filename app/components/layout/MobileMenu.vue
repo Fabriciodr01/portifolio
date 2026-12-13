@@ -2,7 +2,7 @@
 import { DialogClose, DialogContent, DialogOverlay, DialogPortal, DialogRoot, DialogTitle } from 'reka-ui'
 
 // Loaded lazily on first open (see AppHeader), keeping Reka's dialog code out of the entry bundle.
-defineProps<{ navIds: readonly string[]; active: string; resumeHref: string | null }>()
+defineProps<{ navIds: readonly string[]; active: string }>()
 const open = defineModel<boolean>('open', { required: true })
 const emit = defineEmits<{ closed: [] }>()
 const { t } = useI18n()
@@ -45,16 +45,6 @@ function onCloseAutoFocus(e: Event) {
             </li>
           </ul>
         </nav>
-        <UiButton
-          v-if="resumeHref"
-          :href="resumeHref"
-          variant="secondary"
-          :aria-label="t('header.resumeAria')"
-          download
-        >
-          <Icon name="lucide:file-down" class="size-4" aria-hidden="true" />
-          {{ t('header.resume') }}
-        </UiButton>
       </DialogContent>
     </DialogPortal>
   </DialogRoot>

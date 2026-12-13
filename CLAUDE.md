@@ -3,7 +3,8 @@
 Personal portfolio for **Fabricio Dias da Rosa**, Software Engineer (Vue · TypeScript · NestJS).
 One-page site. Corporate-tech minimalism (think SAP Fiori / Dell design system): calm, structured, data-forward.
 
-Sources of truth for all content: the résumé (PDF) and LinkedIn. **Never invent** roles, dates, metrics,
+Sources of truth for all content: the résumé (PDF) and LinkedIn. The résumé is a **reference only**: the site never
+offers it for download or links to it. **Never invent** roles, dates, metrics,
 projects, certificates or quotes. If something is missing, leave a `TODO(content)` and ask.
 
 ---
@@ -67,7 +68,6 @@ i18n/locales/ en-US.json pt-BR.json   # UI strings only (nav, labels, buttons) �
 server/api/github/[repo].get.ts       # build-time GitHub stats, prerendered
 scripts/new-certificate.mjs
 content.config.ts
-public/resume/ Fabricio_Dias_da_Rosa_Resume_EN.pdf  Fabricio_Dias_da_Rosa_Resume_PT.pdf
 ```
 
 ## 4. Page map (top → bottom)
@@ -76,8 +76,8 @@ No testimonials section. Each section has an `id` for anchors and a mono label l
 
 | # | Section | Component pattern | Content |
 |---|---|---|---|
-| — | Header | Sticky bar, shrinks on scroll, active-section highlight | Nav · PT/EN switch · theme toggle · résumé PDF (per locale) |
-| 01 | Hero | Headline + **KPI tile strip** | "Software Engineer — Vue · TypeScript · NestJS". KPIs: −40% load time · 22 MB → 168 KB · promoted to Core Engineering in 2 months · 40+ students taught |
+| — | Header | Sticky bar, shrinks on scroll, active-section highlight | Nav · PT/EN switch · theme toggle (no résumé download) |
+| 01 | Hero | Headline + **KPI tile strip** | "Software Engineer — Vue · TypeScript · NestJS". KPIs: −40% load time · promoted to Core Engineering in 2 months · 40+ students taught |
 | 02 | What I do | **2×2 cards** | Front-end & mobile · APIs & GraphQL · Testing & CI/CD · Game dev |
 | 03 | Experience | **Vertical timeline** + accordion rows per role | Minha Visita (Software Engineer; Technical Support & Systems Analyst) · Happy (Instructor) |
 | 04 | Projects | **Carousel**, 3 slots | Timeways API + 2 `planned` slots (see §7) |
@@ -140,6 +140,17 @@ A bad file must **fail the build** with a clear message — never render half a 
 `pnpm cert:new` (`scripts/new-certificate.mjs`) asks for name, issuer and date, then writes a file from the template.
 
 Seed: Ultimate C# Masterclass (Udemy). The rest come from LinkedIn — `TODO(content)`.
+
+### Adding certificates with Claude
+
+LinkedIn pages need a login, so Claude cannot read them. Instead the user pastes what they have (text copied from
+LinkedIn → Licenses & certifications, a screenshot of the certificate, or a verify link they share). Then Claude:
+
+1. Writes **one file per certificate** in `content/certificates/`, named `YYYY-MM-issuer-short-name.yml` from §6.
+2. Copies `name`, `issuer`, `issued`, `expires`, `credentialId` and `url` **exactly as given**. An optional field that wasn't
+   given is left out. If `issued` (month and year) is missing, Claude asks rather than guessing.
+3. Adds `skills` only from skills listed on the certificate or named by the user. `featured` stays `false` unless asked.
+4. Runs `pnpm test` (validates every certificate against the schema and the file-name rule), then reports the files added.
 
 ## 7. Projects — 3 slots
 
