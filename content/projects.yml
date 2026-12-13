@@ -1,0 +1,27 @@
+# Max 3 items. To publish a planned slot: set status: live and fill in repo, title, summary, stack, highlights.
+items:
+  - slug: timeways-api
+    status: live
+    repo: Fabriciodr01/timeways-api
+    title: Timeways API
+    summary:
+      en-US: Calendar and event management REST API in a layered ASP.NET Core architecture (Api, Application, Domain, Infrastructure).
+      pt-BR: API REST de calendário e eventos em arquitetura em camadas com ASP.NET Core (Api, Application, Domain, Infrastructure).
+    stack: [C#, ASP.NET Core, EF Core, PostgreSQL, JWT, xUnit, Testcontainers, Docker]
+    highlights:
+      en-US:
+        - 8 JWT-secured endpoints
+        - FluentValidation and global exception handling
+        - Unit + integration tests (xUnit, Testcontainers)
+        - Docker Compose for local runs
+        - GitHub Actions CI
+      pt-BR:
+        - 8 endpoints protegidos por JWT
+        - FluentValidation e tratamento global de exceções
+        - Testes unitários + de integração (xUnit, Testcontainers)
+        - Docker Compose para rodar localmente
+        - CI com GitHub Actions
+  - slug: slot-2
+    status: planned
+  - slug: slot-3
+    status: planned

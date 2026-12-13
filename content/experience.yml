@@ -1,0 +1,59 @@
+companies:
+  - company: Minha Visita
+    location: { en-US: 'Novo Hamburgo, RS · Hybrid', pt-BR: 'Novo Hamburgo, RS · Híbrido' }
+    roles:
+      - title: { en-US: Software Engineer, pt-BR: Engenheiro de Software }
+        start: 2024-11
+        end: 2026-07
+        summary:
+          en-US: Cloud SaaS for field teams — web and hybrid mobile.
+          pt-BR: SaaS em nuvem para equipes de campo — web e mobile híbrido.
+        highlights:
+          en-US:
+            - Built Vue 3 + Quasar + Capacitor apps with GPS, camera, push notifications, background tasks and offline-first sync.
+            - Shipped releases to the App Store and Google Play.
+            - Migrated PHP REST endpoints to NestJS + GraphQL and built an internal tool for typed GraphQL fragments.
+            - Co-designed the GraphQL schema with the back-end team.
+            - Built an Outlook-style recurrence scheduler, localized in 3 languages.
+            - Gated deploys on Cypress E2E suites in CD, alongside Jest unit tests.
+            - Cut load time by 40%.
+            - Resolved dozens of production incidents.
+            - Promoted to Core Engineering within 2 months.
+          pt-BR:
+            - Desenvolvi apps em Vue 3 + Quasar + Capacitor com GPS, câmera, push, tarefas em segundo plano e sincronização offline-first.
+            - Publiquei versões na App Store e no Google Play.
+            - Migrei endpoints REST em PHP para NestJS + GraphQL e criei uma ferramenta interna de fragments GraphQL tipados.
+            - Co-desenhei o schema GraphQL com o time de back-end.
+            - Construí um agendador de recorrência estilo Outlook, traduzido em 3 idiomas.
+            - Coloquei suítes E2E em Cypress como gate no CD, junto com testes unitários em Jest.
+            - Reduzi o tempo de carregamento em 40%.
+            - Resolvi dezenas de incidentes em produção.
+            - Promovido para Core Engineering em 2 meses.
+        stack: [Vue 3, TypeScript, Quasar, Capacitor, NestJS, GraphQL, Cypress, Jest]
+      - title: { en-US: Technical Support & Systems Analyst, pt-BR: Suporte Técnico & Analista de Sistemas }
+        start: 2024-09
+        end: 2024-11
+        highlights:
+          en-US:
+            - Traced production bugs to their root cause with SQL and application telemetry.
+            - Triaged and patched critical issues alongside senior developers.
+          pt-BR:
+            - Rastreei bugs de produção até a causa raiz com SQL e telemetria da aplicação.
+            - Fiz triagem e correção de problemas críticos junto com desenvolvedores seniores.
+        stack: [SQL]
+  - company: Happy
+    location: { en-US: 'Porto Alegre, RS', pt-BR: 'Porto Alegre, RS' }
+    roles:
+      - title:
+          en-US: Computer Science & Game Development Instructor
+          pt-BR: Instrutor de Ciência da Computação & Desenvolvimento de Jogos
+        start: 2023-02
+        end: 2024-08
+        highlights:
+          en-US:
+            - Taught programming fundamentals, logic and object-oriented design to 40+ students.
+            - Guided hands-on 2D and 3D game projects from first idea to finished build.
+          pt-BR:
+            - Ensinei fundamentos de programação, lógica e orientação a objetos para mais de 40 alunos.
+            - Orientei projetos práticos de jogos 2D e 3D da primeira ideia ao build final.
+        stack: [Unity, C#, GameMaker]

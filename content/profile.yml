@@ -1,0 +1,35 @@
+name: Fabricio Dias da Rosa
+roleLine: Vue · TypeScript · NestJS
+headline:
+  en-US: Software Engineer
+  pt-BR: Engenheiro de Software
+location: São Leopoldo, RS · Brazil
+summary:
+  en-US: >-
+    I build web and mobile products end to end: Vue 3 front ends shipped to the App Store and Google Play,
+    NestJS + GraphQL APIs behind them, and the tests and pipelines that keep releases boring.
+  pt-BR: >-
+    Construo produtos web e mobile de ponta a ponta: front-ends em Vue 3 publicados na App Store e no Google Play,
+    APIs NestJS + GraphQL por trás deles, e os testes e pipelines que deixam cada release sem sustos.
+openToRemote: true
+kpis:
+  - value: −40%
+    label: { en-US: Load time on production app, pt-BR: Tempo de carregamento no app em produção }
+  - value: 22 MB → 168 KB
+    label: { en-US: 3D asset cut by a custom pipeline, pt-BR: Asset 3D reduzido por pipeline próprio }
+  - value: 2 mo
+    label: { en-US: From support to Core Engineering, pt-BR: Do suporte ao time de Core Engineering }
+  - value: 40+
+    label: { en-US: Students taught to code, pt-BR: Alunos ensinados a programar }
+contact:
+  email: fabriciodr01@gmail.com
+  linkedin: https://www.linkedin.com/in/fabriciodr01
+  github: https://github.com/Fabriciodr01
+resume:
+  en-US: /resume/Fabricio_Dias_da_Rosa_Resume_EN.pdf
+  pt-BR: /resume/Fabricio_Dias_da_Rosa_Resume_PT.pdf
+languages:
+  - name: { en-US: Portuguese, pt-BR: Português }
+    level: { en-US: Native, pt-BR: Nativo }
+  - name: { en-US: English, pt-BR: Inglês }
+    level: { en-US: C1 · Advanced, pt-BR: C1 · Avançado }

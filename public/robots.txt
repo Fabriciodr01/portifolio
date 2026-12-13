@@ -1,4 +1,2 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://fabriciodr01.github.io/portifolio/sitemap.xml

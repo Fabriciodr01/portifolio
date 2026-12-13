@@ -1,0 +1,41 @@
+/* Single source of truth for theme values. Components use Tailwind utilities mapped in main.css @theme. */
+:root {
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --surface-2: #f0f1f3;
+  --border: #e4e6ea;
+  --border-strong: #c9cdd4;
+  --text: #14171c;
+  --text-muted: #5b6270;
+  --accent: #0070f2; /* TBD: SAP-style placeholder */
+  --accent-contrast: #ffffff;
+  --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
+  --footer-bg: #14171c;
+  --footer-text: #eceef1;
+  --footer-muted: #9aa1ad;
+  --grid-line: color-mix(in srgb, var(--text) 6%, transparent);
+  --shadow: 0 1px 2px rgb(20 23 28 / 0.04), 0 4px 16px rgb(20 23 28 / 0.06);
+  --radius: 6px;
+  --radius-sm: 4px;
+  --header-h: 64px;
+  --header-h-compact: 52px;
+}
+
+.dark {
+  --bg: #0b0d10;
+  --surface: #14171c;
+  --surface-2: #1b1f25;
+  --border: #262a31;
+  --border-strong: #363b44;
+  --text: #eceef1;
+  --text-muted: #9aa1ad;
+  --accent: #3b8eff; /* TBD */
+  --accent-contrast: #0b0d10;
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
+  --footer-bg: #070809;
+  --footer-text: #eceef1;
+  --footer-muted: #9aa1ad;
+  --grid-line: color-mix(in srgb, var(--text) 5%, transparent);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px rgb(0 0 0 / 0.25);
+  color-scheme: dark;
+}

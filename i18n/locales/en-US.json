@@ -1,0 +1,102 @@
+{
+  "meta": {
+    "title": "Fabricio Dias da Rosa — Software Engineer",
+    "description": "Software Engineer building Vue, TypeScript and NestJS products for web and mobile. Based in Brazil, open to remote."
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "mainNav": "Main navigation",
+    "footerNav": "Footer navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "nav": {
+    "hero": "Home",
+    "services": "What I do",
+    "experience": "Experience",
+    "projects": "Projects",
+    "skills": "Skills",
+    "certificates": "Certificates",
+    "contact": "Contact"
+  },
+  "header": {
+    "resume": "Résumé",
+    "resumeAria": "Download résumé (PDF, English)"
+  },
+  "theme": {
+    "label": "Color theme",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "lang": {
+    "label": "Language",
+    "switchTo": "Mudar para português"
+  },
+  "hero": {
+    "eyebrow": "Portfolio",
+    "kpiLabel": "Key results",
+    "ctaContact": "Get in touch",
+    "ctaWork": "See experience"
+  },
+  "sections": {
+    "services": "What I do.",
+    "experience": "Experience.",
+    "projects": "Projects.",
+    "skills": "Skills.",
+    "certificates": "Certificates & education.",
+    "contact": "Let's build something."
+  },
+  "experience": {
+    "present": "Present",
+    "showDetails": "Show details",
+    "years": "{n} yr | {n} yrs",
+    "months": "{n} mo | {n} mos"
+  },
+  "projects": {
+    "live": "Live",
+    "planned": "Coming soon",
+    "plannedBody": "A new project is in the works. It will show up here when it ships.",
+    "viewRepo": "View repository",
+    "stars": "{n} star | {n} stars",
+    "language": "Language",
+    "lastPush": "Updated {date}",
+    "previous": "Previous project",
+    "next": "Next project",
+    "position": "Project {current} of {total}",
+    "goTo": "Go to project {n}"
+  },
+  "skills": {
+    "all": "All",
+    "filterLabel": "Filter skills by area"
+  },
+  "certificates": {
+    "education": "Education",
+    "certificates": "Certificates",
+    "issued": "Issued {date}",
+    "expires": "Expires {date}",
+    "credential": "Credential ID",
+    "verify": "Verify",
+    "showAll": "Show all ({n})",
+    "showLess": "Show less",
+    "featured": "Featured",
+    "languages": "Languages"
+  },
+  "contact": {
+    "lead": "I'm open to full-stack, front-end and back-end roles. The fastest way to reach me is email.",
+    "email": "Email",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "remote": "Open to remote",
+    "copy": "Copy email",
+    "copied": "Copied"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "updated": "Last updated {date}",
+    "sections": "Sections",
+    "elsewhere": "Elsewhere",
+    "builtWith": "Built with Nuxt, statically generated.",
+    "backToTop": "Back to top"
+  }
+}

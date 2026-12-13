@@ -1,0 +1,25 @@
+items:
+  - icon: lucide:smartphone
+    title: { en-US: Front-end & mobile, pt-BR: Front-end & mobile }
+    body:
+      en-US: Vue 3, Quasar and Capacitor apps for web, iOS and Android — GPS, camera, push, background tasks and offline-first sync.
+      pt-BR: Apps em Vue 3, Quasar e Capacitor para web, iOS e Android — GPS, câmera, push, tarefas em segundo plano e sincronização offline-first.
+    tags: [Vue 3, TypeScript, Quasar, Capacitor]
+  - icon: lucide:network
+    title: { en-US: APIs & GraphQL, pt-BR: APIs & GraphQL }
+    body:
+      en-US: NestJS and GraphQL services, schema design with the front end in mind, and migrations off legacy PHP REST.
+      pt-BR: Serviços NestJS e GraphQL, schemas desenhados junto com o front-end e migrações de REST legado em PHP.
+    tags: [NestJS, GraphQL, ASP.NET Core, PostgreSQL]
+  - icon: lucide:shield-check
+    title: { en-US: Testing & CI/CD, pt-BR: Testes & CI/CD }
+    body:
+      en-US: Cypress E2E suites gated in the delivery pipeline, Jest and xUnit unit tests, Docker and GitHub Actions.
+      pt-BR: Suítes E2E em Cypress como gate no pipeline de entrega, testes unitários com Jest e xUnit, Docker e GitHub Actions.
+    tags: [Cypress, Jest, xUnit, GitHub Actions]
+  - icon: lucide:gamepad-2
+    title: { en-US: Game dev, pt-BR: Desenvolvimento de jogos }
+    body:
+      en-US: Small games in Unity and GameMaker with my own Blender models — and I taught game development to 40+ students.
+      pt-BR: Pequenos jogos em Unity e GameMaker com meus próprios modelos no Blender — e ensinei desenvolvimento de jogos para mais de 40 alunos.
+    tags: [Unity, C#, GameMaker, Blender]

@@ -1,49 +1,35 @@
-# Fabricio Dias da Rosa · Portfolio
+# Fabricio Dias da Rosa — Portfolio
 
-Personal portfolio of a full stack software engineer (Vue 3, TypeScript, C# / .NET), with an Elite Dangerous inspired HUD look.
+One-page portfolio (EN / PT-BR, light / dark) built with Nuxt 4, statically generated and deployed to
+GitHub Pages: **https://fabriciodr01.github.io/portifolio/**
 
-**Live:** https://fabriciodr01.github.io/portifolio/
-
-![Preview](public/og.jpg)
-
-## Highlights
-
-- Full-screen sections with scroll snapping on desktop, free scrolling on phones and short windows.
-- Federal Corvette hologram in react-three-fiber with a custom fresnel and scanline shader, loaded only when it is about to appear.
-- About dossier that types itself out, keyboard-navigable experience log, and projects filterable by technology.
-- Theme tokens and a type scale in Tailwind CSS v4, AA contrast for every text role, and `prefers-reduced-motion` respected everywhere.
-- SEO and link previews: Open Graph image, JSON-LD profile, sitemap.
-
-## Stack
-
-- React + TypeScript
-- Vite
-- Tailwind CSS v4
-- Motion
-- three.js + react-three-fiber
-- simple-icons
-
-## Running locally
+## Develop
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev          # http://localhost:3000
+pnpm build        # static site in .output/public (set NUXT_APP_BASE_URL=/portifolio/ to mirror Pages)
+pnpm preview      # serves the build under /portifolio/ on http://localhost:4173
+pnpm lint && pnpm typecheck && pnpm test && pnpm test:e2e
 ```
 
-Production build: `npm run build` (output in `dist/`).
+## Edit content
+
+All résumé content lives in `content/*.yml` (both languages side by side). UI labels live in
+`i18n/locales/*.json`. A file that doesn't match its schema stops the build with a message naming the field.
+
+| What                                            | Where                                                             |
+| ----------------------------------------------- | ----------------------------------------------------------------- |
+| Name, headline, KPIs, contact, languages        | `content/profile.yml`                                             |
+| "What I do" cards                               | `content/services.yml`                                            |
+| Jobs                                            | `content/experience.yml`                                          |
+| Projects (max 3; `planned` shows "Coming soon") | `content/projects.yml`                                            |
+| Skills                                          | `content/skills.yml`                                              |
+| Education                                       | `content/education.yml`                                           |
+| Certificates (one file each)                    | `content/certificates/` — run `pnpm cert:new`                     |
+| Résumé PDFs                                     | `public/resume/` (the header button appears once the file exists) |
 
 ## Deploy
 
-Every push to `master` (or `main`) builds and publishes the site to GitHub Pages via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml).
-
-## Contact
-
-- GitHub: [Fabriciodr01](https://github.com/Fabriciodr01)
-- LinkedIn: [fabriciodr01](https://www.linkedin.com/in/fabriciodr01)
-
-## Credits
-
-- ["Federal Corvette"](https://sketchfab.com/3d-models/federal-corvette-53be2398eed14a6ab9a9195de98ff134) by [Andreas Engevold](https://andreas93609.artstation.com/projects/J9WyJv), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Modified: simplified and converted to an edge/hull hologram with [`scripts/obj-to-edges.mjs`](scripts/obj-to-edges.mjs).
-- Technology icons from [simple-icons](https://simpleicons.org/) (CC0).
-- Ship specifications from [elitedangerous.com](https://www.elitedangerous.com/store/ships/federal-corvette) and [EDCD/coriolis-data](https://github.com/EDCD/coriolis-data).
-- Elite Dangerous is a trademark of Frontier Developments plc. This is a fan-made personal site, not affiliated with Frontier.
+Pushing to `master` runs lint, typecheck, unit + e2e tests, builds and deploys to GitHub Pages.
+A weekly scheduled run (Mondays 06:00 UTC) rebuilds to refresh GitHub stats and the "last updated" date.
