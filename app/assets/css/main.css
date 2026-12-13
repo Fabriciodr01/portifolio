@@ -14,12 +14,15 @@
   --color-accent: var(--accent);
   --color-accent-contrast: var(--accent-contrast);
   --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
   --color-footer: var(--footer-bg);
   --color-footer-text: var(--footer-text);
   --color-footer-muted: var(--footer-muted);
   --radius-sm: var(--radius-sm);
   --radius-md: var(--radius);
   --shadow-soft: var(--shadow);
+  --shadow-lift: var(--shadow-lift);
+  --ease-out-expo: var(--ease-out);
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 }
@@ -29,11 +32,17 @@
     background: var(--bg);
     color: var(--text);
     scroll-behavior: smooth;
-    scroll-padding-top: calc(var(--header-h) + 16px);
+    scroll-padding-top: calc(var(--header-h) + 24px);
     -webkit-font-smoothing: antialiased;
+    font-feature-settings: 'cv11', 'ss01';
   }
   body {
     @apply font-sans text-base leading-relaxed;
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.025em;
   }
   :focus-visible {
     outline: 2px solid var(--accent);
@@ -41,13 +50,13 @@
     border-radius: var(--radius-sm);
   }
   ::selection {
-    background: var(--accent-soft);
+    background: var(--glow);
   }
 }
 
 @layer components {
   .container-page {
-    @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-6 lg:px-8;
   }
   .mono-label {
     @apply font-mono text-xs tracking-wide text-muted uppercase;
@@ -55,21 +64,123 @@
   .link {
     @apply text-accent underline-offset-4 hover:underline;
   }
+
+  /* Faint grid that fades out from the center: used behind the hero and contact. */
   .grid-bg {
     background-image:
       linear-gradient(var(--grid-line) 1px, transparent 1px),
       linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-    background-size: 32px 32px;
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 75%);
+  }
+
+  /* Soft accent glow, positioned by the parent. */
+  .glow {
+    pointer-events: none;
+    position: absolute;
+    border-radius: 9999px;
+    background: radial-gradient(closest-side, var(--glow), transparent);
+    filter: blur(24px);
+  }
+
+  /* Headline text that fades slightly toward the muted color. */
+  .text-gradient {
+    background: linear-gradient(
+      180deg,
+      var(--text) 30%,
+      color-mix(in srgb, var(--text) 62%, var(--text-muted))
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Card with a cursor-following spotlight (v-spotlight sets --mx / --my). */
+  .card {
+    position: relative;
+    isolation: isolate;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    transition:
+      border-color 200ms var(--ease-out),
+      transform 300ms var(--ease-out),
+      box-shadow 300ms var(--ease-out);
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, -20%),
+      var(--spotlight),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 300ms var(--ease-out);
+  }
+  .card-interactive:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lift);
+  }
+  .card:hover::before {
+    opacity: 1;
   }
 }
 
-/* Enter motion: 200ms ease-out fade/translate, toggled by useReveal */
+/* ---------- Motion ---------- */
+
+/* Page-load entrance for hero content; stagger with style="--d: 2" (×80ms). */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+.animate-rise {
+  animation: rise 700ms var(--ease-out) both;
+  animation-delay: calc(var(--d, 0) * 80ms);
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+.pulse-dot {
+  position: relative;
+}
+.pulse-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: pulse-ring 1.8s var(--ease-out) infinite;
+}
+
+/* Scroll reveal (v-reveal): only applied to elements that start below the fold. */
 .reveal {
   opacity: 0;
-  transform: translateY(8px);
+  transform: translateY(18px);
   transition:
-    opacity 200ms ease-out,
-    transform 200ms ease-out;
+    opacity 600ms var(--ease-out),
+    transform 600ms var(--ease-out);
+  transition-delay: calc(var(--d, 0) * 70ms);
 }
 .reveal.is-visible {
   opacity: 1;
@@ -85,10 +196,15 @@
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
   }
   .reveal {
     opacity: 1;
+    transform: none;
+  }
+  .card-interactive:hover {
     transform: none;
   }
 }

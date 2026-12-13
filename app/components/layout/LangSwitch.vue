@@ -17,7 +17,7 @@ const short = computed(() => (other.value === 'en-US' ? 'EN' : 'PT'))
     :lang="otherLang"
     :title="t('lang.switchTo')"
     @click="remember"
-    class="inline-flex h-9 items-center gap-1.5 rounded-sm px-2 font-mono text-xs text-muted transition-colors duration-150 hover:bg-surface-2 hover:text-text"
+    class="inline-flex h-9 items-center gap-1.5 rounded-full px-3 font-mono text-xs text-muted transition-colors duration-150 hover:bg-surface-2 hover:text-text"
   >
     <Icon name="lucide:languages" class="size-4" aria-hidden="true" />
     <span>{{ short }}</span>

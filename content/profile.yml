@@ -1,24 +1,16 @@
 name: Fabricio Dias da Rosa
-roleLine: Vue · TypeScript · NestJS
 headline:
-  en-US: Software Engineer
-  pt-BR: Engenheiro de Software
+  en-US: Full Stack Engineer
+  pt-BR: Full Stack Engineer
 location: São Leopoldo, RS · Brazil
 summary:
   en-US: >-
-    I build web and mobile products end to end: Vue 3 front ends shipped to the App Store and Google Play,
-    NestJS + GraphQL APIs behind them, and the tests and pipelines that keep releases boring.
+    Full Stack Engineer with almost 2 years building B2B SaaS products that run in production every day:
+    cross-platform apps, back-end and DevOps.
   pt-BR: >-
-    Construo produtos web e mobile de ponta a ponta: front-ends em Vue 3 publicados na App Store e no Google Play,
-    APIs NestJS + GraphQL por trás deles, e os testes e pipelines que deixam cada release sem sustos.
+    Full Stack Engineer com quase 2 anos construindo produtos B2B SaaS que rodam em produção todos os dias:
+    apps multiplataforma, back-end e DevOps.
 openToRemote: true
-kpis:
-  - value: −40%
-    label: { en-US: Load time on production app, pt-BR: Tempo de carregamento no app em produção }
-  - value: 2 mo
-    label: { en-US: From support to Core Engineering, pt-BR: Do suporte ao time de Core Engineering }
-  - value: 40+
-    label: { en-US: Students taught to code, pt-BR: Alunos ensinados a programar }
 contact:
   email: fabriciodr01@gmail.com
   linkedin: https://www.linkedin.com/in/fabriciodr01

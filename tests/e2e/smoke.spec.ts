@@ -16,7 +16,7 @@ for (const { path, lang, h2 } of locales) {
       await page.goto(path)
       await expect(page.locator('html')).toHaveAttribute('lang', lang)
       await expect(page.locator('h1')).toHaveCount(1)
-      for (const id of ['hero', 'services', 'experience', 'projects', 'skills', 'certificates', 'contact']) {
+      for (const id of ['hero', 'experience', 'projects', 'certificates', 'contact']) {
         await expect(page.locator(`section#${id}`)).toBeAttached()
       }
       await expect(page.getByRole('heading', { level: 2, name: h2 })).toBeVisible()
@@ -36,15 +36,16 @@ for (const { path, lang, h2 } of locales) {
       await expect(html).toHaveClass(/\bdark\b/)
     })
 
-    test('accordion and carousel work from the keyboard', async ({ page }) => {
+    test('experience tabs and carousel work from the keyboard', async ({ page }) => {
       await page.goto(path)
       await page.waitForLoadState('networkidle')
-      const triggers = page.locator('#experience [data-state] button[aria-expanded]')
-      const second = triggers.nth(1)
-      await expect(second).toHaveAttribute('aria-expanded', 'false')
-      await second.focus()
-      await page.keyboard.press('Enter')
-      await expect(second).toHaveAttribute('aria-expanded', 'true')
+      const tabs = page.locator('#experience [role="tab"]')
+      await expect(tabs).toHaveCount(2)
+      await expect(tabs.first()).toHaveAttribute('aria-selected', 'true')
+      await tabs.first().focus()
+      await page.keyboard.press('ArrowDown')
+      await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true')
+      await expect(page.locator('#experience [role="tabpanel"][data-state="active"] h3')).toHaveText('Happy')
 
       await expect(page.locator('#projects [aria-roledescription="slide"]')).toHaveCount(3)
     })
@@ -54,15 +55,15 @@ for (const { path, lang, h2 } of locales) {
 test('language switch keeps the reader on the same section', async ({ page }) => {
   await page.goto(BASE)
   await page.waitForLoadState('networkidle')
-  await page.evaluate(() => window.scrollTo(0, document.getElementById('skills')!.offsetTop - 40))
+  await page.evaluate(() => window.scrollTo(0, document.getElementById('projects')!.offsetTop - 40))
   await page.waitForTimeout(300)
-  const before = await page.evaluate(() => document.getElementById('skills')!.getBoundingClientRect().top)
+  const before = await page.evaluate(() => document.getElementById('projects')!.getBoundingClientRect().top)
   // DOM click: Playwright's click() would first scroll the sticky header link into view.
   await page.getByRole('link', { name: 'Mudar para português' }).dispatchEvent('click')
   await expect(page).toHaveURL(/\/pt-br/)
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR')
   await page.waitForTimeout(900)
-  const after = await page.evaluate(() => document.getElementById('skills')!.getBoundingClientRect().top)
+  const after = await page.evaluate(() => document.getElementById('projects')!.getBoundingClientRect().top)
   expect(Math.abs(after - before)).toBeLessThan(24)
 })
 
@@ -98,7 +99,7 @@ test('mobile menu opens, navigates and returns focus', async ({ page }, info) =>
   await expect(dialog).toBeHidden()
   await expect(button).toBeFocused()
   await button.click()
-  await dialog.getByRole('link', { name: 'Skills' }).click()
+  await dialog.getByRole('link', { name: 'Projects' }).click()
   await expect(dialog).toBeHidden()
-  await expect(page).toHaveURL(/#skills$/)
+  await expect(page).toHaveURL(/#projects$/)
 })

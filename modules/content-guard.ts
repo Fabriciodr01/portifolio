@@ -17,10 +17,8 @@ export default defineNuxtModule({
 
     const files: [string, ZodType][] = [
       ['profile.yml', schemas.profile],
-      ['services.yml', schemas.services],
       ['experience.yml', schemas.experience],
       ['projects.yml', schemas.projects],
-      ['skills.yml', schemas.skills],
       ['education.yml', schemas.education],
     ]
     const certDir = join(contentDir, 'certificates')

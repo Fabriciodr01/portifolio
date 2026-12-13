@@ -6,14 +6,8 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <section id="projects" aria-labelledby="projects-title" class="container-page py-20 md:py-28">
-    <UiSectionHeader
-      :index="sectionIndex('projects')"
-      :total="SECTION_IDS.length"
-      :label="t('nav.projects')"
-      :title="t('sections.projects')"
-      heading-id="projects-title"
-    />
+  <section id="projects" aria-labelledby="projects-title" class="container-page py-24 md:py-36">
+    <UiSectionHeader :title="t('sections.projects')" heading-id="projects-title" />
     <UiCarousel
       v-reveal
       :items="projects.items.slice(0, 3)"

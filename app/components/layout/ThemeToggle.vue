@@ -20,7 +20,7 @@ function cycle() {
   <ClientOnly>
     <button
       type="button"
-      class="inline-flex size-9 items-center justify-center rounded-sm text-muted transition-colors duration-150 hover:bg-surface-2 hover:text-text"
+      class="inline-flex size-9 items-center justify-center rounded-full text-muted transition-colors duration-200 hover:bg-surface-2 hover:text-text"
       :aria-label="`${t('theme.label')}: ${t(`theme.${current}`)}`"
       :title="`${t('theme.label')}: ${t(`theme.${current}`)}`"
       @click="cycle"

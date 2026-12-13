@@ -14,82 +14,60 @@ async function copy() {
     window.location.href = `mailto:${props.profile.contact.email}`
   }
 }
-
-const links = computed(() => [
-  {
-    label: t('contact.linkedin'),
-    href: props.profile.contact.linkedin,
-    icon: 'lucide:linkedin',
-    text: props.profile.contact.linkedin.replace(/^https?:\/\/(www\.)?/, ''),
-  },
-  {
-    label: t('contact.github'),
-    href: props.profile.contact.github,
-    icon: 'lucide:github',
-    text: props.profile.contact.github.replace(/^https?:\/\//, ''),
-  },
-])
 </script>
 
 <template>
-  <section id="contact" aria-labelledby="contact-title" class="grid-bg border-t border-border">
-    <div class="container-page py-24 md:py-36">
-      <p class="mono-label" aria-hidden="true">
-        [ {{ String(sectionIndex('contact')).padStart(2, '0') }} /
-        {{ String(SECTION_IDS.length).padStart(2, '0') }} ] ·
-        {{ t('nav.contact') }}
-      </p>
-      <h2
-        id="contact-title"
-        class="mt-6 max-w-4xl text-4xl font-semibold tracking-tight text-text md:text-7xl"
-      >
+  <section
+    id="contact"
+    aria-labelledby="contact-title"
+    class="relative overflow-hidden border-t border-border"
+  >
+    <div class="grid-bg absolute inset-0" aria-hidden="true" />
+    <div class="glow top-1/3 left-1/2 h-[420px] w-[720px] -translate-x-1/2" aria-hidden="true" />
+
+    <div class="container-page relative flex flex-col items-center py-28 text-center md:py-44">
+      <h2 id="contact-title" v-reveal class="text-gradient max-w-4xl pb-1 text-5xl font-semibold md:text-7xl">
         {{ t('sections.contact') }}
       </h2>
-      <p class="mt-6 max-w-2xl text-lg text-muted">{{ t('contact.lead') }}</p>
+      <p v-reveal="1" class="mt-6 max-w-xl text-lg text-muted">{{ t('contact.lead') }}</p>
 
-      <div v-reveal class="mt-10 grid gap-4 lg:grid-cols-12">
-        <div
-          class="flex flex-col justify-between gap-4 rounded-md border border-border bg-surface p-6 sm:flex-row sm:items-center lg:col-span-6"
+      <div
+        v-reveal="2"
+        class="mt-12 flex w-full max-w-xl flex-col items-stretch gap-2 rounded-2xl border border-border bg-surface/80 p-2 shadow-soft backdrop-blur sm:flex-row sm:items-center"
+      >
+        <a
+          :href="`mailto:${profile.contact.email}`"
+          class="group flex min-w-0 flex-1 items-center gap-3 rounded-xl px-4 py-3 text-left transition-colors hover:bg-surface-2"
         >
-          <div class="min-w-0">
-            <p class="mono-label">{{ t('contact.email') }}</p>
-            <a
-              :href="`mailto:${profile.contact.email}`"
-              class="link mt-1 block truncate text-xl font-medium md:text-2xl"
-            >
-              {{ profile.contact.email }}
-            </a>
-          </div>
-          <UiButton class="shrink-0" @click="copy">
-            <Icon :name="copied ? 'lucide:check' : 'lucide:copy'" class="size-4" aria-hidden="true" />
-            <span aria-live="polite">{{ copied ? t('contact.copied') : t('contact.copy') }}</span>
-          </UiButton>
-        </div>
-        <ul class="grid gap-4 sm:grid-cols-2 lg:col-span-6">
-          <li v-for="link in links" :key="link.href">
-            <a
-              :href="link.href"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="group flex h-full items-center gap-4 rounded-md border border-border bg-surface p-6 transition-colors duration-150 hover:border-accent"
-            >
-              <Icon :name="link.icon" class="size-5 text-muted group-hover:text-accent" aria-hidden="true" />
-              <span class="min-w-0">
-                <span class="mono-label block">{{ link.label }}</span>
-                <span class="block truncate text-sm text-text">{{ link.text }}</span>
-              </span>
-            </a>
-          </li>
-        </ul>
+          <Icon name="lucide:mail" class="size-5 shrink-0 text-accent" aria-hidden="true" />
+          <span class="truncate text-base font-medium text-text md:text-lg">{{ profile.contact.email }}</span>
+        </a>
+        <UiButton variant="primary" class="shrink-0" @click="copy">
+          <Icon :name="copied ? 'lucide:check' : 'lucide:copy'" class="size-4" aria-hidden="true" />
+          <span aria-live="polite">{{ copied ? t('contact.copied') : t('contact.copy') }}</span>
+        </UiButton>
       </div>
 
-      <p
-        v-if="profile.openToRemote"
-        class="mt-8 inline-flex items-center gap-2 rounded-sm border border-accent/40 bg-accent-soft px-3 py-1.5 font-mono text-xs text-accent"
-      >
-        <span class="size-2 rounded-full bg-accent" aria-hidden="true" />
-        {{ t('contact.remote') }} · {{ profile.location }}
-      </p>
+      <div v-reveal="3" class="mt-6 flex flex-wrap justify-center gap-3">
+        <UiButton :href="profile.contact.linkedin" external>
+          <Icon name="lucide:linkedin" class="size-4" aria-hidden="true" />
+          {{ t('contact.linkedin') }}
+          <Icon
+            name="lucide:arrow-up-right"
+            class="size-3.5 text-muted transition-transform duration-300 ease-out-expo group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+            aria-hidden="true"
+          />
+        </UiButton>
+        <UiButton :href="profile.contact.github" external>
+          <Icon name="lucide:github" class="size-4" aria-hidden="true" />
+          {{ t('contact.github') }}
+          <Icon
+            name="lucide:arrow-up-right"
+            class="size-3.5 text-muted transition-transform duration-300 ease-out-expo group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+            aria-hidden="true"
+          />
+        </UiButton>
+      </div>
     </div>
   </section>
 </template>

@@ -49,7 +49,7 @@ const multiPage = computed(() => snaps.value.length > 1)
 
 <template>
   <section role="region" aria-roledescription="carousel" :aria-label="label" @keydown="onKey">
-    <div ref="viewport" class="overflow-hidden" @focusin="onFocusIn">
+    <div ref="viewport" class="-my-8 overflow-hidden py-8" @focusin="onFocusIn">
       <div class="-ml-4 flex touch-pan-y">
         <div
           v-for="(item, i) in props.items"
@@ -71,7 +71,7 @@ const multiPage = computed(() => snaps.value.length > 1)
           v-for="(_, i) in snaps"
           :key="i"
           type="button"
-          class="h-1.5 rounded-full transition-all duration-200"
+          class="h-1.5 rounded-full transition-all duration-300 ease-out-expo"
           :class="i === selected ? 'w-8 bg-accent' : 'w-4 bg-border-strong hover:bg-muted'"
           :aria-label="t('projects.goTo', { n: i + 1 })"
           :aria-current="i === selected ? 'true' : undefined"

@@ -16,23 +16,48 @@ function openMenu() {
   menuOpen.value = true
 }
 
+// Sliding pill behind the active nav item.
+const navList = ref<HTMLElement>()
+const pill = reactive({ x: 0, w: 0, visible: false })
+function movePill() {
+  const el = navList.value?.querySelector<HTMLElement>(`[data-nav="${active.value}"]`)
+  if (!el) {
+    pill.visible = false
+    return
+  }
+  pill.x = el.offsetLeft
+  pill.w = el.offsetWidth
+  pill.visible = true
+}
+watch(active, () => nextTick(movePill))
+
 onMounted(() => {
   const onScroll = () => (compact.value = window.scrollY > 16)
   onScroll()
+  movePill()
   window.addEventListener('scroll', onScroll, { passive: true })
-  onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
+  window.addEventListener('resize', movePill, { passive: true })
+  document.fonts?.ready.then(movePill)
+  onBeforeUnmount(() => {
+    window.removeEventListener('scroll', onScroll)
+    window.removeEventListener('resize', movePill)
+  })
 })
 </script>
 
 <template>
   <header
-    class="sticky top-0 z-40 border-b bg-bg transition-[height,border-color] duration-200 ease-out"
-    :class="compact ? 'h-[var(--header-h-compact)] border-border' : 'h-[var(--header-h)] border-transparent'"
+    class="sticky top-0 z-40 border-b backdrop-blur-md backdrop-saturate-150 transition-[height,border-color,background-color] duration-300 ease-out-expo"
+    :class="
+      compact
+        ? 'h-[var(--header-h-compact)] border-border bg-[var(--header-bg)]'
+        : 'h-[var(--header-h)] border-transparent bg-transparent'
+    "
   >
     <div class="container-page flex h-full items-center justify-between gap-6">
-      <a href="#hero" class="flex items-center gap-2 font-semibold tracking-tight text-text">
+      <a href="#hero" class="group flex items-center gap-2.5 font-semibold text-text">
         <span
-          class="inline-flex size-7 items-center justify-center rounded-sm bg-text font-mono text-xs text-bg"
+          class="inline-flex size-8 items-center justify-center rounded-lg bg-text font-mono text-xs text-bg transition-transform duration-300 ease-out-expo group-hover:-rotate-6"
           aria-hidden="true"
           >FR</span
         >
@@ -40,21 +65,29 @@ onMounted(() => {
         <span class="sr-only sm:hidden">{{ profile?.name }}</span>
       </a>
 
-      <nav :aria-label="t('a11y.mainNav')" class="hidden lg:block">
-        <ul class="flex items-center gap-1">
-          <li v-for="id in navIds" :key="id">
+      <nav :aria-label="t('a11y.mainNav')" class="hidden md:block">
+        <ul
+          ref="navList"
+          class="relative flex items-center gap-1 rounded-full border border-border bg-surface/60 p-1"
+        >
+          <li
+            class="pointer-events-none absolute top-1 bottom-1 rounded-full bg-surface-2 shadow-soft transition-[transform,width,opacity] duration-300 ease-out-expo"
+            :style="{
+              width: `${pill.w}px`,
+              transform: `translateX(${pill.x - 4}px)`,
+              opacity: pill.visible ? 1 : 0,
+            }"
+            aria-hidden="true"
+          />
+          <li v-for="id in navIds" :key="id" class="relative">
             <a
               :href="`#${id}`"
-              class="relative rounded-sm px-3 py-2 text-sm transition-colors duration-150"
-              :class="active === id ? 'text-accent' : 'text-muted hover:text-text'"
+              :data-nav="id"
+              class="block rounded-full px-4 py-1.5 text-sm transition-colors duration-200"
+              :class="active === id ? 'text-text' : 'text-muted hover:text-text'"
               :aria-current="active === id ? 'location' : undefined"
             >
               {{ t(`nav.${id}`) }}
-              <span
-                v-if="active === id"
-                class="absolute inset-x-3 -bottom-px h-0.5 rounded-full bg-accent"
-                aria-hidden="true"
-              />
             </a>
           </li>
         </ul>
@@ -67,7 +100,7 @@ onMounted(() => {
         <button
           ref="menuButton"
           type="button"
-          class="ml-1 inline-flex size-9 items-center justify-center rounded-sm text-text hover:bg-surface-2 lg:hidden"
+          class="ml-1 inline-flex size-9 items-center justify-center rounded-full text-text transition-colors hover:bg-surface-2 md:hidden"
           :aria-label="t('a11y.openMenu')"
           aria-haspopup="dialog"
           :aria-expanded="menuOpen"

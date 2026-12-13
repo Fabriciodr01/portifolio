@@ -8,22 +8,15 @@ export const schemas = {
   profile: z.object({
     name: z.string(),
     headline: l10n,
-    roleLine: z.string(),
     location: z.string(),
     summary: l10n,
     openToRemote: z.boolean().default(true),
-    kpis: z.array(z.object({ value: z.string(), label: l10n })).max(6),
     contact: z.object({
       email: z.string().email(),
       linkedin: z.string().url(),
       github: z.string().url(),
     }),
     languages: z.array(z.object({ name: l10n, level: l10n })),
-  }),
-  services: z.object({
-    items: z.array(
-      z.object({ icon: z.string(), title: l10n, body: l10n, tags: z.array(z.string()).default([]) }),
-    ),
   }),
   experience: z.object({
     companies: z.array(
@@ -63,9 +56,6 @@ export const schemas = {
         ]),
       )
       .max(3),
-  }),
-  skills: z.object({
-    groups: z.array(z.object({ id: z.string(), label: l10n, items: z.array(z.string()) })),
   }),
   education: z.object({
     items: z.array(

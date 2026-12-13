@@ -8,13 +8,10 @@ const content = join(import.meta.dirname, '..', '..', 'content')
 const load = (f: string) => parse(readFileSync(join(content, f), 'utf8'))
 
 describe('content files', () => {
-  it.each(['profile', 'services', 'experience', 'projects', 'skills', 'education'] as const)(
-    '%s.yml is valid',
-    (n) => {
-      const r = schemas[n].safeParse(load(`${n}.yml`))
-      expect(r.success, r.success ? '' : JSON.stringify(r.error.issues, null, 2)).toBe(true)
-    },
-  )
+  it.each(['profile', 'experience', 'projects', 'education'] as const)('%s.yml is valid', (n) => {
+    const r = schemas[n].safeParse(load(`${n}.yml`))
+    expect(r.success, r.success ? '' : JSON.stringify(r.error.issues, null, 2)).toBe(true)
+  })
 
   it('every certificate file is valid and follows the naming rule', () => {
     const files = readdirSync(join(content, 'certificates')).filter(

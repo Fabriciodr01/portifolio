@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Fabricio Dias da Rosa — Software Engineer",
-    "description": "Software Engineer building Vue, TypeScript and NestJS products for web and mobile. Based in Brazil, open to remote."
+    "title": "Fabricio Dias da Rosa — Full Stack Engineer",
+    "description": "Full Stack Engineer building B2B SaaS products that run in production every day: cross-platform apps, back-end and DevOps."
   },
   "a11y": {
     "skip": "Skip to content",
@@ -12,10 +12,8 @@
   },
   "nav": {
     "hero": "Home",
-    "services": "What I do",
     "experience": "Experience",
     "projects": "Projects",
-    "skills": "Skills",
     "certificates": "Certificates",
     "contact": "Contact"
   },
@@ -30,16 +28,12 @@
     "switchTo": "Mudar para português"
   },
   "hero": {
-    "eyebrow": "Portfolio",
-    "kpiLabel": "Key results",
     "ctaContact": "Get in touch",
     "ctaWork": "See experience"
   },
   "sections": {
-    "services": "What I do.",
     "experience": "Experience.",
     "projects": "Projects.",
-    "skills": "Skills.",
     "certificates": "Certificates & education.",
     "contact": "Let's build something."
   },
@@ -54,17 +48,13 @@
     "planned": "Coming soon",
     "plannedBody": "A new project is in the works. It will show up here when it ships.",
     "viewRepo": "View repository",
-    "stars": "{n} star | {n} stars",
     "language": "Language",
     "lastPush": "Updated {date}",
     "previous": "Previous project",
     "next": "Next project",
     "position": "Project {current} of {total}",
-    "goTo": "Go to project {n}"
-  },
-  "skills": {
-    "all": "All",
-    "filterLabel": "Filter skills by area"
+    "goTo": "Go to project {n}",
+    "lastPushLabel": "Last push"
   },
   "certificates": {
     "education": "Education",
@@ -88,11 +78,7 @@
     "copied": "Copied"
   },
   "footer": {
-    "rights": "All rights reserved.",
     "updated": "Last updated {date}",
-    "sections": "Sections",
-    "elsewhere": "Elsewhere",
-    "builtWith": "Built with Nuxt, statically generated.",
     "backToTop": "Back to top"
   }
 }

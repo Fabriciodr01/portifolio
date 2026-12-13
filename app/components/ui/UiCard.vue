@@ -1,14 +1,17 @@
 <script setup lang="ts">
-withDefaults(defineProps<{ as?: string; variant?: 'solid' | 'outline' }>(), { as: 'div', variant: 'solid' })
+withDefaults(defineProps<{ as?: string; variant?: 'solid' | 'outline'; interactive?: boolean }>(), {
+  as: 'div',
+  variant: 'solid',
+  interactive: false,
+})
 </script>
 
 <template>
   <component
     :is="as"
-    class="rounded-md border p-6"
-    :class="
-      variant === 'solid' ? 'border-border bg-surface' : 'border-dashed border-border-strong bg-transparent'
-    "
+    v-spotlight
+    class="card p-6"
+    :class="[variant === 'outline' && 'border-dashed bg-transparent', interactive && 'card-interactive']"
   >
     <slot />
   </component>

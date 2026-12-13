@@ -1,51 +1,81 @@
 <script setup lang="ts">
 import type { ProfileCollectionItem } from '@nuxt/content'
 
-const props = defineProps<{ profile: ProfileCollectionItem }>()
+defineProps<{ profile: ProfileCollectionItem }>()
 const { t } = useI18n()
 const l = useLocalized()
-// Avoid an empty cell: 3 tiles sit in one row, 2 or 4 in a 2-column grid (4 across on large screens).
-const kpiGrid = computed(() =>
-  props.profile.kpis.length % 3 === 0 ? 'sm:grid-cols-3' : 'grid-cols-2 lg:grid-cols-4',
-)
 </script>
 
 <template>
-  <section id="hero" aria-labelledby="hero-title" class="border-b border-border">
-    <div class="container-page pt-16 pb-16 md:pt-24 md:pb-20">
-      <p class="mono-label" aria-hidden="true">[ 01 / 07 ] · {{ t('hero.eyebrow') }}</p>
+  <section id="hero" aria-labelledby="hero-title" class="relative -mt-[var(--header-h)] overflow-hidden">
+    <div class="grid-bg absolute inset-0" aria-hidden="true" />
+    <div class="glow -top-40 left-1/2 h-[520px] w-[900px] -translate-x-1/2 opacity-90" aria-hidden="true" />
 
-      <h1 id="hero-title" class="mt-6 max-w-4xl">
-        <span class="block text-lg font-medium text-muted md:text-xl">{{ profile.name }}</span>
-        <span class="mt-2 block text-5xl font-semibold tracking-tight text-text md:text-7xl">
-          {{ l.t(profile.headline) }}.
-        </span>
+    <div
+      class="container-page relative flex min-h-[88svh] flex-col justify-center pt-[calc(var(--header-h)+64px)] pb-24"
+    >
+      <p
+        v-if="profile.openToRemote"
+        class="animate-rise inline-flex w-fit items-center gap-2.5 rounded-full border border-border bg-surface/70 px-3.5 py-1.5 text-xs text-muted shadow-soft backdrop-blur"
+      >
+        <span class="pulse-dot size-2 rounded-full bg-success" aria-hidden="true" />
+        {{ t('contact.remote') }} · {{ profile.location }}
+      </p>
+
+      <h1
+        id="hero-title"
+        class="animate-rise text-gradient mt-7 max-w-5xl pb-2 text-[clamp(2.75rem,8vw,6.5rem)] leading-[0.98] font-semibold"
+        style="--d: 1"
+      >
+        {{ profile.name }}
       </h1>
-      <p class="mt-4 font-mono text-base text-text md:text-lg">{{ profile.roleLine }}</p>
-      <p class="mt-6 max-w-2xl text-lg text-muted">{{ l.t(profile.summary) }}</p>
 
-      <div class="mt-8 flex flex-wrap items-center gap-3">
+      <p class="animate-rise mt-7 max-w-2xl text-lg text-pretty text-muted md:text-xl" style="--d: 2">
+        {{ l.t(profile.summary) }}
+      </p>
+
+      <div class="animate-rise mt-10 flex flex-wrap items-center gap-3" style="--d: 3">
         <UiButton href="#contact" variant="primary">
           {{ t('hero.ctaContact') }}
-          <Icon name="lucide:arrow-right" class="size-4" aria-hidden="true" />
+          <Icon
+            name="lucide:arrow-right"
+            class="size-4 transition-transform duration-300 ease-out-expo group-hover/btn:translate-x-0.5"
+            aria-hidden="true"
+          />
         </UiButton>
         <UiButton href="#experience" variant="secondary">{{ t('hero.ctaWork') }}</UiButton>
-        <span
-          v-if="profile.openToRemote"
-          class="ml-1 inline-flex items-center gap-2 font-mono text-xs text-muted"
-        >
-          <span class="size-2 rounded-full bg-accent" aria-hidden="true" />
-          {{ t('contact.remote') }} · {{ profile.location }}
-        </span>
       </div>
-
-      <h2 class="sr-only">{{ t('hero.kpiLabel') }}</h2>
-      <dl
-        class="mt-14 grid gap-px overflow-hidden rounded-md border border-border bg-border"
-        :class="kpiGrid"
-      >
-        <UiKpiTile v-for="kpi in profile.kpis" :key="kpi.value" :value="kpi.value" :label="l.t(kpi.label)" />
-      </dl>
     </div>
+
+    <a
+      href="#experience"
+      class="animate-rise absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-muted transition-colors hover:text-text md:flex"
+      style="--d: 6"
+      :aria-label="t('hero.ctaWork')"
+    >
+      <span class="flex h-9 w-5.5 justify-center rounded-full border border-border-strong pt-1.5">
+        <span class="scroll-cue h-2 w-0.5 rounded-full bg-current" />
+      </span>
+    </a>
   </section>
 </template>
+
+<style scoped>
+@keyframes cue {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+.scroll-cue {
+  animation: cue 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+</style>

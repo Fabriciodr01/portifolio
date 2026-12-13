@@ -1,7 +1,7 @@
 # CLAUDE.md — Fabricio Dias da Rosa · Portfolio
 
 Personal portfolio for **Fabricio Dias da Rosa**, Software Engineer (Vue · TypeScript · NestJS).
-One-page site. Corporate-tech minimalism (think SAP Fiori / Dell design system): calm, structured, data-forward.
+One-page site. Polished-product look (think Linear / Vercel / Stripe): clean, premium, alive with subtle motion.
 
 Sources of truth for all content: the résumé (PDF) and LinkedIn. The résumé is a **reference only**: the site never
 offers it for download or links to it. **Never invent** roles, dates, metrics,
@@ -48,19 +48,17 @@ app/
   pages/index.vue                 # composes the sections in order
   components/
     layout/   AppHeader.vue AppFooter.vue LangSwitch.vue ThemeToggle.vue
-    section/  SectionHero.vue SectionServices.vue SectionExperience.vue SectionProjects.vue
-              SectionSkills.vue SectionCertificates.vue SectionContact.vue
-    ui/       UiSectionHeader.vue UiCard.vue UiChip.vue UiKpiTile.vue UiTimeline.vue
-              UiTimelineItem.vue UiCarousel.vue UiButton.vue UiEmptyState.vue
+    section/  SectionHero.vue SectionExperience.vue SectionProjects.vue ProjectCard.vue
+              SectionCertificates.vue SectionContact.vue
+    ui/       UiSectionHeader.vue UiCard.vue UiChip.vue
+              UiCarousel.vue UiButton.vue
   composables/ useLocalized.ts useGithubRepo.ts useSectionObserver.ts
   assets/css/  tokens.css main.css
   types/       content.ts
 content/
-  profile.yml          # name, headline, KPIs, contact links
-  services.yml
+  profile.yml          # name, headline, summary, contact links, languages
   experience.yml
   projects.yml
-  skills.yml
   education.yml
   certificates/        # ONE FILE PER CERTIFICATE (see §6)
     _template.yml
@@ -72,19 +70,18 @@ content.config.ts
 
 ## 4. Page map (top → bottom)
 
-No testimonials section. Each section has an `id` for anchors and a mono label like `[ 03 / 07 ]`.
+No testimonials, no services, no skills section (tech is shown as chips on roles and projects). Each section has an
+`id` for anchors. **No numbering or small labels above section titles.**
 
 | # | Section | Component pattern | Content |
 |---|---|---|---|
-| — | Header | Sticky bar, shrinks on scroll, active-section highlight | Nav · PT/EN switch · theme toggle (no résumé download) |
-| 01 | Hero | Headline + **KPI tile strip** | "Software Engineer — Vue · TypeScript · NestJS". KPIs: −40% load time · promoted to Core Engineering in 2 months · 40+ students taught |
-| 02 | What I do | **2×2 cards** | Front-end & mobile · APIs & GraphQL · Testing & CI/CD · Game dev |
-| 03 | Experience | **Vertical timeline** + accordion rows per role | Minha Visita (Software Engineer; Technical Support & Systems Analyst) · Happy (Instructor) |
-| 04 | Projects | **Carousel**, 3 slots | Timeways API + 2 `planned` slots (see §7) |
-| 05 | Skills | **Chip matrix** with filter tabs | Front-end & Mobile · Back-end & APIs · Testing & DevOps |
-| 06 | Certificates & education | **Card rail / grid** with "show all" | From `content/certificates/*.yml` + `education.yml` |
-| 07 | Contact | Large closing headline on a faint grid background | Email · LinkedIn · GitHub · "open to remote" badge |
-| — | Footer | Dark band, link columns | Links · "last updated" (build date) |
+| — | Header | Sticky, transparent over the hero, blurred bar once scrolled; pill nav with a sliding active indicator | Nav · PT/EN switch · theme toggle (no résumé download) |
+| — | Hero | Full-height, faint grid + accent glow, staggered entrance | "Open to remote" pill · **name as h1** · summary from `profile.yml` · 2 CTAs. No role line, no KPIs |
+| — | Experience | **Company tabs**: company list left (sticky, sliding indicator), details right; content re-animates on switch | Minha Visita (Software Engineer; Technical Support & Systems Analyst) · Happy (Instructor) |
+| — | Projects | **Carousel**, 3 slots, spotlight cards | Timeways API + 2 `planned` slots (see §7) |
+| — | Certificates & education | Education + languages left, certificate grid right, "show all" | From `content/certificates/*.yml` + `education.yml` |
+| — | Contact | Centered closing headline on grid + glow | Email (copy button) · LinkedIn · GitHub |
+| — | Footer | Slim bar | © · "last updated" (build date) · GitHub · LinkedIn · back to top |
 
 ## 5. Content model
 
@@ -183,18 +180,25 @@ Tokens live only in `tokens.css` as CSS variables; Tailwind reads them through `
 
 | Token | Light | Dark |
 |---|---|---|
-| `--bg` | `#F7F7F5` | `#0B0D10` |
-| `--surface` | `#FFFFFF` | `#14171C` |
-| `--border` | `#E4E6EA` | `#262A31` |
-| `--text` | `#14171C` | `#ECEEF1` |
-| `--text-muted` | `#5B6270` | `#9AA1AD` |
-| `--accent` | `#0070F2` *(TBD)* | `#3B8EFF` *(TBD)* |
+| `--bg` | `#FAFAFA` | `#08090B` |
+| `--surface` | `#FFFFFF` | `#0F1115` |
+| `--border` | `#E6E7EA` | `#1F232A` |
+| `--text` | `#0B0D10` | `#EDEEF0` |
+| `--text-muted` | `#5B6270` | `#8B93A1` |
+| `--accent` | `#0A6CFF` *(TBD)* | `#4D8DFF` *(TBD)* |
+| `--success` | `#16A34A` | `#34D399` |
 
-- **Type:** Inter (UI/headings), IBM Plex Mono (section labels, dates, metadata). Large headlines ending in a period ("Experience.").
+- **Type:** Inter (UI/headings, tight tracking), IBM Plex Mono (dates, metadata, chips). Large headlines ending in a period
+  ("Experience.") with a subtle top-to-bottom text gradient.
 - **Grid:** 12 columns, 8px spacing base, max content width 1200px.
-- **Shape:** radius 4–6px, 1px borders, at most one soft shadow. No gradients, no glassmorphism.
-- **Color use:** one accent only, reserved for links, active states, KPIs and focus rings.
-- **Motion:** 150–250ms ease-out fade/translate on enter; carousel and accordion transitions only.
+- **Shape:** radius 8–12px for cards, pill-shaped buttons/chips/nav, 1px borders, soft shadows; lift + stronger shadow on hover.
+  Allowed effects, kept subtle: faint masked grid, blurred accent glow (hero, contact), cursor-following card spotlight
+  (`v-spotlight`), header backdrop blur. No loud multi-color gradients.
+- **Color use:** one accent (links, active states, primary button, glow, focus rings) plus a `--success` green for status
+  pills ("open to remote", "live", "completed"). Colors only via tokens.
+- **Motion:** expressive but quick: `--ease-out` (expo), 200–300ms for hover/state, 500–700ms for entrances.
+  Hero staggers in on load (`.animate-rise` + `--d`); sections reveal on scroll with stagger (`v-reveal="i"`, only for
+  elements below the fold, never on the element that also lifts on hover); tab panels re-animate on switch.
   Disable all non-essential motion under `prefers-reduced-motion`.
 - **Theme:** no flash of the wrong theme (color-mode inline script); theme toggle and lang switch keep the scroll position.
 
@@ -211,7 +215,7 @@ Tokens live only in `tokens.css` as CSS variables; Tailwind reads them through `
 ## 10. Open decisions (defaults in place until confirmed)
 
 - Default locale at `/`: **en-US** (pt-BR at `/pt-br`; locale *code* is `pt-br`, its language tag `pt-BR` keys content). Browser-language redirect runs in an inline script before hydration (app.vue), not in @nuxtjs/i18n. Change `defaultLocale` in `nuxt.config.ts` if needed.
-- Accent color: SAP-style blue `#0070F2` placeholder.
+- Accent color: blue `#0A6CFF` / `#4D8DFF` (dark) placeholder.
 - Hosting: GitHub Pages; `app.baseURL` from env `NUXT_APP_BASE_URL` (current site lives at `/portifolio/`). Custom domain later via `public/CNAME`.
 
 ## 11. Build phases & Definition of Done
@@ -219,7 +223,7 @@ Tokens live only in `tokens.css` as CSS variables; Tailwind reads them through `
 1. **Scaffold** — Nuxt 4 + modules, strict TS, ESLint/Prettier, tokens, color-mode, i18n, CI (lint · typecheck · test · build).
 2. **Content** — `content.config.ts` schemas, YAML seeded from §5, certificates folder + template + `cert:new`.
 3. **Layout** — header, footer, section shell, `UiSectionHeader`, anchor nav with active state.
-4. **Sections** — Hero → Experience → Projects (with GitHub stats) → Services → Skills → Certificates → Contact.
+4. **Sections** — Hero → Experience → Projects (with GitHub stats) → Certificates → Contact.
 5. **Polish** — motion, reduced motion, dark-mode QA, keyboard paths, SEO/OG per locale, sitemap, `hreflang`.
 6. **Ship** — GitHub Pages workflow + weekly cron rebuild.
 
