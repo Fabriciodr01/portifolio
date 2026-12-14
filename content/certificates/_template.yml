@@ -7,4 +7,4 @@ issued: 2026-01 # YYYY-MM
 # url: https://example.com/verify        # optional verify link
 skills: [C#, ASP.NET Core, EF Core] # optional, shown as chips
 featured: false # optional, pin to the top
-# logo: /logos/udemy.svg                 # optional, path under /public/logos
+# logo: /images/udemy.webp              # optional badge/logo, path under /public

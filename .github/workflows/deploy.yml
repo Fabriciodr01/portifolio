@@ -2,8 +2,6 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main, master]
-  schedule:
-    - cron: '0 6 * * 1' # weekly rebuild (Mondays 06:00 UTC): refreshes GitHub stats and "last updated"
   workflow_dispatch:
 
 permissions:
@@ -32,8 +30,6 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
       - run: touch .output/public/.nojekyll

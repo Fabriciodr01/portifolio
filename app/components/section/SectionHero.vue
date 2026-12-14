@@ -4,78 +4,94 @@ import type { ProfileCollectionItem } from '@nuxt/content'
 defineProps<{ profile: ProfileCollectionItem }>()
 const { t } = useI18n()
 const l = useLocalized()
+const delay = (i: number) => ({ animationDelay: `${i * 0.1}s` })
 </script>
 
 <template>
-  <section id="hero" aria-labelledby="hero-title" class="relative -mt-[var(--header-h)] overflow-hidden">
-    <div class="grid-bg absolute inset-0" aria-hidden="true" />
-    <div class="glow -top-40 left-1/2 h-[520px] w-[900px] -translate-x-1/2 opacity-90" aria-hidden="true" />
-
+  <section id="hero" aria-labelledby="hero-title" class="container-page">
     <div
-      class="container-page relative flex min-h-[88svh] flex-col justify-center pt-[calc(var(--header-h)+64px)] pb-24"
+      class="mx-auto flex max-w-[800px] flex-col items-center pt-14 pb-28 text-center sm:pt-[88px] sm:pb-40"
     >
-      <p
-        v-if="profile.openToRemote"
-        class="animate-rise inline-flex w-fit items-center gap-2.5 rounded-full border border-border bg-surface/70 px-3.5 py-1.5 text-xs text-muted shadow-soft backdrop-blur"
-      >
-        <span class="pulse-dot size-2 rounded-full bg-success" aria-hidden="true" />
-        {{ t('contact.remote') }} · {{ profile.location }}
-      </p>
+      <div class="rise relative size-28 rounded-full bg-accent p-1 sm:size-32" :style="delay(0)">
+        <NuxtImg
+          v-if="profile.photo"
+          :src="asset(profile.photo)"
+          :alt="t('a11y.photo', { name: profile.name })"
+          width="128"
+          height="128"
+          fetchpriority="high"
+          class="size-full rounded-full border-4 border-bg object-cover"
+        />
+        <span
+          v-if="profile.available"
+          role="img"
+          :aria-label="t('a11y.available')"
+          :title="t('a11y.available')"
+          class="pulse-available absolute right-1.5 bottom-1.5 size-[22px] rounded-full border-4 border-bg bg-available"
+        />
+      </div>
 
       <h1
         id="hero-title"
-        class="animate-rise text-gradient mt-7 max-w-5xl pb-2 text-[clamp(2.75rem,8vw,6.5rem)] leading-[0.98] font-semibold"
-        style="--d: 1"
+        class="rise mt-7 text-[2.75rem] leading-[1.02] font-semibold tracking-[-0.045em] text-balance sm:text-6xl lg:text-[72px]"
+        :style="delay(1)"
       >
         {{ profile.name }}
       </h1>
-
-      <p class="animate-rise mt-7 max-w-2xl text-lg text-pretty text-muted md:text-xl" style="--d: 2">
-        {{ l.t(profile.summary) }}
+      <p class="rise mt-4 text-lg font-medium text-accent-text sm:text-xl" :style="delay(2)">
+        {{ l.t(profile.headline) }} · {{ l.t(profile.location) }}
+      </p>
+      <p
+        class="rise mt-6 max-w-[640px] text-lg leading-relaxed text-pretty text-muted sm:text-[22px] sm:leading-[1.6]"
+        :style="delay(3)"
+      >
+        {{ l.t(profile.intro) }}
       </p>
 
-      <div class="animate-rise mt-10 flex flex-wrap items-center gap-3" style="--d: 3">
-        <UiButton href="#contact" variant="primary">
-          {{ t('hero.ctaContact') }}
-          <Icon
-            name="lucide:arrow-right"
-            class="size-4 transition-transform duration-300 ease-out-expo group-hover/btn:translate-x-0.5"
-            aria-hidden="true"
-          />
+      <div
+        class="rise mt-9 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row"
+        :style="delay(4)"
+      >
+        <UiButton href="#projects" variant="primary">
+          {{ t('hero.ctaProjects') }}
+          <Icon name="lucide:arrow-right" class="size-4" aria-hidden="true" />
         </UiButton>
-        <UiButton href="#experience" variant="secondary">{{ t('hero.ctaWork') }}</UiButton>
+        <UiButton href="#contact">{{ t('hero.ctaContact') }}</UiButton>
       </div>
-    </div>
 
-    <a
-      href="#experience"
-      class="animate-rise absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-muted transition-colors hover:text-text md:flex"
-      style="--d: 6"
-      :aria-label="t('hero.ctaWork')"
-    >
-      <span class="flex h-9 w-5.5 justify-center rounded-full border border-border-strong pt-1.5">
-        <span class="scroll-cue h-2 w-0.5 rounded-full bg-current" />
-      </span>
-    </a>
+      <ul class="rise mt-8 flex justify-center gap-2.5" :style="delay(5)">
+        <li>
+          <a
+            :href="profile.contact.linkedin"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            class="press flex size-11 items-center justify-center rounded-full border border-border bg-surface hover:border-soft"
+          >
+            <Icon name="lucide:linkedin" class="size-[18px]" aria-hidden="true" />
+          </a>
+        </li>
+        <li>
+          <a
+            :href="profile.contact.github"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            class="press flex size-11 items-center justify-center rounded-full border border-border bg-surface hover:border-soft"
+          >
+            <Icon name="lucide:github" class="size-[18px]" aria-hidden="true" />
+          </a>
+        </li>
+        <li>
+          <a
+            :href="`mailto:${profile.contact.email}`"
+            aria-label="Email"
+            class="press flex size-11 items-center justify-center rounded-full border border-border bg-surface hover:border-soft"
+          >
+            <Icon name="lucide:mail" class="size-[18px]" aria-hidden="true" />
+          </a>
+        </li>
+      </ul>
+    </div>
   </section>
 </template>
-
-<style scoped>
-@keyframes cue {
-  0% {
-    transform: translateY(0);
-    opacity: 1;
-  }
-  80% {
-    transform: translateY(10px);
-    opacity: 0;
-  }
-  100% {
-    transform: translateY(0);
-    opacity: 0;
-  }
-}
-.scroll-cue {
-  animation: cue 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-}
-</style>

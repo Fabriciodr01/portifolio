@@ -1,25 +1,25 @@
 {
   "meta": {
-    "title": "Fabricio Dias da Rosa — Full Stack Engineer",
-    "description": "Full Stack Engineer building B2B SaaS products that run in production every day: cross-platform apps, back-end and DevOps."
+    "title": "Fabricio Dias da Rosa — Full-stack Software Engineer",
+    "description": "Full-stack software engineer building web and mobile products with Vue, TypeScript and NestJS. Based in Brazil, open to remote."
   },
   "a11y": {
     "skip": "Skip to content",
     "mainNav": "Main navigation",
-    "footerNav": "Footer navigation",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "available": "Available for new roles",
+    "photo": "Photo of {name}"
   },
   "nav": {
     "hero": "Home",
-    "experience": "Experience",
     "projects": "Projects",
+    "experience": "Experience",
     "certificates": "Certificates",
     "contact": "Contact"
   },
   "theme": {
     "label": "Color theme",
-    "system": "System",
     "light": "Light",
     "dark": "Dark"
   },
@@ -27,58 +27,55 @@
     "label": "Language",
     "switchTo": "Mudar para português"
   },
+  "header": {
+    "letsTalk": "Let's talk"
+  },
   "hero": {
-    "ctaContact": "Get in touch",
-    "ctaWork": "See experience"
+    "ctaProjects": "See my projects",
+    "ctaContact": "Get in touch"
   },
   "sections": {
-    "experience": "Experience.",
-    "projects": "Projects.",
-    "certificates": "Certificates & education.",
-    "contact": "Let's build something."
-  },
-  "experience": {
-    "present": "Present",
-    "showDetails": "Show details",
-    "years": "{n} yr | {n} yrs",
-    "months": "{n} mo | {n} mos"
+    "projects": "Projects",
+    "experience": "Where I've worked",
+    "certificates": "Certificates & education",
+    "contact": "Have a product in mind?"
   },
   "projects": {
     "live": "Live",
-    "planned": "Coming soon",
-    "plannedBody": "A new project is in the works. It will show up here when it ships.",
-    "viewRepo": "View repository",
-    "language": "Language",
-    "lastPush": "Updated {date}",
+    "in-progress": "In progress",
+    "launching-soon": "Launching soon",
+    "private": "Private",
+    "problem": "Problem",
+    "approach": "Approach",
+    "outcome": "Outcome",
+    "status": "Status",
+    "repository": "Repository",
+    "stack": "Stack",
+    "visit": "Visit",
+    "privateNote": "The source code is private.",
     "previous": "Previous project",
     "next": "Next project",
     "position": "Project {current} of {total}",
-    "goTo": "Go to project {n}",
-    "lastPushLabel": "Last push"
+    "goTo": "Go to project {n}"
+  },
+  "experience": {
+    "present": "Present",
+    "years": "{n} yr | {n} yrs",
+    "months": "{n} mo | {n} mos"
   },
   "certificates": {
-    "education": "Education",
-    "certificates": "Certificates",
-    "issued": "Issued {date}",
-    "expires": "Expires {date}",
-    "credential": "Credential ID",
+    "degree": "Degree",
     "verify": "Verify",
+    "credential": "Credential ID",
     "showAll": "Show all ({n})",
-    "showLess": "Show less",
-    "featured": "Featured",
-    "languages": "Languages"
+    "showLess": "Show less"
   },
   "contact": {
-    "lead": "I'm open to full-stack, front-end and back-end roles. The fastest way to reach me is email.",
-    "email": "Email",
-    "linkedin": "LinkedIn",
-    "github": "GitHub",
-    "remote": "Open to remote",
-    "copy": "Copy email",
-    "copied": "Copied"
+    "lead": "I'm open to full-stack, front-end and mobile roles. Email is the fastest way to reach me.",
+    "email": "Email me"
   },
   "footer": {
-    "updated": "Last updated {date}",
+    "builtWith": "Built with Nuxt",
     "backToTop": "Back to top"
   }
 }

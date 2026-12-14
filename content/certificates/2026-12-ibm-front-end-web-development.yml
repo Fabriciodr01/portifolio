@@ -1,0 +1,7 @@
+# TODO(content): add credentialId if the certificate shows one
+name: Front-End Web Development
+issuer: IBM SkillsBuild
+issued: 2026-12
+url: https://www.credly.com/badges/91e6beb0-21df-4e22-8cb6-7329ff148112/public_url
+skills: [HTML, CSS, JavaScript]
+logo: /images/ibm-front-end.webp

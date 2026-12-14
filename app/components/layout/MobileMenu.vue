@@ -16,19 +16,19 @@ function onCloseAutoFocus(e: Event) {
 <template>
   <DialogRoot v-model:open="open">
     <DialogPortal>
-      <DialogOverlay class="fixed inset-0 z-50 bg-black/40" />
+      <DialogOverlay class="menu-overlay fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px]" />
       <DialogContent
-        class="fixed inset-y-0 right-0 z-50 flex w-[min(320px,85vw)] flex-col gap-6 border-l border-border bg-surface p-6 shadow-soft focus:outline-none"
+        class="menu-panel fixed inset-x-3 top-3 z-50 flex flex-col gap-2 rounded-[28px] border border-border bg-surface p-3 shadow-pop focus:outline-none sm:inset-x-5 sm:top-5"
         :aria-describedby="undefined"
         @close-auto-focus="onCloseAutoFocus"
       >
-        <div class="flex items-center justify-between">
-          <DialogTitle class="mono-label">{{ t('a11y.mainNav') }}</DialogTitle>
+        <div class="flex items-center justify-between pl-3">
+          <DialogTitle class="text-sm font-medium text-muted">{{ t('a11y.mainNav') }}</DialogTitle>
           <DialogClose
-            class="inline-flex size-9 items-center justify-center rounded-sm hover:bg-surface-2"
+            class="press inline-flex size-10 items-center justify-center rounded-full bg-chip"
             :aria-label="t('a11y.closeMenu')"
           >
-            <Icon name="lucide:x" class="size-5" aria-hidden="true" />
+            <Icon name="lucide:x" class="size-[18px]" aria-hidden="true" />
           </DialogClose>
         </div>
         <nav :aria-label="t('a11y.mainNav')">
@@ -36,16 +36,46 @@ function onCloseAutoFocus(e: Event) {
             <li v-for="id in navIds" :key="id">
               <a
                 :href="`#${id}`"
-                class="block border-b border-border py-3 text-lg"
-                :class="active === id ? 'text-accent' : 'text-text'"
+                class="flex items-center justify-between rounded-2xl px-3 py-3.5 text-2xl font-semibold tracking-tight"
+                :class="active === id ? 'bg-chip' : ''"
                 @click="open = false"
               >
                 {{ t(`nav.${id}`) }}
+                <Icon name="lucide:arrow-right" class="size-5 text-soft" aria-hidden="true" />
               </a>
             </li>
           </ul>
         </nav>
+        <div class="flex items-center gap-2 border-t border-border px-1 pt-3">
+          <LayoutLangSwitch class="inline-flex" @click="open = false" />
+          <a
+            href="#contact"
+            class="press ml-auto inline-flex h-10 items-center rounded-full bg-btn px-[18px] text-sm font-medium text-btn-text"
+            @click="open = false"
+            >{{ t('header.letsTalk') }}</a
+          >
+        </div>
       </DialogContent>
     </DialogPortal>
   </DialogRoot>
 </template>
+
+<style scoped>
+.menu-panel[data-state='open'] {
+  animation: drop 260ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.menu-overlay[data-state='open'] {
+  animation: fade 200ms ease-out;
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.98);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+</style>

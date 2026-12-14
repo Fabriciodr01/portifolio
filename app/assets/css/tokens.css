@@ -1,48 +1,64 @@
 /* Single source of truth for theme values. Components use Tailwind utilities mapped in main.css @theme. */
 :root {
-  --bg: #fafafa;
+  --bg: #f5f4f1;
   --surface: #ffffff;
-  --surface-2: #f3f4f6;
-  --border: #e6e7ea;
-  --border-strong: #d1d4da;
-  --text: #0b0d10;
-  --text-muted: #5b6270;
-  --accent: #0a6cff; /* TBD */
-  --accent-contrast: #ffffff;
-  --success: #16a34a;
-  --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
-  --glow: color-mix(in srgb, var(--accent) 16%, transparent);
-  --spotlight: color-mix(in srgb, var(--accent) 7%, transparent);
-  --header-bg: color-mix(in srgb, var(--bg) 78%, transparent);
-  --footer-bg: var(--bg);
-  --footer-text: var(--text);
-  --footer-muted: var(--text-muted);
-  --grid-line: color-mix(in srgb, var(--text) 6%, transparent);
-  --shadow: 0 1px 2px rgb(11 13 16 / 0.04), 0 8px 24px -8px rgb(11 13 16 / 0.08);
-  --shadow-lift: 0 2px 4px rgb(11 13 16 / 0.04), 0 16px 40px -12px rgb(11 13 16 / 0.16);
-  --radius: 12px;
-  --radius-sm: 8px;
+  --chip: #f2f0ec;
+  --chip-text: #2e2a26;
+  --border: #e6e3dd;
+  --text: #141210;
+  --text-muted: #4d4842;
+  --text-soft: #736c64;
+  --slot: #e3dfd8;
+
+  --accent: #ff7a1a; /* fills only: buttons, badges, rings, dots */
+  --accent-ink: #141210; /* text on --accent */
+  --accent-text: #a8400a; /* accent-coloured text on --bg / --surface (AA) */
+  --accent-soft: #ffebdc;
+  --dot: #f97316;
+  --available: #22c55e;
+
+  /* Inverse panels (featured project, contact) */
+  --inv: #141210;
+  --inv-text: #ffffff;
+  --inv-muted: #d8d2ca;
+  --inv-chip: #262220;
+  --inv-line: #3a3532;
+
+  /* Primary button */
+  --btn: #141210;
+  --btn-text: #ffffff;
+
+  --shadow: 0 1px 2px rgb(20 18 16 / 0.04), 0 8px 24px rgb(20 18 16 / 0.05);
+  --shadow-pop: 0 16px 40px rgb(20 18 16 / 0.14);
+  --radius-card: 24px;
+  --radius-slide: 28px;
   --header-h: 64px;
-  --header-h-compact: 56px;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .dark {
-  --bg: #08090b;
-  --surface: #0f1115;
-  --surface-2: #161a20;
-  --border: #1f232a;
-  --border-strong: #2d323b;
-  --text: #edeef0;
-  --text-muted: #8b93a1;
-  --accent: #4d8dff; /* TBD */
-  --accent-contrast: #08090b;
-  --success: #34d399;
-  --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
-  --glow: color-mix(in srgb, var(--accent) 22%, transparent);
-  --spotlight: color-mix(in srgb, var(--accent) 10%, transparent);
-  --grid-line: color-mix(in srgb, var(--text) 5%, transparent);
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -8px rgb(0 0 0 / 0.5);
-  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.4), 0 20px 48px -12px rgb(0 0 0 / 0.7);
+  --bg: #0c0b0a;
+  --surface: #161412;
+  --chip: #211e1b;
+  --chip-text: #ddd7cf;
+  --border: #2a2623;
+  --text: #f1eeea;
+  --text-muted: #ada69d;
+  --text-soft: #928a80;
+  --slot: #24201d;
+
+  --accent-text: #ffa466;
+  --accent-soft: #33200f;
+
+  --inv: #1c1916;
+  --inv-text: #f1eeea;
+  --inv-muted: #c8c1b8;
+  --inv-chip: #2c2825;
+  --inv-line: #3f3a35;
+
+  --btn: #f1eeea;
+  --btn-text: #0c0b0a;
+
+  --shadow: none;
+  --shadow-pop: 0 16px 40px rgb(0 0 0 / 0.45);
   color-scheme: dark;
 }

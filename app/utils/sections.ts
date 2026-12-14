@@ -1,3 +1,4 @@
-/** Page order = nav order. */
-export const SECTION_IDS = ['hero', 'experience', 'projects', 'certificates', 'contact'] as const
+/** Page order = nav order = section numbering. */
+export const SECTION_IDS = ['hero', 'projects', 'experience', 'certificates', 'contact'] as const
 export type SectionId = (typeof SECTION_IDS)[number]
+export const sectionIndex = (id: SectionId) => SECTION_IDS.indexOf(id) + 1

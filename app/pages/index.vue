@@ -40,8 +40,8 @@ function useSchemaPerson() {
 <template>
   <div v-if="profile && data">
     <SectionHero :profile="profile" />
-    <SectionExperience :experience="data.experience!" />
     <SectionProjects :projects="data.projects!" />
+    <SectionExperience :experience="data.experience!" />
     <SectionCertificates
       :certificates="data.certificates"
       :education="data.education!"

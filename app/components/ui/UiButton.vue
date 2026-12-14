@@ -3,7 +3,7 @@ const props = withDefaults(
   defineProps<{
     to?: string
     href?: string
-    variant?: 'primary' | 'secondary' | 'ghost'
+    variant?: 'primary' | 'secondary' | 'accent' | 'outline-inv'
     size?: 'sm' | 'md'
     external?: boolean
   }>(),
@@ -12,14 +12,13 @@ const props = withDefaults(
 const NuxtLink = resolveComponent('NuxtLink')
 const tag = computed(() => (props.to ? NuxtLink : props.href ? 'a' : 'button'))
 const classes = computed(() => [
-  'group/btn relative inline-flex items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap select-none',
-  'transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-out-expo active:scale-[0.97] disabled:pointer-events-none disabled:opacity-40',
-  props.size === 'sm' ? 'h-9 px-3.5 text-sm' : 'h-11 px-5 text-sm',
+  'press inline-flex items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap disabled:pointer-events-none disabled:opacity-40',
+  props.size === 'sm' ? 'h-10 px-4 text-sm' : 'h-12 px-6 text-[15px] sm:h-[52px] sm:px-[26px] sm:text-base',
   {
-    primary:
-      'bg-accent text-accent-contrast shadow-[0_0_0_1px_var(--accent),0_8px_24px_-8px_var(--glow)] hover:shadow-[0_0_0_1px_var(--accent),0_10px_32px_-6px_var(--glow)] hover:brightness-110',
-    secondary: 'border border-border bg-surface text-text hover:border-border-strong hover:bg-surface-2',
-    ghost: 'text-muted hover:bg-surface-2 hover:text-text',
+    primary: 'bg-btn text-btn-text hover:opacity-90',
+    secondary: 'border border-border bg-surface text-text hover:border-soft',
+    accent: 'bg-accent font-semibold text-accent-ink hover:brightness-105',
+    'outline-inv': 'border border-inv-line text-inv-text hover:border-inv-muted',
   }[props.variant],
 ])
 </script>

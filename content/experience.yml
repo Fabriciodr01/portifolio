@@ -1,59 +1,55 @@
+# Companies newest first; roles inside a company newest first. Durations are computed from start/end.
 companies:
   - company: Minha Visita
     location: { en-US: 'Novo Hamburgo, RS · Hybrid', pt-BR: 'Novo Hamburgo, RS · Híbrido' }
+    logo: /images/minha-visita.webp
+    logoBg: '#0092CC'
     roles:
       - title: { en-US: Software Engineer, pt-BR: Engenheiro de Software }
         start: 2024-11
         end: 2026-07
-        summary:
-          en-US: Cloud SaaS for field teams — web and hybrid mobile.
-          pt-BR: SaaS em nuvem para equipes de campo — web e mobile híbrido.
         highlights:
           en-US:
-            - Built Vue 3 + Quasar + Capacitor apps with GPS, camera, push notifications, background tasks and offline-first sync.
-            - Shipped releases to the App Store and Google Play.
-            - Migrated PHP REST endpoints to NestJS + GraphQL and built an internal tool for typed GraphQL fragments.
-            - Co-designed the GraphQL schema with the back-end team.
-            - Built an Outlook-style recurrence scheduler, localized in 3 languages.
-            - Gated deploys on Cypress E2E suites in CD, alongside Jest unit tests.
-            - Cut load time by 40%.
-            - Resolved dozens of production incidents.
-            - Promoted to Core Engineering within 2 months.
+            - Native features with Capacitor (GPS, camera, push, background tasks) and offline-first sync.
+            - Migrated the front end from a legacy PHP API to NestJS + GraphQL.
+            - Gated releases with Cypress E2E in CD; shipped to the App Store and Google Play.
+            - Promoted to Core Engineering within two months.
           pt-BR:
-            - Desenvolvi apps em Vue 3 + Quasar + Capacitor com GPS, câmera, push, tarefas em segundo plano e sincronização offline-first.
-            - Publiquei versões na App Store e no Google Play.
-            - Migrei endpoints REST em PHP para NestJS + GraphQL e criei uma ferramenta interna de fragments GraphQL tipados.
-            - Co-desenhei o schema GraphQL com o time de back-end.
-            - Construí um agendador de recorrência estilo Outlook, traduzido em 3 idiomas.
-            - Coloquei suítes E2E em Cypress como gate no CD, junto com testes unitários em Jest.
-            - Reduzi o tempo de carregamento em 40%.
-            - Resolvi dezenas de incidentes em produção.
-            - Promovido para Core Engineering em 2 meses.
+            - Recursos nativos com Capacitor (GPS, câmera, push, tarefas em segundo plano) e sincronização offline-first.
+            - Migrei o front-end de uma API legada em PHP para NestJS + GraphQL.
+            - Releases protegidas por testes E2E em Cypress no CD; publicadas na App Store e no Google Play.
+            - Promovido para Core Engineering em dois meses.
         stack: [Vue 3, TypeScript, Quasar, Capacitor, NestJS, GraphQL, Cypress, Jest]
       - title: { en-US: Technical Support & Systems Analyst, pt-BR: Suporte Técnico & Analista de Sistemas }
         start: 2024-09
         end: 2024-11
         highlights:
           en-US:
-            - Traced production bugs to their root cause with SQL and application telemetry.
-            - Triaged and patched critical issues alongside senior developers.
+            - Investigated production incidents in check-in/check-out, authentication and account status, tracing data through the database with SQL and app telemetry.
+            - Reproduced customer-reported issues in the web and mobile apps and isolated root causes across front end, API and database.
+            - Found bugs and wrote reproducible reports and fix tasks that the engineering team used to resolve issues in production.
+            - Worked directly with customers, turning their feedback from the field into prioritized fixes.
           pt-BR:
-            - Rastreei bugs de produção até a causa raiz com SQL e telemetria da aplicação.
-            - Fiz triagem e correção de problemas críticos junto com desenvolvedores seniores.
-        stack: [SQL]
+            - Investiguei incidentes de produção em check-in/check-out, autenticação e status de conta, rastreando dados no banco com SQL e telemetria do app.
+            - Reproduzi problemas relatados por clientes nos apps web e mobile e isolei a causa raiz entre front-end, API e banco de dados.
+            - Encontrei bugs e escrevi relatórios reproduzíveis e tarefas de correção que o time de engenharia usou para resolver problemas em produção.
+            - Atendi clientes diretamente, transformando o feedback de campo em correções priorizadas.
+        stack: [SQL, App telemetry, Root-cause analysis, Bug reporting, Production support]
   - company: Happy
     location: { en-US: 'Porto Alegre, RS', pt-BR: 'Porto Alegre, RS' }
+    logo: /images/happy.webp
+    logoBg: '#FFFFFF'
     roles:
       - title:
-          en-US: Computer Science & Game Development Instructor
-          pt-BR: Instrutor de Ciência da Computação & Desenvolvimento de Jogos
+          en-US: CS & Game Development Instructor
+          pt-BR: Instrutor de Computação & Desenvolvimento de Jogos
         start: 2023-02
         end: 2024-08
         highlights:
           en-US:
-            - Taught programming fundamentals, logic and object-oriented design to 40+ students.
-            - Guided hands-on 2D and 3D game projects from first idea to finished build.
+            - Taught programming, logic and object-oriented design.
+            - Guided students' 2D and 3D games from first idea to finished build.
           pt-BR:
-            - Ensinei fundamentos de programação, lógica e orientação a objetos para mais de 40 alunos.
-            - Orientei projetos práticos de jogos 2D e 3D da primeira ideia ao build final.
-        stack: [Unity, C#, GameMaker]
+            - Ensinei programação, lógica e orientação a objetos.
+            - Orientei jogos 2D e 3D dos alunos da primeira ideia ao build final.
+        stack: [C#, Unity, OOP, Game design]

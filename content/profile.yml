@@ -1,22 +1,21 @@
 name: Fabricio Dias da Rosa
 headline:
-  en-US: Full Stack Engineer
-  pt-BR: Full Stack Engineer
-location: São Leopoldo, RS · Brazil
-summary:
-  en-US: >-
-    Full Stack Engineer with almost 2 years building B2B SaaS products that run in production every day:
-    cross-platform apps, back-end and DevOps.
-  pt-BR: >-
-    Full Stack Engineer com quase 2 anos construindo produtos B2B SaaS que rodam em produção todos os dias:
-    apps multiplataforma, back-end e DevOps.
-openToRemote: true
+  en-US: Full-stack Software Engineer
+  pt-BR: Engenheiro de Software Full-stack
+location:
+  en-US: Brazil
+  pt-BR: Brasil
+intro:
+  en-US: I'm a software engineer with a passion for building web applications that are both functional and aesthetically pleasing
+  pt-BR: Sou um engenheiro de software apaixonado por construir aplicações web que sejam ao mesmo tempo funcionais e esteticamente agradáveis
+photo: /images/profile.webp
+available: true
 contact:
   email: fabriciodr01@gmail.com
   linkedin: https://www.linkedin.com/in/fabriciodr01
   github: https://github.com/Fabriciodr01
 languages:
   - name: { en-US: Portuguese, pt-BR: Português }
-    level: { en-US: Native, pt-BR: Nativo }
+    level: { en-US: native, pt-BR: nativo }
   - name: { en-US: English, pt-BR: Inglês }
-    level: { en-US: C1 · Advanced, pt-BR: C1 · Avançado }
+    level: { en-US: C1, pt-BR: C1 }

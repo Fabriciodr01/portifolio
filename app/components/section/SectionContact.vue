@@ -1,73 +1,79 @@
 <script setup lang="ts">
 import type { ProfileCollectionItem } from '@nuxt/content'
 
-const props = defineProps<{ profile: ProfileCollectionItem }>()
+defineProps<{ profile: ProfileCollectionItem }>()
 const { t } = useI18n()
 
-const copied = ref(false)
-async function copy() {
-  try {
-    await navigator.clipboard.writeText(props.profile.contact.email)
-    copied.value = true
-    setTimeout(() => (copied.value = false), 2000)
-  } catch {
-    window.location.href = `mailto:${props.profile.contact.email}`
-  }
+// The ring leans a little toward the pointer while it is over the banner.
+const lean = ref({ x: 0, y: 0 })
+function onMove(e: MouseEvent) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const box = (e.currentTarget as HTMLElement).getBoundingClientRect()
+  const dx = (e.clientX - box.left) / box.width - 0.5
+  const dy = (e.clientY - box.top) / box.height - 0.5
+  lean.value = { x: Math.round(dx * 36), y: Math.round(dy * 28) }
 }
 </script>
 
 <template>
-  <section
-    id="contact"
-    aria-labelledby="contact-title"
-    class="relative overflow-hidden border-t border-border"
-  >
-    <div class="grid-bg absolute inset-0" aria-hidden="true" />
-    <div class="glow top-1/3 left-1/2 h-[420px] w-[720px] -translate-x-1/2" aria-hidden="true" />
-
-    <div class="container-page relative flex flex-col items-center py-28 text-center md:py-44">
-      <h2 id="contact-title" v-reveal class="text-gradient max-w-4xl pb-1 text-5xl font-semibold md:text-7xl">
-        {{ t('sections.contact') }}
-      </h2>
-      <p v-reveal="1" class="mt-6 max-w-xl text-lg text-muted">{{ t('contact.lead') }}</p>
-
+  <section id="contact" aria-labelledby="contact-title" class="container-page pb-10">
+    <div
+      v-reveal
+      @mousemove="onMove"
+      @mouseleave="lean = { x: 0, y: 0 }"
+      class="relative flex flex-col gap-8 overflow-hidden rounded-[32px] bg-inv px-6 pt-20 pb-12 text-inv-text sm:px-14 sm:py-[72px] md:flex-row md:items-end md:justify-between"
+    >
       <div
-        v-reveal="2"
-        class="mt-12 flex w-full max-w-xl flex-col items-stretch gap-2 rounded-2xl border border-border bg-surface/80 p-2 shadow-soft backdrop-blur sm:flex-row sm:items-center"
+        class="contact-ring absolute -top-[72px] -right-[72px] size-40 sm:-top-20 sm:-right-[60px] sm:size-80"
+        :style="{ translate: `${lean.x}px ${lean.y}px` }"
+        aria-hidden="true"
       >
-        <a
-          :href="`mailto:${profile.contact.email}`"
-          class="group flex min-w-0 flex-1 items-center gap-3 rounded-xl px-4 py-3 text-left transition-colors hover:bg-surface-2"
-        >
-          <Icon name="lucide:mail" class="size-5 shrink-0 text-accent" aria-hidden="true" />
-          <span class="truncate text-base font-medium text-text md:text-lg">{{ profile.contact.email }}</span>
-        </a>
-        <UiButton variant="primary" class="shrink-0" @click="copy">
-          <Icon :name="copied ? 'lucide:check' : 'lucide:copy'" class="size-4" aria-hidden="true" />
-          <span aria-live="polite">{{ copied ? t('contact.copied') : t('contact.copy') }}</span>
-        </UiButton>
+        <svg viewBox="0 0 100 100" class="size-full rotate-60">
+          <circle class="ring-path" cx="50" cy="50" r="43.75" />
+        </svg>
       </div>
-
-      <div v-reveal="3" class="mt-6 flex flex-wrap justify-center gap-3">
-        <UiButton :href="profile.contact.linkedin" external>
-          <Icon name="lucide:linkedin" class="size-4" aria-hidden="true" />
-          {{ t('contact.linkedin') }}
-          <Icon
-            name="lucide:arrow-up-right"
-            class="size-3.5 text-muted transition-transform duration-300 ease-out-expo group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
-            aria-hidden="true"
-          />
-        </UiButton>
-        <UiButton :href="profile.contact.github" external>
-          <Icon name="lucide:github" class="size-4" aria-hidden="true" />
-          {{ t('contact.github') }}
-          <Icon
-            name="lucide:arrow-up-right"
-            class="size-3.5 text-muted transition-transform duration-300 ease-out-expo group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
-            aria-hidden="true"
-          />
+      <div class="relative max-w-[560px]">
+        <h2
+          id="contact-title"
+          class="text-[2.5rem] leading-[1.04] font-semibold tracking-[-0.045em] text-balance sm:text-[60px]"
+        >
+          {{ t('sections.contact') }}
+        </h2>
+        <p class="mt-5 text-lg leading-relaxed text-inv-muted sm:text-[19px]">{{ t('contact.lead') }}</p>
+      </div>
+      <div class="relative">
+        <UiButton :href="`mailto:${profile.contact.email}`" variant="accent" class="w-full sm:w-auto">
+          {{ t('contact.email') }}
+          <Icon name="lucide:arrow-right" class="size-4" aria-hidden="true" />
         </UiButton>
       </div>
     </div>
   </section>
 </template>
+
+<style scoped>
+/* Drawn in as a stroke when the banner scrolls into view (v-reveal adds .is-visible). */
+.ring-path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 12.5;
+  stroke-linecap: round;
+  stroke-dasharray: 275;
+  stroke-dashoffset: 0;
+}
+/* Only the reveal is animated; hiding on mount is instant. */
+.is-visible .ring-path {
+  transition: stroke-dashoffset 1.6s cubic-bezier(0.65, 0, 0.35, 1) 250ms;
+}
+.reveal:not(.is-visible) .ring-path {
+  stroke-dashoffset: 275; /* circumference: 2π × 43.75 */
+}
+.contact-ring {
+  transition: translate 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal:not(.is-visible) .ring-path {
+    stroke-dashoffset: 0;
+  }
+}
+</style>

@@ -2,12 +2,13 @@
 import { SECTION_IDS } from '~/utils/sections'
 
 const { t } = useI18n()
-const { data: profile } = await useProfile()
 
 const navIds = SECTION_IDS.filter((id) => id !== 'hero')
 const active = useSectionObserver(SECTION_IDS)
 
-const compact = ref(false)
+const scrolled = ref(false)
+// Slides away while scrolling down, comes back on any scroll up.
+const hidden = ref(false)
 const menuOpen = ref(false)
 const menuLoaded = ref(false)
 const menuButton = ref<HTMLButtonElement>()
@@ -16,75 +17,39 @@ function openMenu() {
   menuOpen.value = true
 }
 
-// Sliding pill behind the active nav item.
-const navList = ref<HTMLElement>()
-const pill = reactive({ x: 0, w: 0, visible: false })
-function movePill() {
-  const el = navList.value?.querySelector<HTMLElement>(`[data-nav="${active.value}"]`)
-  if (!el) {
-    pill.visible = false
-    return
-  }
-  pill.x = el.offsetLeft
-  pill.w = el.offsetWidth
-  pill.visible = true
-}
-watch(active, () => nextTick(movePill))
-
 onMounted(() => {
-  const onScroll = () => (compact.value = window.scrollY > 16)
+  let lastY = window.scrollY
+  const onScroll = () => {
+    const y = window.scrollY
+    scrolled.value = y > 8
+    const delta = y - lastY
+    if (Math.abs(delta) < 6) return
+    hidden.value = delta > 0 && y > 120 && !menuOpen.value
+    lastY = y
+  }
   onScroll()
-  movePill()
   window.addEventListener('scroll', onScroll, { passive: true })
-  window.addEventListener('resize', movePill, { passive: true })
-  document.fonts?.ready.then(movePill)
-  onBeforeUnmount(() => {
-    window.removeEventListener('scroll', onScroll)
-    window.removeEventListener('resize', movePill)
-  })
+  onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 })
 </script>
 
 <template>
   <header
-    class="sticky top-0 z-40 border-b backdrop-blur-md backdrop-saturate-150 transition-[height,border-color,background-color] duration-300 ease-out-expo"
-    :class="
-      compact
-        ? 'h-[var(--header-h-compact)] border-border bg-[var(--header-bg)]'
-        : 'h-[var(--header-h)] border-transparent bg-transparent'
-    "
+    class="sticky top-0 z-40 px-3 pt-3 transition-transform duration-300 ease-out sm:px-5 sm:pt-5"
+    :class="hidden ? '-translate-y-[calc(100%+8px)]' : 'translate-y-0'"
+    @focusin="hidden = false"
   >
-    <div class="container-page flex h-full items-center justify-between gap-6">
-      <a href="#hero" class="group flex items-center gap-2.5 font-semibold text-text">
-        <span
-          class="inline-flex size-8 items-center justify-center rounded-lg bg-text font-mono text-xs text-bg transition-transform duration-300 ease-out-expo group-hover:-rotate-6"
-          aria-hidden="true"
-          >FR</span
-        >
-        <span class="hidden sm:inline">{{ profile?.name }}</span>
-        <span class="sr-only sm:hidden">{{ profile?.name }}</span>
-      </a>
-
-      <nav :aria-label="t('a11y.mainNav')" class="hidden md:block">
-        <ul
-          ref="navList"
-          class="relative flex items-center gap-1 rounded-full border border-border bg-surface/60 p-1"
-        >
-          <li
-            class="pointer-events-none absolute top-1 bottom-1 rounded-full bg-surface-2 shadow-soft transition-[transform,width,opacity] duration-300 ease-out-expo"
-            :style="{
-              width: `${pill.w}px`,
-              transform: `translateX(${pill.x - 4}px)`,
-              opacity: pill.visible ? 1 : 0,
-            }"
-            aria-hidden="true"
-          />
-          <li v-for="id in navIds" :key="id" class="relative">
+    <div
+      class="mx-auto flex w-fit items-center gap-2 rounded-full border border-border bg-surface/90 p-1.5 backdrop-blur-md transition-shadow duration-300 lg:gap-4 lg:pl-2"
+      :class="scrolled ? 'shadow-pop' : 'shadow-none'"
+    >
+      <nav :aria-label="t('a11y.mainNav')" class="hidden lg:block">
+        <ul class="flex items-center gap-0.5 text-sm">
+          <li v-for="id in navIds" :key="id">
             <a
               :href="`#${id}`"
-              :data-nav="id"
-              class="block rounded-full px-4 py-1.5 text-sm transition-colors duration-200"
-              :class="active === id ? 'text-text' : 'text-muted hover:text-text'"
+              class="rounded-full px-3 py-1.5 transition-colors duration-150"
+              :class="active === id ? 'bg-chip text-text' : 'text-muted hover:text-text'"
               :aria-current="active === id ? 'location' : undefined"
             >
               {{ t(`nav.${id}`) }}
@@ -94,28 +59,33 @@ onMounted(() => {
       </nav>
 
       <div class="flex items-center gap-1">
-        <LayoutLangSwitch />
+        <LayoutLangSwitch class="hidden lg:inline-flex lg:h-9 lg:px-3 lg:text-[13px]" />
         <LayoutThemeToggle />
-
+        <a
+          href="#contact"
+          class="press hidden h-9 items-center rounded-full bg-btn px-4 text-[13px] font-medium text-btn-text hover:opacity-90 lg:inline-flex"
+          >{{ t('header.letsTalk') }}</a
+        >
         <button
           ref="menuButton"
           type="button"
-          class="ml-1 inline-flex size-9 items-center justify-center rounded-full text-text transition-colors hover:bg-surface-2 md:hidden"
+          class="press inline-flex size-10 items-center justify-center rounded-full bg-btn text-btn-text lg:hidden"
           :aria-label="t('a11y.openMenu')"
           aria-haspopup="dialog"
           :aria-expanded="menuOpen"
           @click="openMenu"
         >
-          <Icon name="lucide:menu" class="size-5" aria-hidden="true" />
+          <Icon name="lucide:menu" class="size-[18px]" aria-hidden="true" />
         </button>
-        <LazyLayoutMobileMenu
-          v-if="menuLoaded"
-          v-model:open="menuOpen"
-          :nav-ids="navIds"
-          :active="active"
-          @closed="menuButton?.focus()"
-        />
       </div>
     </div>
+
+    <LazyLayoutMobileMenu
+      v-if="menuLoaded"
+      v-model:open="menuOpen"
+      :nav-ids="navIds"
+      :active="active"
+      @closed="menuButton?.focus()"
+    />
   </header>
 </template>

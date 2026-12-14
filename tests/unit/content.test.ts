@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { parse } from 'yaml'
@@ -46,11 +46,52 @@ describe('certificate schema', () => {
 })
 
 describe('projects schema', () => {
-  it('allows at most 3 slots', () => {
-    const items = Array.from({ length: 4 }, (_, i) => ({ slug: `s${i}`, status: 'planned' }))
+  const l = { 'en-US': 'x', 'pt-BR': 'x' }
+  const project = (slug: string) => ({
+    slug,
+    title: 'X',
+    status: 'live',
+    category: l,
+    problem: l,
+    approach: l,
+    stack: ['Vue'],
+  })
+  it('accepts a complete project and applies defaults', () => {
+    expect(schemas.projects.parse({ items: [project('a')] }).items[0]).toMatchObject({
+      imageFit: 'cover',
+      featured: false,
+      private: false,
+    })
+  })
+  it('allows at most 3 slides', () => {
+    const items = Array.from({ length: 4 }, (_, i) => project(`s${i}`))
     expect(schemas.projects.safeParse({ items }).success).toBe(false)
   })
-  it('requires full data for live projects', () => {
-    expect(schemas.projects.safeParse({ items: [{ slug: 'a', status: 'live' }] }).success).toBe(false)
+  it('requires problem, approach and stack', () => {
+    const { problem: _p, ...rest } = project('a')
+    expect(schemas.projects.safeParse({ items: [rest] }).success).toBe(false)
+    expect(schemas.projects.safeParse({ items: [{ ...project('a'), stack: [] }] }).success).toBe(false)
+  })
+  it('rejects an unknown status', () => {
+    expect(schemas.projects.safeParse({ items: [{ ...project('a'), status: 'planned' }] }).success).toBe(
+      false,
+    )
+  })
+})
+
+describe('images referenced by content exist in public/', () => {
+  it('every path under /images is a real file', () => {
+    const root = join(import.meta.dirname, '..', '..')
+    const text = ['profile', 'experience', 'projects']
+      .map((f) => readFileSync(join(content, `${f}.yml`), 'utf8'))
+      .concat(
+        readdirSync(join(content, 'certificates')).map((f) =>
+          readFileSync(join(content, 'certificates', f), 'utf8'),
+        ),
+      )
+      .join('\n')
+    const paths = [...text.matchAll(/^\s*(?:photo|logo|image):\s*(\/images\/\S+)/gm)].map((m) => m[1]!)
+    expect(paths.length).toBeGreaterThan(0)
+    for (const p of paths) expect(existsSync(join(root, 'public', p)), p).toBe(true)
   })
 })

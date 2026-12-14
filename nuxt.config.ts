@@ -23,7 +23,10 @@ export default defineNuxtConfig({
     head: {
       htmlAttrs: { lang: 'en' },
       link: [{ rel: 'icon', type: 'image/svg+xml', href: 'favicon.svg' }],
-      meta: [{ name: 'theme-color', content: '#0B0D10' }],
+      meta: [
+        { name: 'theme-color', content: '#F5F4F1', media: '(prefers-color-scheme: light)' },
+        { name: 'theme-color', content: '#0C0B0A', media: '(prefers-color-scheme: dark)' },
+      ],
     },
   },
 
@@ -62,11 +65,20 @@ export default defineNuxtConfig({
     detectBrowserLanguage: false,
   },
 
+  // Self-hosted from npm (@fontsource-variable/*): no third-party font request at build or run time.
   fonts: {
-    defaults: { subsets: ['latin'] }, // covers Portuguese accents
+    defaults: { subsets: ['latin', 'latin-ext'] }, // latin-ext covers Portuguese accents
+    providers: {
+      google: false,
+      googleicons: false,
+      bunny: false,
+      fontshare: false,
+      fontsource: false,
+      adobe: false,
+    },
     families: [
-      { name: 'Inter', provider: 'google', weights: [400, 500, 600, 700] },
-      { name: 'IBM Plex Mono', provider: 'google', weights: [400, 500] },
+      { name: 'Geist Variable', provider: 'npm', weights: ['400 700'] },
+      { name: 'Geist Mono Variable', provider: 'npm', weights: ['400 600'] },
     ],
   },
 
@@ -75,10 +87,10 @@ export default defineNuxtConfig({
     clientBundle: { scan: true },
   },
 
-  image: { provider: 'ipx' },
+  // Images in public/images are pre-optimised WebP at display size, so they're served as-is.
+  image: { provider: 'none' },
 
   runtimeConfig: {
-    githubToken: process.env.GITHUB_TOKEN || '',
     public: { buildDate: new Date().toISOString() },
   },
 
