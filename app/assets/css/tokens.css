@@ -33,6 +33,10 @@
   --radius-card: 24px;
   --radius-slide: 28px;
   --header-h: 64px;
+  /* Space between the header and a section's title, and below a section that fits the screen. */
+  --section-gap: clamp(16px, 4svh, 40px);
+  /* Height a section has once scrolled to: the viewport minus the header and both gaps. */
+  --section-fit: calc(100svh - var(--header-h) - 2 * var(--section-gap));
 }
 
 .dark {

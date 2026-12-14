@@ -54,7 +54,7 @@ app/
   plugins/      reveal (v-reveal scroll fade-in) · lang-scroll (keeps the section in view across a language switch)
   utils/        sections.ts (SECTION_IDS = nav order) · asset.ts
 content/        profile.yml · projects.yml · experience.yml · education.yml · certificates/*.yml
-public/images/  profile · minha-visita · happy · timeways-cover · clube-garimpo-login · ibm-front-end · claude-code-101 (.webp)
+public/images/  profile · minha-visita · happy · timeways-cover · clube-garimpo-login · ibm-front-end · claude-code-101 · udemy-ultimate-csharp · uniasselvi (.webp)
 i18n/locales/   en-US.json · pt-BR.json   # UI strings only, never CV content
 ```
 
@@ -65,8 +65,8 @@ i18n/locales/   en-US.json · pt-BR.json   # UI strings only, never CV content
 | Header       | Compact pill centred at the top, hidden while scrolling down and shown on scroll up: nav (lg+) · EN·PT · light/dark · "Let's talk". Below lg: a small right-aligned pill with theme + hamburger (menu holds nav, EN·PT, Let's talk). No name/badge, no search |
 | Hero         | Centered: round photo (orange ring, pulsing green "available" dot) · h1 name · headline · location (accent text) · intro · 2 buttons · LinkedIn/GitHub/email |
 | Projects     | Carousel (no auto-scroll, no loop), focused slide centred (first/last align to the edge); slides 88% (mobile) / 92% (md+), all the same height, neighbours peek on both sides; no numbering; ←/→ appear on the hovered half when that direction is possible (hover devices), dots below, arrow keys work. Each unfocused slide fades into `--bg` from the side you see (per-slide overlay, so a fade never shows over empty space). Slide: image (or code-editor illustration) + Problem / Approach / Outcome or Status, stack chips, Repository / Visit. Side by side from `lg`, stacked below |
-| Experience   | LinkedIn-style: one card with one continuous timeline line for all companies; gray dots for past roles, orange for the ongoing (or newest) one; companies divided only in the text column. Multi-role company = company header + role dots; single role = role as heading. Durations computed inclusively ("1 yr 9 mos") |
-| Certificates | Grid (no lead text), newest first (featured first if set), then the degree card with languages; "Show all" after 6 |
+| Experience   | LinkedIn-style: title + card fit the screen below the header (`--section-fit`, same `--section-gap` above and below), pinned (sticky) while the page scroll moves the history inside the card, then released at its end, with a hold zone (20% of the viewport, max 200px) at each end where it stays pinned and still (no wheel capture; content keeps its size; a bottom fade shows while there is more; no pinning below 540px of window height), with one continuous timeline line for all companies; gray dots for past roles, orange for the ongoing (or newest) one; companies divided only in the text column. Multi-role company = company header + role dots; single role = role as heading. Durations computed inclusively ("1 yr 9 mos") |
+| Certificates | Grid (no lead text), newest first (featured first if set), then the degree card (school logo) with languages; "Show all" after 6 |
 | Contact      | Dark rounded panel, orange ring, "Have a product in mind?", one "Email me" button |
 | Footer       | Centered "© year name · Built with Nuxt" only. A subtle round up-arrow (`LayoutBackToTop`) fades in at the bottom right when the reader reaches the end of the page (lg+ only) |
 
@@ -82,7 +82,7 @@ i18n/locales/   en-US.json · pt-BR.json   # UI strings only, never CV content
   on section content; contact ring draws itself in (SVG stroke) when the banner scrolls into view and leans slightly toward the pointer; theme switch reveals the new theme as a circle growing from the toggle
   (View Transitions API, instant where unsupported). All off under `prefers-reduced-motion`.
 - Page renders at 100% (an 80% desktop zoom was tried and rejected). No section snapping (tried and rejected).
-- Generous section rhythm: sections end with `pb-32 sm:pb-40 lg:pb-48` so each one gets its own moment.
+- Generous section rhythm: sections end with `pb-32 sm:pb-40 lg:pb-48` so each one gets its own moment. Every section lands `--section-gap` below the header (`scroll-padding-top`); `--section-gap` / `--section-fit` live in `tokens.css`.
 - Mobile first: check 390px, 768px and 1440px. No horizontal overflow (an e2e test enforces it). Touch targets ≥ 40px.
 
 ## 6. Content
