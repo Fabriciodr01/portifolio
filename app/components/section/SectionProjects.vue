@@ -73,7 +73,7 @@ function onFocusIn(e: FocusEvent) {
 </script>
 
 <template>
-  <section id="projects" aria-labelledby="projects-title" class="container-page pb-32 sm:pb-40 lg:pb-48">
+  <section id="projects" aria-labelledby="projects-title" class="container-page mb-[15vh]">
     <UiSectionTitle :title="t('sections.projects')" heading-id="projects-title" />
 
     <div

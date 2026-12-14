@@ -108,4 +108,19 @@ export const schemas = {
     /** Badge or issuer logo under /public, e.g. /images/ibm-front-end.webp */
     logo: publicPath.optional(),
   }),
+  skills: z.object({
+    /** Write a skill one way everywhere: "Vue 3" → "Vue". */
+    aliases: z.record(z.string().min(1), z.string().min(1)).default({}),
+    /** Skills never shown (e.g. a duty rather than a skill). */
+    exclude: z.array(z.string().min(1)).default([]),
+    groups: z
+      .array(
+        z.object({
+          id: z.string().regex(/^[a-z][a-z0-9-]*$/),
+          name: l10n,
+          skills: z.array(z.string().min(1)).min(1),
+        }),
+      )
+      .min(1),
+  }),
 }

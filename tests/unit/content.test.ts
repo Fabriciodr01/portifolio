@@ -8,7 +8,7 @@ const content = join(import.meta.dirname, '..', '..', 'content')
 const load = (f: string) => parse(readFileSync(join(content, f), 'utf8'))
 
 describe('content files', () => {
-  it.each(['profile', 'experience', 'projects', 'education'] as const)('%s.yml is valid', (n) => {
+  it.each(['profile', 'experience', 'projects', 'education', 'skills'] as const)('%s.yml is valid', (n) => {
     const r = schemas[n].safeParse(load(`${n}.yml`))
     expect(r.success, r.success ? '' : JSON.stringify(r.error.issues, null, 2)).toBe(true)
   })

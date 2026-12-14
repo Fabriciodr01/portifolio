@@ -8,13 +8,13 @@
     "mainNav": "Navegação principal",
     "openMenu": "Abrir menu",
     "closeMenu": "Fechar menu",
-    "available": "Disponível para novas vagas",
     "photo": "Foto de {name}"
   },
   "nav": {
     "hero": "Início",
     "projects": "Projetos",
     "experience": "Experiência",
+    "skills": "Habilidades",
     "certificates": "Certificados",
     "contact": "Contato"
   },
@@ -37,6 +37,7 @@
   "sections": {
     "projects": "Projetos",
     "experience": "Onde trabalhei",
+    "skills": "Com o que trabalho",
     "certificates": "Certificados & formação",
     "contact": "Tem um produto em mente?"
   },
@@ -63,12 +64,24 @@
     "years": "{n} ano | {n} anos",
     "months": "{n} mês | {n} meses"
   },
+  "skills": {
+    "intro": "Cada habilidade fica perto das que usei junto com ela. Passe o mouse ou toque em uma para ver as conexões.",
+    "all": "Todas",
+    "filter": "Filtrar habilidades",
+    "idle": "Passe o mouse ou toque em uma habilidade para abrir uma transmissão",
+    "usedIn": "usada em {list}.",
+    "pairedWith": "Costuma andar com {list}.",
+    "node": "{name}, usada em {n}",
+    "byGroup": "Habilidades por grupo"
+  },
   "certificates": {
     "degree": "Graduação",
-    "verify": "Verificar",
     "credential": "ID da credencial",
-    "showAll": "Ver todos ({n})",
-    "showLess": "Ver menos"
+    "view": "Visualização dos certificados",
+    "list": "Lista",
+    "cards": "Cartões",
+    "verified": "Verificado",
+    "scrollRegion": "Certificados e formação"
   },
   "contact": {
     "lead": "Estou aberto a vagas full-stack, front-end e mobile. E-mail é o jeito mais rápido de falar comigo.",

@@ -15,7 +15,10 @@
   --accent-text: #a8400a; /* accent-coloured text on --bg / --surface (AA) */
   --accent-soft: #ffebdc;
   --dot: #f97316;
-  --available: #22c55e;
+  /* Degree card */
+  --gold: #d9a441;
+  --gold-soft: #fbf1d9;
+  --gold-text: #7a5a12;
 
   /* Inverse panels (featured project, contact) */
   --inv: #141210;
@@ -35,8 +38,6 @@
   --header-h: 64px;
   /* Space between the header and a section's title, and below a section that fits the screen. */
   --section-gap: clamp(16px, 4svh, 40px);
-  /* Height a section has once scrolled to: the viewport minus the header and both gaps. */
-  --section-fit: calc(100svh - var(--header-h) - 2 * var(--section-gap));
 }
 
 .dark {
@@ -52,6 +53,10 @@
 
   --accent-text: #ffa466;
   --accent-soft: #33200f;
+
+  --gold: #b88a2e;
+  --gold-soft: #241c0c;
+  --gold-text: #e8c873;
 
   --inv: #1c1916;
   --inv-text: #f1eeea;

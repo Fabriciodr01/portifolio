@@ -10,6 +10,7 @@ export default defineContentConfig({
     experience: single('experience.yml', schemas.experience),
     projects: single('projects.yml', schemas.projects),
     education: single('education.yml', schemas.education),
+    skills: single('skills.yml', schemas.skills),
     certificates: defineCollection({
       type: 'data',
       source: { include: 'certificates/*.yml', exclude: ['certificates/_*.yml'] },
