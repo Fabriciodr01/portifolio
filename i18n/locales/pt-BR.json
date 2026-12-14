@@ -6,7 +6,6 @@
   "a11y": {
     "skip": "Pular para o conteúdo",
     "mainNav": "Navegação principal",
-    "footerNav": "Navegação do rodapé",
     "openMenu": "Abrir menu",
     "closeMenu": "Fechar menu",
     "available": "Disponível para novas vagas",
@@ -21,7 +20,6 @@
   },
   "theme": {
     "label": "Tema de cores",
-    "system": "Sistema",
     "light": "Claro",
     "dark": "Escuro"
   },
@@ -31,16 +29,6 @@
   },
   "header": {
     "letsTalk": "Vamos conversar"
-  },
-  "search": {
-    "open": "Buscar no site",
-    "button": "Buscar",
-    "placeholder": "Buscar seções, projetos, certificados…",
-    "empty": "Nada encontrado para “{q}”",
-    "sections": "Seções",
-    "projects": "Projetos",
-    "certificates": "Certificados",
-    "hint": "Enter para ir · Esc para fechar"
   },
   "hero": {
     "ctaProjects": "Ver meus projetos",
@@ -64,7 +52,7 @@
     "repository": "Repositório",
     "stack": "Tecnologias",
     "visit": "Acessar",
-    "privateNote": "O código fica privado até o lançamento.",
+    "privateNote": "O código-fonte é privado.",
     "previous": "Projeto anterior",
     "next": "Próximo projeto",
     "position": "Projeto {current} de {total}",
@@ -76,7 +64,6 @@
     "months": "{n} mês | {n} meses"
   },
   "certificates": {
-    "lead": "Novos certificados aparecem aqui conforme eu os conquisto.",
     "degree": "Graduação",
     "verify": "Verificar",
     "credential": "ID da credencial",

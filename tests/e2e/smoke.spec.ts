@@ -38,19 +38,25 @@ for (const { path, lang, h2 } of locales) {
       expect(scroll).toBeLessThanOrEqual(client)
     })
 
-    test('theme follows the system and toggles', async ({ page }, info) => {
+    test('theme follows the system and toggles light/dark', async ({ page }, info) => {
       await page.goto(path)
       const html = page.locator('html')
-      if (info.project.name === 'dark') await expect(html).toHaveClass(/\bdark\b/)
+      const startsDark = info.project.name === 'dark'
+      if (startsDark) await expect(html).toHaveClass(/\bdark\b/)
       else await expect(html).not.toHaveClass(/\bdark\b/)
 
       const toggle = page.getByRole('button', { name: /^(Color theme|Tema de cores):/ })
-      await toggle.click() // system → light
-      await toggle.click() // light → dark
-      await expect(html).toHaveClass(/\bdark\b/)
+      await toggle.click()
+      if (startsDark) await expect(html).not.toHaveClass(/\bdark\b/)
+      else await expect(html).toHaveClass(/\bdark\b/)
+      await toggle.click()
+      if (startsDark) await expect(html).toHaveClass(/\bdark\b/)
+      else await expect(html).not.toHaveClass(/\bdark\b/)
     })
 
-    test('project carousel works from buttons and keyboard', async ({ page }) => {
+    test('project carousel works from arrows, dots and keyboard', async ({ page }, info) => {
+      // Reduced motion turns the auto-scroll off, so positions stay put while the test runs.
+      await page.emulateMedia({ reducedMotion: 'reduce' })
       await page.goto(path)
       await page.waitForLoadState('networkidle')
       const slides = page.locator('#projects [aria-roledescription="slide"]')
@@ -58,30 +64,29 @@ for (const { path, lang, h2 } of locales) {
       const dots = page.locator('#projects button[aria-current]')
       await expect(dots.first()).toHaveAccessibleName(/1/)
 
-      await page.locator('#projects button[aria-controls="projects-track"]').nth(1).click()
+      if (info.project.name === 'mobile') {
+        await page.locator('#projects button:not([aria-controls])').nth(1).click()
+      } else {
+        // The arrow on the right half appears while the pointer is over that half.
+        // On the first slide only "next" exists: there is nothing to go back to.
+        const arrows = page.locator('#projects button[aria-controls="projects-track"]')
+        await expect(arrows).toHaveCount(1)
+        const next = arrows.first()
+        await expect(next).toHaveCSS('opacity', '0')
+        const track = page.locator('#projects-track')
+        const box = (await track.boundingBox())!
+        await track.hover({ position: { x: box.width * 0.8, y: 80 } })
+        await expect(next).toHaveCSS('opacity', '1')
+        await next.click()
+      }
       await expect(page.locator('#projects button[aria-current="true"]')).toHaveAccessibleName(/2/)
 
-      await page.locator('#projects [aria-roledescription="carousel"]').focus()
-      await slides.nth(1).locator('a, button').first().focus()
+      await page.locator('#projects button[aria-current="true"]').focus()
       await page.keyboard.press('ArrowRight')
       await expect(page.locator('#projects button[aria-current="true"]')).toHaveAccessibleName(/3/)
     })
   })
 }
-
-test('search palette opens with the keyboard and jumps to a section', async ({ page }, info) => {
-  test.skip(info.project.name === 'mobile', 'keyboard shortcut is desktop only')
-  await page.goto(BASE)
-  await page.waitForLoadState('networkidle')
-  await page.keyboard.press('Control+k')
-  const dialog = page.getByRole('dialog')
-  await expect(dialog).toBeVisible()
-  await page.keyboard.type('certif')
-  await expect(dialog.getByRole('option').first()).toContainText('Certificates')
-  await page.keyboard.press('Enter')
-  await expect(dialog).toBeHidden()
-  await expect(page).toHaveURL(/#certificates$/)
-})
 
 test('language switch keeps the reader on the same section', async ({ page }, info) => {
   await page.goto(BASE)
@@ -144,6 +149,7 @@ test('mobile menu opens, navigates and returns focus', async ({ page }, info) =>
 
 test('carousel swipes on touch screens', async ({ page }, info) => {
   test.skip(info.project.name !== 'mobile', 'mobile only')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto(BASE)
   await page.waitForLoadState('networkidle')
   const track = page.locator('#projects-track')
@@ -155,4 +161,48 @@ test('carousel swipes on touch screens', async ({ page }, info) => {
   await page.mouse.move(box.x + box.width * 0.1, y, { steps: 12 })
   await page.mouse.up()
   await expect(page.locator('#projects button[aria-current="true"]')).toHaveAccessibleName(/2/)
+})
+
+test('back-to-top arrow shows at the bottom (desktop) and returns to the top', async ({ page }, info) => {
+  test.skip(info.project.name === 'mobile', 'desktop only')
+  await page.goto(BASE)
+  await page.waitForLoadState('networkidle')
+  const arrow = page.getByRole('button', { name: 'Back to top' })
+  await expect(arrow).toBeHidden()
+  await page.evaluate(() => window.scrollTo(0, document.getElementById('experience')!.offsetTop))
+  await expect(arrow).toBeHidden()
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
+  await expect(arrow).toBeVisible()
+  await arrow.click()
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
+  await expect(arrow).toBeHidden()
+})
+
+test('focus moves to the other arrow when the clicked one disappears', async ({ page }, info) => {
+  test.skip(info.project.name === 'mobile', 'arrows are for hover devices')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto(BASE)
+  await page.waitForLoadState('networkidle')
+  const next = page.getByRole('button', { name: 'Next project' })
+  await next.focus()
+  await page.keyboard.press('Enter')
+  await page.keyboard.press('Enter')
+  await expect(next).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Previous project' })).toBeFocused()
+})
+
+test('a quick double theme click switches twice without console errors', async ({ page }) => {
+  const errors: string[] = []
+  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.goto(BASE)
+  await page.waitForLoadState('networkidle')
+  const html = page.locator('html')
+  const startsDark = await html.evaluate((el) => el.classList.contains('dark'))
+  const toggle = page.getByRole('button', { name: /^Color theme:/ })
+  await toggle.click()
+  await toggle.click({ delay: 0 })
+  await page.waitForTimeout(900)
+  expect(await html.evaluate((el) => el.classList.contains('dark'))).toBe(startsDark)
+  expect(errors).toEqual([])
 })

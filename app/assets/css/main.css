@@ -121,14 +121,11 @@
   animation: pulse-available 2.4s ease-out infinite;
 }
 
-@keyframes drift {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(40px, 24px) scale(1.15);
-  }
+/* Theme switch: ThemeToggle animates a growing circle on the new snapshot; turn off the default cross-fade. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 /* Scroll reveal, toggled by the v-reveal directive. */

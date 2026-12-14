@@ -20,7 +20,6 @@ const solidBadge = computed(() => props.item.status !== 'in-progress')
 const repoUrl = computed(() =>
   props.item.repo && !props.item.private ? `https://github.com/${props.item.repo}` : null,
 )
-const pad = (n: number) => String(n).padStart(2, '0')
 </script>
 
 <template>
@@ -33,24 +32,49 @@ const pad = (n: number) => String(n).padStart(2, '0')
       :style="{ background: item.imageBg ?? '#1C1916' }"
     >
       <template v-if="item.image">
+        <!-- contain: in the wide stacked panel (< lg) the image fills it; in the taller side-by-side
+             panel (lg+) filling would crop a wide cover's title, so it is framed and inset over a softened copy of itself. -->
+        <NuxtImg
+          v-if="item.imageFit === 'contain'"
+          :src="asset(item.image)"
+          :alt="item.imageAlt ? l.t(item.imageAlt) : ''"
+          width="800"
+          height="450"
+          :loading="index === 0 ? 'eager' : 'lazy'"
+          class="absolute inset-0 size-full object-cover lg:hidden"
+        />
+        <!-- lg+ backdrop: the same cover filling the panel, softened so the framed copy reads first. -->
         <NuxtImg
           v-if="item.imageFit === 'contain'"
           :src="asset(item.image)"
           alt=""
           width="800"
-          height="500"
+          height="450"
           :loading="index === 0 ? 'eager' : 'lazy'"
-          class="absolute inset-0 size-full scale-110 object-cover opacity-70 blur-2xl"
+          class="absolute inset-0 hidden size-full scale-110 object-cover blur-[14px] brightness-[0.6] lg:block"
           aria-hidden="true"
         />
+        <div
+          v-if="item.imageFit === 'contain'"
+          class="absolute inset-0 hidden items-center justify-center p-8 lg:flex"
+        >
+          <NuxtImg
+            :src="asset(item.image)"
+            :alt="item.imageAlt ? l.t(item.imageAlt) : ''"
+            width="800"
+            height="450"
+            :loading="index === 0 ? 'eager' : 'lazy'"
+            class="h-auto max-h-full w-full rounded-2xl object-contain shadow-[0_18px_40px_-12px_rgb(0_0_0/0.45)]"
+          />
+        </div>
         <NuxtImg
+          v-else
           :src="asset(item.image)"
           :alt="item.imageAlt ? l.t(item.imageAlt) : ''"
           width="800"
           height="500"
           :loading="index === 0 ? 'eager' : 'lazy'"
-          class="absolute inset-0 size-full"
-          :class="item.imageFit === 'contain' ? 'object-contain' : 'object-cover object-[center_40%]'"
+          class="absolute inset-0 size-full object-cover object-[center_40%]"
         />
       </template>
       <SectionProjectIllustration v-else />
@@ -64,8 +88,7 @@ const pad = (n: number) => String(n).padStart(2, '0')
           >{{ t(`projects.${item.status}`) }}</span
         >
         <span class="font-mono text-[13px]" :class="inv ? 'text-inv-muted' : 'text-muted'">
-          {{ pad(index + 1) }} · {{ l.t(item.category)
-          }}<template v-if="item.private"> · {{ t('projects.private') }}</template>
+          {{ l.t(item.category) }}<template v-if="item.private"> · {{ t('projects.private') }}</template>
         </span>
       </div>
 

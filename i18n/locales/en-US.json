@@ -6,7 +6,6 @@
   "a11y": {
     "skip": "Skip to content",
     "mainNav": "Main navigation",
-    "footerNav": "Footer navigation",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "available": "Available for new roles",
@@ -21,7 +20,6 @@
   },
   "theme": {
     "label": "Color theme",
-    "system": "System",
     "light": "Light",
     "dark": "Dark"
   },
@@ -31,16 +29,6 @@
   },
   "header": {
     "letsTalk": "Let's talk"
-  },
-  "search": {
-    "open": "Search the site",
-    "button": "Search",
-    "placeholder": "Search sections, projects, certificates…",
-    "empty": "Nothing matches “{q}”",
-    "sections": "Sections",
-    "projects": "Projects",
-    "certificates": "Certificates",
-    "hint": "Enter to go · Esc to close"
   },
   "hero": {
     "ctaProjects": "See my projects",
@@ -64,7 +52,7 @@
     "repository": "Repository",
     "stack": "Stack",
     "visit": "Visit",
-    "privateNote": "Source is private until launch.",
+    "privateNote": "The source code is private.",
     "previous": "Previous project",
     "next": "Next project",
     "position": "Project {current} of {total}",
@@ -76,7 +64,6 @@
     "months": "{n} mo | {n} mos"
   },
   "certificates": {
-    "lead": "New certificates land here as I earn them.",
     "degree": "Degree",
     "verify": "Verify",
     "credential": "Credential ID",

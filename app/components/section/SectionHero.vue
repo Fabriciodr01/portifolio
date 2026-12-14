@@ -10,7 +10,7 @@ const delay = (i: number) => ({ animationDelay: `${i * 0.1}s` })
 <template>
   <section id="hero" aria-labelledby="hero-title" class="container-page">
     <div
-      class="mx-auto flex max-w-[800px] flex-col items-center pt-14 pb-20 text-center sm:pt-[88px] sm:pb-28"
+      class="mx-auto flex max-w-[800px] flex-col items-center pt-14 pb-28 text-center sm:pt-[88px] sm:pb-40"
     >
       <div class="rise relative size-28 rounded-full bg-accent p-1 sm:size-32" :style="delay(0)">
         <NuxtImg

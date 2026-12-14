@@ -15,10 +15,10 @@ If something is missing, leave a `TODO(content)` and ask. No statistics/KPI tile
 | -------- | ------------------------------------------------------------------------------------------------------------ |
 | App      | **Nuxt 4** (`app/` dir), Vue 3 `<script setup lang="ts">`, TypeScript **strict**, pnpm, Node 22              |
 | i18n     | `@nuxtjs/i18n`: `en-US` at `/`, `pt-br` at `/pt-br` (content keyed by tag `pt-BR`); detection inline in `app.vue` |
-| Theme    | `@nuxtjs/color-mode`: system / light / dark, `.dark` on `<html>`                                             |
+| Theme    | `@nuxtjs/color-mode`: light / dark toggle, starts from the browser setting; `.dark` on `<html>`                                           |
 | Styling  | Tailwind CSS v4; every colour is a CSS variable in `app/assets/css/tokens.css`, mapped in `main.css @theme`  |
 | Fonts    | `@nuxt/fonts` with the **npm** provider: `@fontsource-variable/geist` + `geist-mono` (self-hosted, no Google) |
-| UI       | Reka UI (dialogs for mobile menu + search), `embla-carousel-vue` (projects), `@nuxt/icon` (Lucide)           |
+| UI       | Reka UI (mobile menu dialog), `embla-carousel-vue` (projects), `@nuxt/icon` (Lucide) |
 | Content  | `@nuxt/content` v3 YAML data collections, validated by zod (`shared/content-schemas.ts`) + `modules/content-guard.ts` |
 | Images   | `@nuxt/image` with provider `none`: files in `public/images/` are pre-optimised WebP; always `:src="asset(path)"` (adds the base URL) |
 | Tests    | Vitest (schemas, content files, images exist), Playwright (desktop light, desktop dark, mobile Pixel 7)       |
@@ -46,7 +46,7 @@ pnpm cert:new       # scaffold a certificate YAML (see §6)
 app/
   app.vue  pages/index.vue           # index composes: Hero → Projects → Experience → Certificates → Contact
   components/
-    layout/     AppHeader (floating pill, ⌘K, hamburger < lg) · MobileMenu · SearchPalette · LangSwitch · ThemeToggle · AppFooter
+    layout/     AppHeader (floating pill, hides on scroll down, hamburger < lg) · MobileMenu · LangSwitch · ThemeToggle · AppFooter · BackToTop
     section/    SectionHero · SectionProjects (Embla) · ProjectCard · ProjectIllustration · SectionExperience · SectionCertificates · SectionContact
     experience/ Logo · RoleBody
     ui/         UiButton · UiChip · UiSectionTitle
@@ -54,7 +54,7 @@ app/
   plugins/      reveal (v-reveal scroll fade-in) · lang-scroll (keeps the section in view across a language switch)
   utils/        sections.ts (SECTION_IDS = nav order) · asset.ts
 content/        profile.yml · projects.yml · experience.yml · education.yml · certificates/*.yml
-public/images/  profile · minha-visita · happy · timeways-cover · clube-garimpo-login · ibm-front-end (.webp)
+public/images/  profile · minha-visita · happy · timeways-cover · clube-garimpo-login · ibm-front-end · claude-code-101 (.webp)
 i18n/locales/   en-US.json · pt-BR.json   # UI strings only, never CV content
 ```
 
@@ -62,13 +62,13 @@ i18n/locales/   en-US.json · pt-BR.json   # UI strings only, never CV content
 
 | Section      | Pattern                                                                                                                   |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------- |
-| Header       | Floating rounded bar: FR badge · nav (lg+) · Search ⌘K / Ctrl K / `/` · EN·PT · theme · "Let's talk". Below lg: search, theme, hamburger (menu holds nav, EN·PT, Let's talk) |
+| Header       | Compact pill centred at the top, hidden while scrolling down and shown on scroll up: nav (lg+) · EN·PT · light/dark · "Let's talk". Below lg: a small right-aligned pill with theme + hamburger (menu holds nav, EN·PT, Let's talk). No name/badge, no search |
 | Hero         | Centered: round photo (orange ring, pulsing green "available" dot) · h1 name · headline · location (accent text) · intro · 2 buttons · LinkedIn/GitHub/email |
-| Projects     | Carousel, slides 92% (mobile) / 86% (md+) with a peek; counter + ←/→ in the title row, dots below. Slide: image (or code-editor illustration) + Problem / Approach / Outcome or Status, stack chips, Repository / Visit. Side by side from `lg`, stacked below |
-| Experience   | LinkedIn-style: one card; multi-role company = company header + roles on a dotted timeline; single role = role as heading. Durations computed inclusively ("1 yr 9 mos") |
-| Certificates | Grid, newest first (featured first if set), then the degree card with languages; "Show all" after 6 |
+| Projects     | Carousel (no auto-scroll, no loop), focused slide centred (first/last align to the edge); slides 88% (mobile) / 92% (md+), all the same height, neighbours peek on both sides; no numbering; ←/→ appear on the hovered half when that direction is possible (hover devices), dots below, arrow keys work. Each unfocused slide fades into `--bg` from the side you see (per-slide overlay, so a fade never shows over empty space). Slide: image (or code-editor illustration) + Problem / Approach / Outcome or Status, stack chips, Repository / Visit. Side by side from `lg`, stacked below |
+| Experience   | LinkedIn-style: one card with one continuous timeline line for all companies; gray dots for past roles, orange for the ongoing (or newest) one; companies divided only in the text column. Multi-role company = company header + role dots; single role = role as heading. Durations computed inclusively ("1 yr 9 mos") |
+| Certificates | Grid (no lead text), newest first (featured first if set), then the degree card with languages; "Show all" after 6 |
 | Contact      | Dark rounded panel, orange ring, "Have a product in mind?", one "Email me" button |
-| Footer       | © year · Built with Nuxt · LinkedIn · GitHub · Back to top |
+| Footer       | Centered "© year name · Built with Nuxt" only. A subtle round up-arrow (`LayoutBackToTop`) fades in at the bottom right when the reader reaches the end of the page (lg+ only) |
 
 ## 5. Design rules
 
@@ -79,7 +79,10 @@ i18n/locales/   en-US.json · pt-BR.json   # UI strings only, never CV content
 - **Background stays plain**: no glows, dot grids, floating symbols, watermarks or section bands (all tried and rejected).
 - Section titles: no eyebrow labels, no trailing periods.
 - Motion: hero items rise in sequence; green dot pulses; `.card-lift` lifts 4px on hover; `.press` scales .97; `v-reveal`
-  on section content; contact ring drifts. All off under `prefers-reduced-motion`.
+  on section content; contact ring draws itself in (SVG stroke) when the banner scrolls into view and leans slightly toward the pointer; theme switch reveals the new theme as a circle growing from the toggle
+  (View Transitions API, instant where unsupported). All off under `prefers-reduced-motion`.
+- Page renders at 100% (an 80% desktop zoom was tried and rejected). No section snapping (tried and rejected).
+- Generous section rhythm: sections end with `pb-32 sm:pb-40 lg:pb-48` so each one gets its own moment.
 - Mobile first: check 390px, 768px and 1440px. No horizontal overflow (an e2e test enforces it). Touch targets ≥ 40px.
 
 ## 6. Content
@@ -94,12 +97,12 @@ Localized strings are `{ en-US: "...", pt-BR: "..." }`; proper names stay plain 
   title: Timeways API                 # string, or { en-US, pt-BR } for descriptive titles
   status: live                        # live | in-progress | launching-soon
   featured: true                      # dark inverse slide
-  private: false                      # true: no repo link, "Source is private until launch."
+  private: false                      # true: no repo link, "The source code is private."
   category: { en-US: ..., pt-BR: ... }
   image: /images/timeways-cover.webp  # omit → code-editor illustration
   imageAlt: { en-US: ..., pt-BR: ... }
-  imageBg: '#2A231C'
-  imageFit: contain                   # contain: whole image over a blurred copy (covers with titles); default cover
+  imageBg: '#EAD7BC'
+  imageFit: contain                   # contain: fills the stacked panel (< lg), framed and inset over a blurred, dimmed copy of itself side by side (lg+) so a wide cover keeps its title; default cover
   repo: Fabriciodr01/timeways-api     # optional
   url: https://...                    # optional live link → "Visit"
   problem / approach: { en-US, pt-BR } # required

@@ -35,5 +35,6 @@ useSeoMeta({
       <NuxtPage />
     </main>
     <LayoutAppFooter />
+    <LayoutBackToTop />
   </div>
 </template>

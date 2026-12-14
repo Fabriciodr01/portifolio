@@ -25,12 +25,12 @@ const hiddenCount = computed(() => sorted.value.length - INITIAL)
 </script>
 
 <template>
-  <section id="certificates" aria-labelledby="certificates-title" class="container-page pb-24 sm:pb-28">
-    <UiSectionTitle :title="t('sections.certificates')" heading-id="certificates-title">
-      <template #aside>
-        <p class="max-w-[440px] text-lg text-muted">{{ t('certificates.lead') }}</p>
-      </template>
-    </UiSectionTitle>
+  <section
+    id="certificates"
+    aria-labelledby="certificates-title"
+    class="container-page pb-32 sm:pb-40 lg:pb-48"
+  >
+    <UiSectionTitle :title="t('sections.certificates')" heading-id="certificates-title" />
 
     <ul id="certificate-list" class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-4">
       <li v-for="c in visible" :key="c.id" v-reveal>
