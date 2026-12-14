@@ -19,9 +19,9 @@ function onMove(e: MouseEvent) {
   <section id="contact" aria-labelledby="contact-title" class="container-page pb-10">
     <div
       v-reveal
+      class="relative flex flex-col gap-8 overflow-hidden rounded-[32px] bg-inv px-6 pt-20 pb-12 text-inv-text sm:px-14 sm:py-[72px] md:flex-row md:items-end md:justify-between"
       @mousemove="onMove"
       @mouseleave="lean = { x: 0, y: 0 }"
-      class="relative flex flex-col gap-8 overflow-hidden rounded-[32px] bg-inv px-6 pt-20 pb-12 text-inv-text sm:px-14 sm:py-[72px] md:flex-row md:items-end md:justify-between"
     >
       <div
         class="contact-ring absolute -top-[72px] -right-[72px] size-40 sm:-top-20 sm:-right-[60px] sm:size-80"
