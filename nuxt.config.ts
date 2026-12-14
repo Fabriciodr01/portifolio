@@ -24,7 +24,7 @@ export default defineNuxtConfig({
       htmlAttrs: { lang: 'en' },
       link: [{ rel: 'icon', type: 'image/svg+xml', href: 'favicon.svg' }],
       meta: [
-        { name: 'theme-color', content: '#F0EEEA', media: '(prefers-color-scheme: light)' },
+        { name: 'theme-color', content: '#F5F4F1', media: '(prefers-color-scheme: light)' },
         { name: 'theme-color', content: '#0C0B0A', media: '(prefers-color-scheme: dark)' },
       ],
     },

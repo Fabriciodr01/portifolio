@@ -398,6 +398,7 @@ onBeforeUnmount(() => {
   border-bottom: 1px solid var(--border);
   overflow: hidden;
   touch-action: pan-y;
+  background: var(--field-bg);
 }
 /* Dot grid (the one allowed exception to the plain background), plus an accent copy around the pointer. */
 .field::before,
@@ -699,6 +700,7 @@ onBeforeUnmount(() => {
     display: flex;
     flex-direction: column;
     height: auto;
+    background: none;
     padding: 0 20px 24px;
     border-bottom: 0;
   }

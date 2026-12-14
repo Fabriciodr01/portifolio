@@ -74,7 +74,7 @@ i18n/locales/   en-US.json · pt-BR.json   # UI strings only, never CV content
 
 ## 5. Design rules
 
-- Tokens (light / dark) live only in `tokens.css`: bg `#F0EEEA`/`#0C0B0A`, surface `#FFF`/`#161412`, border `#E6E3DD`/`#2A2623`,
+- Tokens (light / dark) live only in `tokens.css`: bg `#F5F4F1`/`#0C0B0A`, surface `#FFF`/`#161412`, border `#E6E3DD`/`#2A2623`,
   text `#141210`/`#F1EEEA`, muted `#4D4842`/`#ADA69D`, accent `#FF7A1A` (fills only; text on it `#141210`), accent text
   `#A8400A`/`#FFA466` (AA on bg). Gold (degree card only): `--gold`, `--gold-soft`, `--gold-text`. No raw hex in components except fixed illustration art and content-provided `imageBg`/`logoBg`.
 - Radius: cards 24px, slides 28px, pills/buttons full. Soft shadow in light, none in dark.
