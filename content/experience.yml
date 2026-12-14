@@ -3,7 +3,7 @@ companies:
   - company: Minha Visita
     location: { en-US: 'Novo Hamburgo, RS · Hybrid', pt-BR: 'Novo Hamburgo, RS · Híbrido' }
     logo: /images/minha-visita.webp
-    logoBg: '#0B1A24'
+    logoBg: '#0092CC'
     roles:
       - title: { en-US: Software Engineer, pt-BR: Engenheiro de Software }
         start: 2024-11

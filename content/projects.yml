@@ -5,41 +5,24 @@ items:
   - slug: timeways-api
     title: Timeways API
     status: live
-    featured: true
     category: { en-US: Back-end · REST API, pt-BR: Back-end · API REST }
     image: /images/timeways-cover.webp
     imageAlt:
       en-US: 'Timeways API cover: a floating golden citadel among canyon cliffs'
       pt-BR: 'Capa da Timeways API: uma cidadela dourada flutuando entre cânions'
-    imageBg: '#2A231C'
+    imageBg: '#EAD7BC'
     imageFit: contain
     repo: Fabriciodr01/timeways-api
     problem:
       en-US: 'Calendars need strict data ownership: users must only see and change their own events.'
       pt-BR: 'Calendários exigem posse estrita dos dados: cada usuário só pode ver e alterar os próprios eventos.'
     approach:
-      en-US: Layered ASP.NET Core design with JWT auth and validation at the edges.
-      pt-BR: Arquitetura em camadas com ASP.NET Core, autenticação JWT e validação nas bordas.
+      en-US: A layered design where every request is authenticated and input is validated at the edges, before it reaches the core.
+      pt-BR: Uma arquitetura em camadas em que toda requisição é autenticada e a entrada é validada nas bordas, antes de chegar ao núcleo.
     outcome:
-      en-US: Unit and integration tests against a real Postgres run in CI on every push.
-      pt-BR: Testes unitários e de integração contra um Postgres real rodam no CI a cada push.
+      en-US: Unit and integration tests against a real database run automatically on every push.
+      pt-BR: Testes unitários e de integração contra um banco de dados real rodam automaticamente a cada push.
     stack: [C#, ASP.NET Core, EF Core, PostgreSQL, xUnit, Docker]
-
-  - slug: portfolio
-    title: { en-US: This portfolio, pt-BR: Este portfólio }
-    status: in-progress
-    category: { en-US: Front-end · Website, pt-BR: Front-end · Site }
-    repo: Fabriciodr01/portifolio
-    problem:
-      en-US: A portfolio I can keep current without touching code every time I ship a project or earn a certificate.
-      pt-BR: Um portfólio que eu consiga manter atualizado sem mexer no código a cada projeto entregue ou certificado conquistado.
-    approach:
-      en-US: Static Nuxt 4 site with content in YAML, English and Portuguese, and light and dark themes.
-      pt-BR: Site estático em Nuxt 4 com conteúdo em YAML, em inglês e português, com temas claro e escuro.
-    progress:
-      en-US: Redesigned and rebuilt; new projects and certificates are added as content files.
-      pt-BR: Redesenhado e reconstruído; novos projetos e certificados entram como arquivos de conteúdo.
-    stack: [Nuxt 4, Vue 3, TypeScript, Nuxt Content, Tailwind CSS, i18n]
 
   - slug: clube-garimpo
     title: Clube Garimpo
@@ -55,9 +38,25 @@ items:
       en-US: Thrift shoppers have no single place to find brechós, their pieces and their events nearby.
       pt-BR: Quem garimpa não tem um lugar único para encontrar brechós, suas peças e seus eventos por perto.
     approach:
-      en-US: 'One React Native app for Android and iOS: a map with radius search, store profiles, events and a personalized home.'
-      pt-BR: 'Um app React Native para Android e iOS: mapa com busca por raio, perfis de brechós, eventos e uma home personalizada.'
+      en-US: 'One app for Android and iOS: a map with radius search, store profiles, events and a personalized home.'
+      pt-BR: 'Um único app para Android e iOS: mapa com busca por raio, perfis de brechós, eventos e uma home personalizada.'
     progress:
       en-US: MVP in development, heading to the App Store and Google Play.
       pt-BR: MVP em desenvolvimento, a caminho da App Store e do Google Play.
-    stack: [React Native, Expo, TypeScript, NativeWind, Supabase, PostGIS, Cloudflare R2, PostHog]
+    stack: [Vue, Nuxt, Capacitor, TypeScript, Supabase]
+
+  - slug: portfolio
+    title: { en-US: This portfolio, pt-BR: Este portfólio }
+    status: in-progress
+    category: { en-US: Front-end · Website, pt-BR: Front-end · Site }
+    repo: Fabriciodr01/portifolio
+    problem:
+      en-US: A portfolio I can keep current without touching code every time I ship a project or earn a certificate.
+      pt-BR: Um portfólio que eu consiga manter atualizado sem mexer no código a cada projeto entregue ou certificado conquistado.
+    approach:
+      en-US: A static site where projects and certificates live in plain content files, in English and Portuguese, with light and dark themes.
+      pt-BR: Um site estático em que projetos e certificados ficam em arquivos de conteúdo simples, em inglês e português, com temas claro e escuro.
+    progress:
+      en-US: Redesigned and rebuilt; new projects and certificates are added as content files.
+      pt-BR: Redesenhado e reconstruído; novos projetos e certificados entram como arquivos de conteúdo.
+    stack: [Nuxt 4, Vue 3, TypeScript, Nuxt Content, Tailwind CSS, i18n]
