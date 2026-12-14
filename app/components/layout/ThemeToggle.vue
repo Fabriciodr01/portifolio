@@ -20,15 +20,15 @@ function cycle() {
   <ClientOnly>
     <button
       type="button"
-      class="inline-flex size-9 items-center justify-center rounded-sm text-muted transition-colors duration-150 hover:bg-surface-2 hover:text-text"
+      class="press inline-flex h-10 w-11 items-center justify-center rounded-full bg-chip text-text"
       :aria-label="`${t('theme.label')}: ${t(`theme.${current}`)}`"
       :title="`${t('theme.label')}: ${t(`theme.${current}`)}`"
       @click="cycle"
     >
-      <Icon :name="icons[current]" class="size-[18px]" aria-hidden="true" />
+      <Icon :name="icons[current]" class="size-4" aria-hidden="true" />
     </button>
     <template #fallback>
-      <span class="inline-block size-9" aria-hidden="true" />
+      <span class="inline-block h-10 w-11 rounded-full bg-chip" aria-hidden="true" />
     </template>
   </ClientOnly>
 </template>

@@ -1,11 +1,11 @@
 <script setup lang="ts">
-withDefaults(defineProps<{ size?: 'sm' | 'md' }>(), { size: 'sm' })
+withDefaults(defineProps<{ inverse?: boolean }>(), { inverse: false })
 </script>
 
 <template>
   <span
-    class="inline-flex items-center rounded-sm border border-border bg-surface-2 font-mono text-muted"
-    :class="size === 'sm' ? 'px-2 py-0.5 text-xs' : 'px-3 py-1 text-sm text-text'"
+    class="inline-flex items-center rounded-full px-[11px] py-[5px] font-mono text-[12.5px] leading-tight"
+    :class="inverse ? 'bg-inv-chip text-inv-text' : 'bg-chip text-chip-text'"
   >
     <slot />
   </span>

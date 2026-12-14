@@ -26,7 +26,7 @@ useSeoMeta({
   <div class="flex min-h-dvh flex-col">
     <a
       href="#main"
-      class="sr-only z-50 rounded-sm bg-accent px-4 py-2 text-accent-contrast focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+      class="sr-only z-50 rounded-full bg-accent px-4 py-2 font-medium text-accent-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
     >
       {{ t('a11y.skip') }}
     </a>

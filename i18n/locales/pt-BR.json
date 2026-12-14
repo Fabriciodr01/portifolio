@@ -1,21 +1,21 @@
 {
   "meta": {
-    "title": "Fabricio Dias da Rosa — Engenheiro de Software",
-    "description": "Engenheiro de Software criando produtos web e mobile com Vue, TypeScript e NestJS. No Brasil, aberto a trabalho remoto."
+    "title": "Fabricio Dias da Rosa — Engenheiro de Software Full-stack",
+    "description": "Engenheiro de software full-stack construindo produtos web e mobile com Vue, TypeScript e NestJS. No Brasil, aberto a trabalho remoto."
   },
   "a11y": {
     "skip": "Pular para o conteúdo",
     "mainNav": "Navegação principal",
     "footerNav": "Navegação do rodapé",
     "openMenu": "Abrir menu",
-    "closeMenu": "Fechar menu"
+    "closeMenu": "Fechar menu",
+    "available": "Disponível para novas vagas",
+    "photo": "Foto de {name}"
   },
   "nav": {
     "hero": "Início",
-    "services": "O que faço",
-    "experience": "Experiência",
     "projects": "Projetos",
-    "skills": "Habilidades",
+    "experience": "Experiência",
     "certificates": "Certificados",
     "contact": "Contato"
   },
@@ -29,70 +29,66 @@
     "label": "Idioma",
     "switchTo": "Switch to English"
   },
+  "header": {
+    "letsTalk": "Vamos conversar"
+  },
+  "search": {
+    "open": "Buscar no site",
+    "button": "Buscar",
+    "placeholder": "Buscar seções, projetos, certificados…",
+    "empty": "Nada encontrado para “{q}”",
+    "sections": "Seções",
+    "projects": "Projetos",
+    "certificates": "Certificados",
+    "hint": "Enter para ir · Esc para fechar"
+  },
   "hero": {
-    "eyebrow": "Portfólio",
-    "kpiLabel": "Principais resultados",
-    "ctaContact": "Entrar em contato",
-    "ctaWork": "Ver experiência"
+    "ctaProjects": "Ver meus projetos",
+    "ctaContact": "Entrar em contato"
   },
   "sections": {
-    "services": "O que faço.",
-    "experience": "Experiência.",
-    "projects": "Projetos.",
-    "skills": "Habilidades.",
-    "certificates": "Certificados & formação.",
-    "contact": "Vamos construir algo."
-  },
-  "experience": {
-    "present": "Atual",
-    "showDetails": "Ver detalhes",
-    "years": "{n} ano | {n} anos",
-    "months": "{n} mês | {n} meses"
+    "projects": "Projetos",
+    "experience": "Onde trabalhei",
+    "certificates": "Certificados & formação",
+    "contact": "Tem um produto em mente?"
   },
   "projects": {
     "live": "No ar",
-    "planned": "Em breve",
-    "plannedBody": "Um novo projeto está em andamento. Ele aparece aqui quando for lançado.",
-    "viewRepo": "Ver repositório",
-    "stars": "{n} estrela | {n} estrelas",
-    "language": "Linguagem",
-    "lastPush": "Atualizado em {date}",
+    "in-progress": "Em andamento",
+    "launching-soon": "Lançamento em breve",
+    "private": "Privado",
+    "problem": "Problema",
+    "approach": "Abordagem",
+    "outcome": "Resultado",
+    "status": "Status",
+    "repository": "Repositório",
+    "stack": "Tecnologias",
+    "visit": "Acessar",
+    "privateNote": "O código fica privado até o lançamento.",
     "previous": "Projeto anterior",
     "next": "Próximo projeto",
     "position": "Projeto {current} de {total}",
     "goTo": "Ir para o projeto {n}"
   },
-  "skills": {
-    "all": "Todas",
-    "filterLabel": "Filtrar habilidades por área"
+  "experience": {
+    "present": "Atual",
+    "years": "{n} ano | {n} anos",
+    "months": "{n} mês | {n} meses"
   },
   "certificates": {
-    "education": "Formação",
-    "certificates": "Certificados",
-    "issued": "Emitido em {date}",
-    "expires": "Expira em {date}",
-    "credential": "ID da credencial",
+    "lead": "Novos certificados aparecem aqui conforme eu os conquisto.",
+    "degree": "Graduação",
     "verify": "Verificar",
+    "credential": "ID da credencial",
     "showAll": "Ver todos ({n})",
-    "showLess": "Ver menos",
-    "featured": "Destaque",
-    "languages": "Idiomas"
+    "showLess": "Ver menos"
   },
   "contact": {
-    "lead": "Estou aberto a vagas full-stack, front-end e back-end. O jeito mais rápido de falar comigo é por e-mail.",
-    "email": "E-mail",
-    "linkedin": "LinkedIn",
-    "github": "GitHub",
-    "remote": "Aberto a remoto",
-    "copy": "Copiar e-mail",
-    "copied": "Copiado"
+    "lead": "Estou aberto a vagas full-stack, front-end e mobile. E-mail é o jeito mais rápido de falar comigo.",
+    "email": "Mande um e-mail"
   },
   "footer": {
-    "rights": "Todos os direitos reservados.",
-    "updated": "Atualizado em {date}",
-    "sections": "Seções",
-    "elsewhere": "Em outros lugares",
-    "builtWith": "Feito com Nuxt, gerado estaticamente.",
+    "builtWith": "Feito com Nuxt",
     "backToTop": "Voltar ao topo"
   }
 }

@@ -2,80 +2,110 @@
 import type { ProjectsCollectionItem } from '@nuxt/content'
 
 type Item = ProjectsCollectionItem['items'][number]
-type LiveItem = Extract<Item, { status: 'live' }>
 
 const props = defineProps<{ item: Item; index: number }>()
 const { t } = useI18n()
 const l = useLocalized()
 
-const live = computed(() => (props.item.status === 'live' ? (props.item as LiveItem) : null))
-const { data: stats } = live.value ? await useGithubRepo(live.value.repo) : { data: ref(null) }
-const repoUrl = computed(() =>
-  live.value ? (stats.value?.url ?? `https://github.com/${live.value.repo}`) : '',
+const inv = computed(() => props.item.featured)
+const facts = computed(() =>
+  [
+    { key: 'problem', value: props.item.problem },
+    { key: 'approach', value: props.item.approach },
+    props.item.outcome ? { key: 'outcome', value: props.item.outcome } : null,
+    props.item.progress ? { key: 'status', value: props.item.progress } : null,
+  ].filter((f) => f !== null),
 )
+const solidBadge = computed(() => props.item.status !== 'in-progress')
+const repoUrl = computed(() =>
+  props.item.repo && !props.item.private ? `https://github.com/${props.item.repo}` : null,
+)
+const pad = (n: number) => String(n).padStart(2, '0')
 </script>
 
 <template>
-  <UiCard v-if="live" as="article" class="flex h-full flex-col gap-4">
-    <div class="flex items-center justify-between gap-3">
-      <span class="mono-label">{{ String(index + 1).padStart(2, '0') }}</span>
-      <span class="inline-flex items-center gap-1.5 font-mono text-xs text-accent">
-        <span class="size-1.5 rounded-full bg-accent" aria-hidden="true" />{{ t('projects.live') }}
-      </span>
+  <article
+    class="flex h-full flex-col overflow-hidden rounded-slide lg:flex-row"
+    :class="inv ? 'bg-inv text-inv-text' : 'border border-border bg-surface text-text'"
+  >
+    <div
+      class="relative aspect-[16/10] w-full shrink-0 overflow-hidden lg:aspect-auto lg:min-h-[440px] lg:w-1/2"
+      :style="{ background: item.imageBg ?? '#1C1916' }"
+    >
+      <template v-if="item.image">
+        <NuxtImg
+          v-if="item.imageFit === 'contain'"
+          :src="asset(item.image)"
+          alt=""
+          width="800"
+          height="500"
+          :loading="index === 0 ? 'eager' : 'lazy'"
+          class="absolute inset-0 size-full scale-110 object-cover opacity-70 blur-2xl"
+          aria-hidden="true"
+        />
+        <NuxtImg
+          :src="asset(item.image)"
+          :alt="item.imageAlt ? l.t(item.imageAlt) : ''"
+          width="800"
+          height="500"
+          :loading="index === 0 ? 'eager' : 'lazy'"
+          class="absolute inset-0 size-full"
+          :class="item.imageFit === 'contain' ? 'object-contain' : 'object-cover object-[center_40%]'"
+        />
+      </template>
+      <SectionProjectIllustration v-else />
     </div>
-    <h3 class="text-xl font-semibold tracking-tight text-text">{{ live.title }}</h3>
-    <p class="text-muted">{{ l.t(live.summary) }}</p>
-    <ul class="space-y-1.5 text-sm text-text">
-      <li v-for="(h, i) in l.tl(live.highlights)" :key="i" class="flex gap-2.5">
-        <Icon name="lucide:check" class="mt-1 size-3.5 shrink-0 text-accent" aria-hidden="true" />
-        <span>{{ h }}</span>
-      </li>
-    </ul>
-    <ul class="flex flex-wrap gap-1.5">
-      <li v-for="s in live.stack" :key="s">
-        <UiChip>{{ s }}</UiChip>
-      </li>
-    </ul>
-    <div class="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
-      <dl v-if="stats" class="flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-muted">
-        <div class="flex items-center gap-1">
-          <dt><Icon name="lucide:star" class="size-3.5" /><span class="sr-only">GitHub stars</span></dt>
-          <dd>{{ t('projects.stars', { n: stats.stars }, stats.stars) }}</dd>
-        </div>
-        <div v-if="stats.language" class="flex items-center gap-1">
-          <dt>
-            <Icon name="lucide:code" class="size-3.5" /><span class="sr-only">{{
-              t('projects.language')
-            }}</span>
-          </dt>
-          <dd>{{ stats.language }}</dd>
-        </div>
-        <div class="flex items-center gap-1">
-          <dt>
-            <Icon name="lucide:git-commit-horizontal" class="size-3.5" /><span class="sr-only">push</span>
-          </dt>
-          <dd>{{ t('projects.lastPush', { date: l.date(stats.pushedAt) }) }}</dd>
-        </div>
-      </dl>
-      <a
-        :href="repoUrl"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="link inline-flex items-center gap-1.5 text-sm font-medium"
-      >
-        <Icon name="lucide:github" class="size-4" aria-hidden="true" />
-        {{ t('projects.viewRepo') }}<span class="sr-only">: {{ live.title }}</span>
-      </a>
-    </div>
-  </UiCard>
 
-  <UiCard v-else as="article" variant="outline" class="flex h-full min-h-72 flex-col">
-    <span class="mono-label">{{ String(index + 1).padStart(2, '0') }}</span>
-    <UiEmptyState
-      icon="lucide:hammer"
-      :title="t('projects.planned')"
-      :body="t('projects.plannedBody')"
-      class="mt-auto"
-    />
-  </UiCard>
+    <div class="flex min-w-0 flex-1 flex-col gap-4 p-6 sm:gap-[18px] sm:p-10">
+      <div class="flex flex-wrap items-center gap-2">
+        <span
+          class="rounded-full px-3 py-1 text-[13px] font-medium sm:text-sm"
+          :class="solidBadge ? 'bg-accent text-accent-ink' : 'border border-dashed border-soft text-muted'"
+          >{{ t(`projects.${item.status}`) }}</span
+        >
+        <span class="font-mono text-[13px]" :class="inv ? 'text-inv-muted' : 'text-muted'">
+          {{ pad(index + 1) }} · {{ l.t(item.category)
+          }}<template v-if="item.private"> · {{ t('projects.private') }}</template>
+        </span>
+      </div>
+
+      <h3 class="text-[28px] leading-tight font-semibold tracking-[-0.035em] sm:text-[40px]">
+        {{ l.t(item.title) }}
+      </h3>
+
+      <dl class="grid gap-x-4 gap-y-1 text-base leading-[1.55] sm:grid-cols-[92px_minmax(0,1fr)] sm:gap-y-3">
+        <template v-for="f in facts" :key="f.key">
+          <dt class="text-sm sm:text-base" :class="inv ? 'text-inv-muted' : 'text-muted'">
+            {{ t(`projects.${f.key}`) }}
+          </dt>
+          <dd class="mb-3 sm:mb-0">{{ l.t(f.value) }}</dd>
+        </template>
+      </dl>
+
+      <ul class="flex flex-wrap gap-2" :aria-label="t('projects.stack')">
+        <li v-for="s in item.stack" :key="s">
+          <UiChip :inverse="inv">{{ s }}</UiChip>
+        </li>
+      </ul>
+
+      <div class="mt-auto flex flex-wrap items-center gap-2.5 pt-1.5">
+        <UiButton v-if="item.url" :href="item.url" external :variant="inv ? 'accent' : 'primary'" size="sm">
+          {{ t('projects.visit') }} <span class="sr-only">{{ l.t(item.title) }}</span> ↗
+        </UiButton>
+        <UiButton
+          v-if="repoUrl"
+          :href="repoUrl"
+          external
+          size="sm"
+          :variant="inv ? (item.url ? 'outline-inv' : 'accent') : 'secondary'"
+        >
+          <Icon name="lucide:github" class="size-4" aria-hidden="true" />
+          {{ t('projects.repository') }}<span class="sr-only">: {{ l.t(item.title) }}</span> ↗
+        </UiButton>
+        <p v-if="item.private" class="text-[15px]" :class="inv ? 'text-inv-muted' : 'text-muted'">
+          {{ t('projects.privateNote') }}
+        </p>
+      </div>
+    </div>
+  </article>
 </template>

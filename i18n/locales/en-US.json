@@ -1,21 +1,21 @@
 {
   "meta": {
-    "title": "Fabricio Dias da Rosa — Software Engineer",
-    "description": "Software Engineer building Vue, TypeScript and NestJS products for web and mobile. Based in Brazil, open to remote."
+    "title": "Fabricio Dias da Rosa — Full-stack Software Engineer",
+    "description": "Full-stack software engineer building web and mobile products with Vue, TypeScript and NestJS. Based in Brazil, open to remote."
   },
   "a11y": {
     "skip": "Skip to content",
     "mainNav": "Main navigation",
     "footerNav": "Footer navigation",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "available": "Available for new roles",
+    "photo": "Photo of {name}"
   },
   "nav": {
     "hero": "Home",
-    "services": "What I do",
-    "experience": "Experience",
     "projects": "Projects",
-    "skills": "Skills",
+    "experience": "Experience",
     "certificates": "Certificates",
     "contact": "Contact"
   },
@@ -29,70 +29,66 @@
     "label": "Language",
     "switchTo": "Mudar para português"
   },
+  "header": {
+    "letsTalk": "Let's talk"
+  },
+  "search": {
+    "open": "Search the site",
+    "button": "Search",
+    "placeholder": "Search sections, projects, certificates…",
+    "empty": "Nothing matches “{q}”",
+    "sections": "Sections",
+    "projects": "Projects",
+    "certificates": "Certificates",
+    "hint": "Enter to go · Esc to close"
+  },
   "hero": {
-    "eyebrow": "Portfolio",
-    "kpiLabel": "Key results",
-    "ctaContact": "Get in touch",
-    "ctaWork": "See experience"
+    "ctaProjects": "See my projects",
+    "ctaContact": "Get in touch"
   },
   "sections": {
-    "services": "What I do.",
-    "experience": "Experience.",
-    "projects": "Projects.",
-    "skills": "Skills.",
-    "certificates": "Certificates & education.",
-    "contact": "Let's build something."
-  },
-  "experience": {
-    "present": "Present",
-    "showDetails": "Show details",
-    "years": "{n} yr | {n} yrs",
-    "months": "{n} mo | {n} mos"
+    "projects": "Projects",
+    "experience": "Where I've worked",
+    "certificates": "Certificates & education",
+    "contact": "Have a product in mind?"
   },
   "projects": {
     "live": "Live",
-    "planned": "Coming soon",
-    "plannedBody": "A new project is in the works. It will show up here when it ships.",
-    "viewRepo": "View repository",
-    "stars": "{n} star | {n} stars",
-    "language": "Language",
-    "lastPush": "Updated {date}",
+    "in-progress": "In progress",
+    "launching-soon": "Launching soon",
+    "private": "Private",
+    "problem": "Problem",
+    "approach": "Approach",
+    "outcome": "Outcome",
+    "status": "Status",
+    "repository": "Repository",
+    "stack": "Stack",
+    "visit": "Visit",
+    "privateNote": "Source is private until launch.",
     "previous": "Previous project",
     "next": "Next project",
     "position": "Project {current} of {total}",
     "goTo": "Go to project {n}"
   },
-  "skills": {
-    "all": "All",
-    "filterLabel": "Filter skills by area"
+  "experience": {
+    "present": "Present",
+    "years": "{n} yr | {n} yrs",
+    "months": "{n} mo | {n} mos"
   },
   "certificates": {
-    "education": "Education",
-    "certificates": "Certificates",
-    "issued": "Issued {date}",
-    "expires": "Expires {date}",
-    "credential": "Credential ID",
+    "lead": "New certificates land here as I earn them.",
+    "degree": "Degree",
     "verify": "Verify",
+    "credential": "Credential ID",
     "showAll": "Show all ({n})",
-    "showLess": "Show less",
-    "featured": "Featured",
-    "languages": "Languages"
+    "showLess": "Show less"
   },
   "contact": {
-    "lead": "I'm open to full-stack, front-end and back-end roles. The fastest way to reach me is email.",
-    "email": "Email",
-    "linkedin": "LinkedIn",
-    "github": "GitHub",
-    "remote": "Open to remote",
-    "copy": "Copy email",
-    "copied": "Copied"
+    "lead": "I'm open to full-stack, front-end and mobile roles. Email is the fastest way to reach me.",
+    "email": "Email me"
   },
   "footer": {
-    "rights": "All rights reserved.",
-    "updated": "Last updated {date}",
-    "sections": "Sections",
-    "elsewhere": "Elsewhere",
-    "builtWith": "Built with Nuxt, statically generated.",
+    "builtWith": "Built with Nuxt",
     "backToTop": "Back to top"
   }
 }

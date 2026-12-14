@@ -3,4 +3,4 @@ name: Ultimate C# Masterclass
 issuer: Udemy
 issued: 2026-01
 skills: [C#, ASP.NET Core, EF Core, Clean Architecture]
-featured: true
+featured: false
