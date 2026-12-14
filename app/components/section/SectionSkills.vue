@@ -81,7 +81,8 @@ function onEnter(e: PointerEvent, id: string) {
   if (e.pointerType === 'mouse') select(id)
 }
 function onLeave(e: PointerEvent) {
-  if (e.pointerType === 'mouse' && !pinned.value) select(null)
+  // Back to the pinned skill, if any (or to nothing).
+  if (e.pointerType === 'mouse') select(pinned.value)
 }
 function filter(id: string | null) {
   only.value = id
@@ -93,6 +94,7 @@ function filter(id: string | null) {
 const FIELD_H = 640
 const field = ref<HTMLElement>()
 const svg = ref<SVGSVGElement>()
+const filt = ref<HTMLElement>()
 const wide = ref(true)
 const laid = ref(false)
 const sizes = ref<Record<string, { w: number; h: number }>>({})
@@ -111,15 +113,19 @@ function measure() {
 function layout() {
   if (!field.value) return
   fieldW = field.value.clientWidth
-  if (fieldW < 640) return
+  // Same rule as the CSS (the media query counts the scrollbar; clientWidth doesn't).
+  if (!wide.value) return
   measure()
   const nodes = graph.value.nodes
   const index = new Map(nodes.map((n, i) => [n.id, i]))
+  // Keep pills below the filters, which can wrap onto a second row on narrower fields.
+  const top = Math.max(72, (filt.value?.offsetTop ?? 14) + (filt.value?.offsetHeight ?? 0) + 16)
   const points = forceLayout(
     nodes.map((n) => sizes.value[n.id] ?? { w: 80, h: 32 }),
     graph.value.edges.map((e) => ({ a: index.get(e.a)!, b: index.get(e.b)!, w: e.w })),
     fieldW,
     FIELD_H,
+    { top },
   )
   pos.value = Object.fromEntries(nodes.map((n, i) => [n.id, points[i]!]))
   laid.value = true
@@ -227,7 +233,8 @@ let resizeTimer: ReturnType<typeof setTimeout> | undefined
 let mq: MediaQueryList | undefined
 const onMq = () => {
   wide.value = !!mq?.matches
-  if (!wide.value) connect(null)
+  if (wide.value) layout()
+  else connect(null)
 }
 const ro = import.meta.client
   ? new ResizeObserver(() => {
@@ -264,7 +271,7 @@ onBeforeUnmount(() => {
     </div>
 
     <div ref="field" class="field" :class="{ glow }" @pointermove="onFieldMove" @pointerleave="glow = false">
-      <div class="filt" role="group" :aria-label="t('skills.filter')">
+      <div ref="filt" class="filt" role="group" :aria-label="t('skills.filter')">
         <button type="button" :aria-pressed="only === null" @click="filter(null)">
           {{ t('skills.all') }}
         </button>
@@ -397,7 +404,7 @@ onBeforeUnmount(() => {
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   overflow: hidden;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
   background: var(--field-bg);
 }
 /* Dot grid (the one allowed exception to the plain background), plus an accent copy around the pointer. */
@@ -411,12 +418,20 @@ onBeforeUnmount(() => {
   background-position: 11px 11px;
 }
 .field::before {
-  background-image: radial-gradient(circle, var(--text-soft) 1px, transparent 1.4px);
+  background-image: radial-gradient(
+    circle,
+    var(--text-soft) var(--dots-size),
+    transparent calc(var(--dots-size) + 0.4px)
+  );
   opacity: var(--dots-opacity);
   mask-image: radial-gradient(ellipse 75% 85% at 50% 50%, #000 35%, transparent 100%);
 }
 .field::after {
-  background-image: radial-gradient(circle, var(--accent) 1.2px, transparent 1.6px);
+  background-image: radial-gradient(
+    circle,
+    var(--dots-glow) calc(var(--dots-size) + 0.2px),
+    transparent calc(var(--dots-size) + 0.6px)
+  );
   opacity: 0;
   transition: opacity 400ms;
   mask-image: radial-gradient(

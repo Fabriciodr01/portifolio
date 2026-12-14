@@ -21,7 +21,9 @@
   --gold-text: #7a5a12;
   /* Skills field: a slightly darker band with a dot grid */
   --field-bg: #f0eeea;
-  --dots-opacity: 0.28;
+  --dots-opacity: 0.2;
+  --dots-size: 1.4px;
+  --dots-glow: #f05a00; /* pointer glow: a deeper, more saturated orange on the light field */
 
   /* Inverse panels (featured project, contact) */
   --inv: #141210;
@@ -62,6 +64,8 @@
   --gold-text: #e8c873;
   --field-bg: #0c0b0a;
   --dots-opacity: 0.2;
+  --dots-size: 1px;
+  --dots-glow: var(--accent);
 
   --inv: #1c1916;
   --inv-text: #f1eeea;
