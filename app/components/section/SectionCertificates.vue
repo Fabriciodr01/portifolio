@@ -421,7 +421,6 @@ onBeforeUnmount(() => {
   margin: 0 -8px;
   padding: 0 8px;
   overflow-y: auto;
-  overscroll-behavior-y: contain;
 }
 .list .item {
   display: grid;
