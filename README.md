@@ -18,17 +18,16 @@ pnpm lint && pnpm typecheck && pnpm test && pnpm test:e2e
 All CV content lives in `content/*.yml` (both languages side by side). UI labels live in
 `i18n/locales/*.json`. A file that doesn't match its schema stops the build with a message naming the field.
 
-| What                                            | Where                                         |
-| ----------------------------------------------- | --------------------------------------------- |
-| Name, headline, KPIs, contact, languages        | `content/profile.yml`                         |
-| "What I do" cards                               | `content/services.yml`                        |
-| Jobs                                            | `content/experience.yml`                      |
-| Projects (max 3; `planned` shows "Coming soon") | `content/projects.yml`                        |
-| Skills                                          | `content/skills.yml`                          |
-| Education                                       | `content/education.yml`                       |
-| Certificates (one file each)                    | `content/certificates/` — run `pnpm cert:new` |
+| What                                             | Where                                         |
+| ------------------------------------------------ | --------------------------------------------- |
+| Name, headline, intro, photo, contact, languages | `content/profile.yml`                         |
+| Jobs (companies → roles, with logos)             | `content/experience.yml`                      |
+| Projects carousel (max 3 slides)                 | `content/projects.yml`                        |
+| Education                                        | `content/education.yml`                       |
+| Certificates (one file each)                     | `content/certificates/` — run `pnpm cert:new` |
+| Images (logos, covers, photo, badges)            | `public/images/` (WebP at display size)       |
 
 ## Deploy
 
-Pushing to `master` runs lint, typecheck, unit + e2e tests, builds and deploys to GitHub Pages.
-A weekly scheduled run (Mondays 06:00 UTC) rebuilds to refresh GitHub stats and the "last updated" date.
+Pull requests run CI (locale keys, lint, typecheck, unit + e2e tests, build). Merging to `master` runs the same
+checks, then deploys to GitHub Pages.

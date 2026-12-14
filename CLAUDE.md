@@ -1,228 +1,140 @@
 # CLAUDE.md — Fabricio Dias da Rosa · Portfolio
 
-Personal portfolio for **Fabricio Dias da Rosa**, Software Engineer (Vue · TypeScript · NestJS).
-One-page site. Corporate-tech minimalism (think SAP Fiori / Dell design system): calm, structured, data-forward.
+One-page personal portfolio for **Fabricio Dias da Rosa**, Full-stack Software Engineer. Live at
+`fabriciodr01.github.io/portifolio`. Warm, modern look: off-white / near-black, one orange accent, Geist type.
 
-Sources of truth for all content: the résumé (PDF) and LinkedIn. The résumé is a **reference only**: the site never
-offers it for download or links to it. **Never invent** roles, dates, metrics,
-projects, certificates or quotes. If something is missing, leave a `TODO(content)` and ask.
+Sources of truth for content: the résumé (PDF) and LinkedIn. The résumé is a **reference only**: the site never offers
+it for download or links to it. **Never invent** roles, dates, metrics, employment types, projects, certificates or quotes.
+If something is missing, leave a `TODO(content)` and ask. No statistics/KPI tiles anywhere.
 
 ---
 
 ## 1. Stack
 
-| Concern | Choice |
-|---|---|
-| Framework | **Nuxt 4** (`app/` directory), Vue 3 `<script setup lang="ts">`, TypeScript **strict** |
-| i18n | `@nuxtjs/i18n` — locales `en-US`, `pt-BR`; strategy `prefix_except_default`; browser detection with cookie; `hreflang` + `og:locale` |
-| Theme | `@nuxtjs/color-mode` — `system` / `light` / `dark`, `classSuffix: ''` → `.dark` on `<html>` |
-| Styling | Tailwind CSS v4 (`@tailwindcss/vite`), themed only through CSS variables in `app/assets/css/tokens.css` |
-| UI primitives | Reka UI (accordion, tabs, dialog, tooltip) — headless, styled by us |
-| Carousel | `embla-carousel-vue` |
-| Content | `@nuxt/content` v3, **data collections** (YAML) validated with zod in `content.config.ts` |
-| Images / fonts / SEO | `@nuxt/image`, `@nuxt/fonts`, `@nuxtjs/sitemap`, `nuxt-og-image` (optional) |
-| Icons | `@nuxt/icon` (Lucide set) |
-| Tests | Vitest + `@nuxt/test-utils` (units), Playwright (smoke: both locales × both themes) |
-| Output | Static: `nuxt generate` → GitHub Pages via GitHub Actions, plus a **weekly scheduled rebuild** |
+| Concern  | Choice                                                                                                       |
+| -------- | ------------------------------------------------------------------------------------------------------------ |
+| App      | **Nuxt 4** (`app/` dir), Vue 3 `<script setup lang="ts">`, TypeScript **strict**, pnpm, Node 22              |
+| i18n     | `@nuxtjs/i18n`: `en-US` at `/`, `pt-br` at `/pt-br` (content keyed by tag `pt-BR`); detection inline in `app.vue` |
+| Theme    | `@nuxtjs/color-mode`: system / light / dark, `.dark` on `<html>`                                             |
+| Styling  | Tailwind CSS v4; every colour is a CSS variable in `app/assets/css/tokens.css`, mapped in `main.css @theme`  |
+| Fonts    | `@nuxt/fonts` with the **npm** provider: `@fontsource-variable/geist` + `geist-mono` (self-hosted, no Google) |
+| UI       | Reka UI (dialogs for mobile menu + search), `embla-carousel-vue` (projects), `@nuxt/icon` (Lucide)           |
+| Content  | `@nuxt/content` v3 YAML data collections, validated by zod (`shared/content-schemas.ts`) + `modules/content-guard.ts` |
+| Images   | `@nuxt/image` with provider `none`: files in `public/images/` are pre-optimised WebP; always `:src="asset(path)"` (adds the base URL) |
+| Tests    | Vitest (schemas, content files, images exist), Playwright (desktop light, desktop dark, mobile Pixel 7)       |
+| Output   | `nuxt generate` → GitHub Pages via Actions (`NUXT_APP_BASE_URL=/portifolio/`)                               |
 
-Package manager: **pnpm**. Node 22 LTS. TypeScript pinned to 5.9 (vue-tsc does not support TS 7 yet).
+TypeScript pinned to 5.9 (vue-tsc does not support TS 7 yet).
 
 ## 2. Commands
 
 ```bash
 pnpm dev            # local dev
-pnpm build          # nuxt generate (static)
-pnpm preview        # serve .output/public
-pnpm lint           # eslint (@nuxt/eslint) + prettier check
-pnpm typecheck      # nuxi typecheck
+pnpm build          # nuxt generate (static); set NUXT_APP_BASE_URL=/portifolio/ to mirror Pages
+pnpm preview        # serve .output/public under /portifolio/ on :4173
+pnpm lint           # eslint + prettier check
+pnpm typecheck
 pnpm test           # vitest
-pnpm test:e2e       # playwright
-pnpm cert:new       # scaffold a new certificate YAML (see §6)
+pnpm test:e2e       # playwright (needs a build)
+pnpm i18n:check     # both locale files have the same keys
+pnpm cert:new       # scaffold a certificate YAML (see §6)
 ```
 
-## 3. Folder structure
+## 3. Structure
 
 ```
 app/
-  app.vue
-  pages/index.vue                 # composes the sections in order
+  app.vue  pages/index.vue           # index composes: Hero → Projects → Experience → Certificates → Contact
   components/
-    layout/   AppHeader.vue AppFooter.vue LangSwitch.vue ThemeToggle.vue
-    section/  SectionHero.vue SectionServices.vue SectionExperience.vue SectionProjects.vue
-              SectionSkills.vue SectionCertificates.vue SectionContact.vue
-    ui/       UiSectionHeader.vue UiCard.vue UiChip.vue UiKpiTile.vue UiTimeline.vue
-              UiTimelineItem.vue UiCarousel.vue UiButton.vue UiEmptyState.vue
-  composables/ useLocalized.ts useGithubRepo.ts useSectionObserver.ts
-  assets/css/  tokens.css main.css
-  types/       content.ts
-content/
-  profile.yml          # name, headline, KPIs, contact links
-  services.yml
-  experience.yml
-  projects.yml
-  skills.yml
-  education.yml
-  certificates/        # ONE FILE PER CERTIFICATE (see §6)
-    _template.yml
-i18n/locales/ en-US.json pt-BR.json   # UI strings only (nav, labels, buttons) — no CV content
-server/api/github/[repo].get.ts       # build-time GitHub stats, prerendered
-scripts/new-certificate.mjs
-content.config.ts
+    layout/     AppHeader (floating pill, ⌘K, hamburger < lg) · MobileMenu · SearchPalette · LangSwitch · ThemeToggle · AppFooter
+    section/    SectionHero · SectionProjects (Embla) · ProjectCard · ProjectIllustration · SectionExperience · SectionCertificates · SectionContact
+    experience/ Logo · RoleBody
+    ui/         UiButton · UiChip · UiSectionTitle
+  composables/  useLocalized (t, tl, month, monthSpan) · useProfile · useSectionObserver
+  plugins/      reveal (v-reveal scroll fade-in) · lang-scroll (keeps the section in view across a language switch)
+  utils/        sections.ts (SECTION_IDS = nav order) · asset.ts
+content/        profile.yml · projects.yml · experience.yml · education.yml · certificates/*.yml
+public/images/  profile · minha-visita · happy · timeways-cover · clube-garimpo-login · ibm-front-end (.webp)
+i18n/locales/   en-US.json · pt-BR.json   # UI strings only, never CV content
 ```
 
-## 4. Page map (top → bottom)
+## 4. Page
 
-No testimonials section. Each section has an `id` for anchors and a mono label like `[ 03 / 07 ]`.
+| Section      | Pattern                                                                                                                   |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| Header       | Floating rounded bar: FR badge · nav (lg+) · Search ⌘K / Ctrl K / `/` · EN·PT · theme · "Let's talk". Below lg: search, theme, hamburger (menu holds nav, EN·PT, Let's talk) |
+| Hero         | Centered: round photo (orange ring, pulsing green "available" dot) · h1 name · headline · location (accent text) · intro · 2 buttons · LinkedIn/GitHub/email |
+| Projects     | Carousel, slides 92% (mobile) / 86% (md+) with a peek; counter + ←/→ in the title row, dots below. Slide: image (or code-editor illustration) + Problem / Approach / Outcome or Status, stack chips, Repository / Visit. Side by side from `lg`, stacked below |
+| Experience   | LinkedIn-style: one card; multi-role company = company header + roles on a dotted timeline; single role = role as heading. Durations computed inclusively ("1 yr 9 mos") |
+| Certificates | Grid, newest first (featured first if set), then the degree card with languages; "Show all" after 6 |
+| Contact      | Dark rounded panel, orange ring, "Have a product in mind?", one "Email me" button |
+| Footer       | © year · Built with Nuxt · LinkedIn · GitHub · Back to top |
 
-| # | Section | Component pattern | Content |
-|---|---|---|---|
-| — | Header | Sticky bar, shrinks on scroll, active-section highlight | Nav · PT/EN switch · theme toggle (no résumé download) |
-| 01 | Hero | Headline + **KPI tile strip** | "Software Engineer — Vue · TypeScript · NestJS". KPIs: −40% load time · promoted to Core Engineering in 2 months · 40+ students taught |
-| 02 | What I do | **2×2 cards** | Front-end & mobile · APIs & GraphQL · Testing & CI/CD · Game dev |
-| 03 | Experience | **Vertical timeline** + accordion rows per role | Minha Visita (Software Engineer; Technical Support & Systems Analyst) · Happy (Instructor) |
-| 04 | Projects | **Carousel**, 3 slots | Timeways API + 2 `planned` slots (see §7) |
-| 05 | Skills | **Chip matrix** with filter tabs | Front-end & Mobile · Back-end & APIs · Testing & DevOps |
-| 06 | Certificates & education | **Card rail / grid** with "show all" | From `content/certificates/*.yml` + `education.yml` |
-| 07 | Contact | Large closing headline on a faint grid background | Email · LinkedIn · GitHub · "open to remote" badge |
-| — | Footer | Dark band, link columns | Links · "last updated" (build date) |
+## 5. Design rules
 
-## 5. Content model
+- Tokens (light / dark) live only in `tokens.css`: bg `#F5F4F1`/`#0C0B0A`, surface `#FFF`/`#161412`, border `#E6E3DD`/`#2A2623`,
+  text `#141210`/`#F1EEEA`, muted `#4D4842`/`#ADA69D`, accent `#FF7A1A` (fills only; text on it `#141210`), accent text
+  `#A8400A`/`#FFA466` (AA on bg). No raw hex in components except fixed illustration art and content-provided `imageBg`/`logoBg`.
+- Radius: cards 24px, slides 28px, pills/buttons full. Soft shadow in light, none in dark.
+- **Background stays plain**: no glows, dot grids, floating symbols, watermarks or section bands (all tried and rejected).
+- Section titles: no eyebrow labels, no trailing periods.
+- Motion: hero items rise in sequence; green dot pulses; `.card-lift` lifts 4px on hover; `.press` scales .97; `v-reveal`
+  on section content; contact ring drifts. All off under `prefers-reduced-motion`.
+- Mobile first: check 390px, 768px and 1440px. No horizontal overflow (an e2e test enforces it). Touch targets ≥ 40px.
 
-All CV content lives in `content/*.yml`. Translatable strings use a localized object:
+## 6. Content
 
-```ts
-// app/types/content.ts
-export type Locale = 'en-US' | 'pt-BR'
-export type L10n = Record<Locale, string>      // both keys required
-```
+Localized strings are `{ en-US: "...", pt-BR: "..." }`; proper names stay plain strings. Every new UI string goes into
+**both** locale files.
 
-`useLocalized()` returns `t(value: L10n | string)` that picks the active locale (falls back to `en-US`).
-Proper names (companies, tech, certificate titles) stay plain strings.
-
-Facts from the résumé to seed the files:
-
-- **Minha Visita** — Software Engineer, Nov 2024 – Jul 2026, Novo Hamburgo, RS (hybrid). Cloud SaaS for field teams.
-  Highlights: Vue 3 + Quasar + Capacitor apps (GPS, camera, push, background tasks, offline-first sync);
-  App Store / Google Play releases; PHP REST → NestJS + GraphQL migration + internal typed fragments tool;
-  GraphQL schema co-design; Outlook-style recurrence scheduler with i18n in 3 languages; Cypress E2E gated in CD + Jest;
-  −40% load time; dozens of production incidents resolved; promoted to Core Engineering within 2 months.
-- **Minha Visita** — Technical Support & Systems Analyst, Sep 2024 – Nov 2024.
-- **Happy** — Computer Science & Game Development Instructor, Feb 2023 – Aug 2024, Porto Alegre, RS. 40+ students.
-- **Education** — Tecnologia em Jogos Digitais, UNIASSELVI (completed, diploma pending).
-- **Languages** — Portuguese (native), English (C1).
-
-## 6. Certificates — add them anytime, no code changes
-
-Each certificate is **one YAML file** in `content/certificates/`. The section reads the whole folder, validates
-each file with zod, sorts by `issued` (newest first), shows `featured` ones first and collapses the rest behind
-"Show all (N)". When the folder holds no certificates, the section shows only Education and hides the certificate rail.
-
-File name: `YYYY-MM-issuer-short-name.yml` (e.g. `2026-12-udemy-ultimate-csharp.yml`).
-
-```yaml
-# content/certificates/_template.yml  (files starting with _ are ignored)
-name: Ultimate C# Masterclass            # as printed on the certificate
-issuer: Udemy
-issued: 2026-01                          # YYYY-MM
-expires:                                 # optional, YYYY-MM
-credentialId:                            # optional
-url:                                     # optional verify link
-skills: [C#, ASP.NET Core, EF Core]      # optional, shown as chips
-featured: false                          # optional, pin to the top
-logo:                                    # optional, path under /public/logos
-```
-
-Schema (in `shared/content-schemas.ts`, used by `content.config.ts` and `modules/content-guard.ts`), collection `certificates`, `type: 'data'`, `source: { include: 'certificates/*.yml', exclude: ['certificates/_*.yml'] }` (the `[!_]` glob is mis-parsed by Nuxt Content):
-`name` string, `issuer` string, `issued` `/^\d{4}-\d{2}$/`, `expires?` same, `credentialId?` string,
-`url?` url, `skills` string[] default `[]`, `featured` boolean default `false`, `logo?` string.
-A bad file must **fail the build** with a clear message — never render half a card.
-
-`pnpm cert:new` (`scripts/new-certificate.mjs`) asks for name, issuer and date, then writes a file from the template.
-
-Seed: Ultimate C# Masterclass (Udemy). The rest come from LinkedIn — `TODO(content)`.
-
-### Adding certificates with Claude
-
-LinkedIn pages need a login, so Claude cannot read them. Instead the user pastes what they have (text copied from
-LinkedIn → Licenses & certifications, a screenshot of the certificate, or a verify link they share). Then Claude:
-
-1. Writes **one file per certificate** in `content/certificates/`, named `YYYY-MM-issuer-short-name.yml` from §6.
-2. Copies `name`, `issuer`, `issued`, `expires`, `credentialId` and `url` **exactly as given**. An optional field that wasn't
-   given is left out. If `issued` (month and year) is missing, Claude asks rather than guessing.
-3. Adds `skills` only from skills listed on the certificate or named by the user. `featured` stays `false` unless asked.
-4. Runs `pnpm test` (validates every certificate against the schema and the file-name rule), then reports the files added.
-
-## 7. Projects — 3 slots
-
-`content/projects.yml`, ordered list under an `items:` key (data files must be objects), max 3 shown in the carousel:
+### Projects (`content/projects.yml`, max 3, shown in order)
 
 ```yaml
 - slug: timeways-api
-  status: live                      # live | planned
-  repo: Fabriciodr01/timeways-api
-  title: Timeways API
-  summary: { en-US: "...", pt-BR: "..." }
-  stack: [C#, ASP.NET Core, EF Core, PostgreSQL, JWT, xUnit, Testcontainers, Docker]
-  highlights: { en-US: [...], pt-BR: [...] }   # 8 JWT-secured endpoints, FluentValidation, unit + integration tests, Docker Compose, GitHub Actions CI
-  image:                            # optional screenshot
-- slug: slot-2
-  status: planned
-- slug: slot-3
-  status: planned
+  title: Timeways API                 # string, or { en-US, pt-BR } for descriptive titles
+  status: live                        # live | in-progress | launching-soon
+  featured: true                      # dark inverse slide
+  private: false                      # true: no repo link, "Source is private until launch."
+  category: { en-US: ..., pt-BR: ... }
+  image: /images/timeways-cover.webp  # omit → code-editor illustration
+  imageAlt: { en-US: ..., pt-BR: ... }
+  imageBg: '#2A231C'
+  imageFit: contain                   # contain: whole image over a blurred copy (covers with titles); default cover
+  repo: Fabriciodr01/timeways-api     # optional
+  url: https://...                    # optional live link → "Visit"
+  problem / approach: { en-US, pt-BR } # required
+  outcome: { en-US, pt-BR }           # optional, shown as "Outcome"
+  progress: { en-US, pt-BR }          # optional, shown as "Status"
+  stack: [C#, ASP.NET Core, ...]
 ```
 
-- `live` cards show stack chips, ⭐ stars, primary language and last push, read from GitHub at build time
-  (`server/api/github/[repo].get.ts`, prerendered; uses `GITHUB_TOKEN` when present). If the GitHub request fails,
-  the build still passes and the card simply hides the stats.
-- `planned` cards render a quiet "Coming soon" state (outlined, no fake content).
-  To publish a project, change its `status` to `live` and fill in the fields.
+### Experience (`content/experience.yml`)
 
-## 8. Design system
+Companies newest first, each with `logo` (`/images/...webp`), `logoBg`, `location`, and `roles` newest first
+(`title`, `start`/`end` as `YYYY-MM`, `highlights`, `stack`).
 
-Tokens live only in `tokens.css` as CSS variables; Tailwind reads them through `@theme`. No raw hex in components.
+### Certificates — add them anytime, no code changes
 
-| Token | Light | Dark |
-|---|---|---|
-| `--bg` | `#F7F7F5` | `#0B0D10` |
-| `--surface` | `#FFFFFF` | `#14171C` |
-| `--border` | `#E4E6EA` | `#262A31` |
-| `--text` | `#14171C` | `#ECEEF1` |
-| `--text-muted` | `#5B6270` | `#9AA1AD` |
-| `--accent` | `#0070F2` *(TBD)* | `#3B8EFF` *(TBD)* |
+One YAML file per certificate in `content/certificates/`, named `YYYY-MM-issuer-short-name.yml` (prefix must equal
+`issued`). Files starting with `_` are ignored. Fields: `name`, `issuer`, `issued` (YYYY-MM), optional `expires`,
+`credentialId`, `url` (verify link), `skills[]`, `featured` (default false), `logo` (badge under `/images/`).
+A bad file fails the build with a clear message.
 
-- **Type:** Inter (UI/headings), IBM Plex Mono (section labels, dates, metadata). Large headlines ending in a period ("Experience.").
-- **Grid:** 12 columns, 8px spacing base, max content width 1200px.
-- **Shape:** radius 4–6px, 1px borders, at most one soft shadow. No gradients, no glassmorphism.
-- **Color use:** one accent only, reserved for links, active states, KPIs and focus rings.
-- **Motion:** 150–250ms ease-out fade/translate on enter; carousel and accordion transitions only.
-  Disable all non-essential motion under `prefers-reduced-motion`.
-- **Theme:** no flash of the wrong theme (color-mode inline script); theme toggle and lang switch keep the scroll position.
+**Adding certificates with Claude:** LinkedIn needs a login, so the user pastes text from Licenses & certifications, a
+screenshot, or a verify link. Claude then writes one file per certificate, copies fields **exactly as given**, leaves
+out optional fields that weren't given, asks if the issue month/year is missing, adds `skills` only from the
+certificate or the user, saves a badge image (if given) as 128px WebP in `public/images/`, and runs `pnpm test`.
 
-## 9. Conventions
+## 7. Conventions
 
-- Components: PascalCase files, `<script setup lang="ts">`, typed `defineProps<…>()`; no `any`.
-- No CV text in components or locale JSON — UI strings only in `i18n/locales/*.json`, content in `content/`.
-- Every new UI string goes into **both** locale files (CI checks that their keys match).
-- Accessibility: semantic landmarks, one `h1`, visible focus, carousel and accordion fully keyboard-operable,
-  `aria-live` for carousel position, color contrast AA in both themes.
-- Images via `<NuxtImg>` with width/height; lazy below the fold.
-- Commits: Conventional Commits.
+- `<script setup lang="ts">`, typed `defineProps<…>()`, no `any`. Components auto-import by folder (`SectionProjectCard`, `ExperienceLogo`).
+- No CV text in components or locale JSON.
+- A11y: one `h1`, landmarks, visible focus, carousel keyboard-operable with `aria-live` position, dialogs trap focus and
+  return it, contrast AA in both themes.
+- Images: `<NuxtImg :src="asset('/images/x.webp')" width height>`; lazy below the fold.
+- Git: branch + pull request, Conventional Commits; CI must pass before merge.
 
-## 10. Open decisions (defaults in place until confirmed)
+## 8. Done means
 
-- Default locale at `/`: **en-US** (pt-BR at `/pt-br`; locale *code* is `pt-br`, its language tag `pt-BR` keys content). Browser-language redirect runs in an inline script before hydration (app.vue), not in @nuxtjs/i18n. Change `defaultLocale` in `nuxt.config.ts` if needed.
-- Accent color: SAP-style blue `#0070F2` placeholder.
-- Hosting: GitHub Pages; `app.baseURL` from env `NUXT_APP_BASE_URL` (current site lives at `/portifolio/`). Custom domain later via `public/CNAME`.
-
-## 11. Build phases & Definition of Done
-
-1. **Scaffold** — Nuxt 4 + modules, strict TS, ESLint/Prettier, tokens, color-mode, i18n, CI (lint · typecheck · test · build).
-2. **Content** — `content.config.ts` schemas, YAML seeded from §5, certificates folder + template + `cert:new`.
-3. **Layout** — header, footer, section shell, `UiSectionHeader`, anchor nav with active state.
-4. **Sections** — Hero → Experience → Projects (with GitHub stats) → Services → Skills → Certificates → Contact.
-5. **Polish** — motion, reduced motion, dark-mode QA, keyboard paths, SEO/OG per locale, sitemap, `hreflang`.
-6. **Ship** — GitHub Pages workflow + weekly cron rebuild.
-
-Done means: Lighthouse ≥ 95 in all four categories (mobile), zero type errors, Playwright smoke green for
-`en-US`/`pt-BR` × `light`/`dark`, no console errors, and every section renders correctly with **zero**
-certificates and with **many** certificates.
+Matches the design in both themes and both languages at 390 / 768 / 1440px; lint, typecheck, unit and e2e green; no
+console errors; no horizontal overflow; deployed to GitHub Pages.
