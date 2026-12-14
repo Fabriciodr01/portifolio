@@ -411,7 +411,7 @@ onBeforeUnmount(() => {
 }
 .field::before {
   background-image: radial-gradient(circle, var(--text-soft) 1px, transparent 1.4px);
-  opacity: 0.2;
+  opacity: var(--dots-opacity);
   mask-image: radial-gradient(ellipse 75% 85% at 50% 50%, #000 35%, transparent 100%);
 }
 .field::after {

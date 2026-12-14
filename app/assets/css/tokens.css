@@ -1,13 +1,13 @@
 /* Single source of truth for theme values. Components use Tailwind utilities mapped in main.css @theme. */
 :root {
-  --bg: #f5f4f1;
+  --bg: #f0eeea;
   --surface: #ffffff;
-  --chip: #f2f0ec;
+  --chip: #ebe8e3;
   --chip-text: #2e2a26;
   --border: #e6e3dd;
   --text: #141210;
   --text-muted: #4d4842;
-  --text-soft: #736c64;
+  --text-soft: #6e675f;
   --slot: #e3dfd8;
 
   --accent: #ff7a1a; /* fills only: buttons, badges, rings, dots */
@@ -19,6 +19,8 @@
   --gold: #d9a441;
   --gold-soft: #fbf1d9;
   --gold-text: #7a5a12;
+  /* Skills field dot grid */
+  --dots-opacity: 0.28;
 
   /* Inverse panels (featured project, contact) */
   --inv: #141210;
@@ -57,6 +59,7 @@
   --gold: #b88a2e;
   --gold-soft: #241c0c;
   --gold-text: #e8c873;
+  --dots-opacity: 0.2;
 
   --inv: #1c1916;
   --inv-text: #f1eeea;
