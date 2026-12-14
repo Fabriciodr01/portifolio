@@ -75,7 +75,17 @@ const hiddenCount = computed(() => sorted.value.length - INITIAL)
       <li v-for="ed in education.items" :key="ed.school" v-reveal>
         <article class="card card-lift flex h-full flex-col gap-2.5 p-6 sm:p-[26px]">
           <div class="flex items-center justify-between gap-3">
+            <NuxtImg
+              v-if="ed.logo"
+              :src="asset(ed.logo)"
+              :alt="`${ed.school} logo`"
+              width="44"
+              height="44"
+              loading="lazy"
+              class="size-11 rounded-[12px] object-cover"
+            />
             <span
+              v-else
               class="flex size-11 items-center justify-center rounded-[12px] bg-accent-soft text-accent-text"
             >
               <Icon name="lucide:graduation-cap" class="size-5" aria-hidden="true" />

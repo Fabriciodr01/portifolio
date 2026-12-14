@@ -89,6 +89,8 @@ export const schemas = {
         degree: l10n,
         school: z.string(),
         status: l10n,
+        /** School logo under /public, e.g. /images/uniasselvi.webp */
+        logo: publicPath.optional(),
         start: yearMonth.optional(),
         end: yearMonth.optional(),
       }),
