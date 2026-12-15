@@ -105,6 +105,8 @@ export const schemas = {
     url: z.string().url().optional(),
     skills: z.array(z.string()).default([]),
     featured: z.boolean().default(false),
+    /** Optional position (1 = first) among certificates; unset ones follow, newest first. */
+    order: z.number().int().positive().optional(),
     /** Badge or issuer logo under /public, e.g. /images/ibm-front-end.webp */
     logo: publicPath.optional(),
   }),
