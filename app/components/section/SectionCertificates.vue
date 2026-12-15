@@ -13,10 +13,13 @@ const props = defineProps<{
 const { t } = useI18n()
 const l = useLocalized()
 
-/** Featured first, then newest first. The date only orders them; it isn't shown. */
+/** Featured first, then by `order`, then newest first. The date only orders them; it isn't shown. */
 const sorted = computed(() =>
   [...props.certificates].sort(
-    (a, b) => Number(b.featured) - Number(a.featured) || b.issued.localeCompare(a.issued),
+    (a, b) =>
+      Number(b.featured) - Number(a.featured) ||
+      (a.order ?? Infinity) - (b.order ?? Infinity) ||
+      b.issued.localeCompare(a.issued),
   ),
 )
 
