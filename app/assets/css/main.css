@@ -18,7 +18,9 @@
   --color-accent-text: var(--accent-text);
   --color-accent-soft: var(--accent-soft);
   --color-dot: var(--dot);
-  --color-available: var(--available);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-text: var(--gold-text);
   --color-inv: var(--inv);
   --color-inv-text: var(--inv-text);
   --color-inv-muted: var(--inv-muted);
@@ -30,7 +32,7 @@
   --radius-slide: var(--radius-slide);
   --shadow-soft: var(--shadow);
   --shadow-pop: var(--shadow-pop);
-  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
 }
 
@@ -106,19 +108,6 @@
 }
 .rise {
   animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-
-@keyframes pulse-available {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgb(34 197 94 / 0.5);
-  }
-  50% {
-    box-shadow: 0 0 0 8px rgb(34 197 94 / 0);
-  }
-}
-.pulse-available {
-  animation: pulse-available 2.4s ease-out infinite;
 }
 
 /* Theme switch: ThemeToggle animates a growing circle on the new snapshot; turn off the default cross-fade. */

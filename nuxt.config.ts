@@ -77,7 +77,7 @@ export default defineNuxtConfig({
       adobe: false,
     },
     families: [
-      { name: 'Geist Variable', provider: 'npm', weights: ['400 700'] },
+      { name: 'Instrument Sans Variable', provider: 'npm', weights: ['400 700'] },
       { name: 'Geist Mono Variable', provider: 'npm', weights: ['400 600'] },
     ],
   },

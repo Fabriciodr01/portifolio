@@ -22,13 +22,6 @@ const delay = (i: number) => ({ animationDelay: `${i * 0.1}s` })
           fetchpriority="high"
           class="size-full rounded-full border-4 border-bg object-cover"
         />
-        <span
-          v-if="profile.available"
-          role="img"
-          :aria-label="t('a11y.available')"
-          :title="t('a11y.available')"
-          class="pulse-available absolute right-1.5 bottom-1.5 size-[22px] rounded-full border-4 border-bg bg-available"
-        />
       </div>
 
       <h1

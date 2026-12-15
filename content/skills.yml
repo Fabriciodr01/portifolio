@@ -1,0 +1,22 @@
+# The skills section is built from the stack lists in experience.yml, projects.yml and the certificates' skills.
+# aliases: write a skill one way everywhere (left → right). exclude: never shown.
+# Every skill that appears in the content must belong to exactly one group, or the build stops.
+aliases:
+  Vue 3: Vue
+  Nuxt 4: Nuxt
+exclude: [Production support]
+groups:
+  - id: frontend
+    name: { en-US: Front-end and mobile, pt-BR: Front-end e mobile }
+    skills:
+      [Vue, TypeScript, Quasar, Capacitor, Nuxt, Nuxt Content, Tailwind CSS, i18n, HTML, CSS, JavaScript]
+  - id: backend
+    name: { en-US: Back-end and data, pt-BR: Back-end e dados }
+    skills:
+      [NestJS, GraphQL, ASP.NET Core, EF Core, PostgreSQL, Supabase, SQL, C#, Clean Architecture, Docker]
+  - id: quality
+    name: { en-US: Quality and support, pt-BR: Qualidade e suporte }
+    skills: [Cypress, Jest, xUnit, App telemetry, Root-cause analysis, Bug reporting]
+  - id: games
+    name: { en-US: Game development, pt-BR: Desenvolvimento de jogos }
+    skills: [Unity, OOP, Game design]

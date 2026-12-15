@@ -20,8 +20,8 @@
     "cert:new": "node scripts/new-certificate.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/geist": "^5.3.1",
     "@fontsource-variable/geist-mono": "^5.3.1",
+    "@fontsource-variable/instrument-sans": "^5.3.1",
     "@nuxt/content": "^3.17.0",
     "@nuxt/fonts": "^1.2.2",
     "@nuxt/icon": "^2.6.5",

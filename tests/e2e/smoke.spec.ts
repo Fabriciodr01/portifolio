@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 const BASE = '/portifolio/'
-const SECTIONS = ['hero', 'projects', 'experience', 'certificates', 'contact']
+const SECTIONS = ['hero', 'projects', 'experience', 'skills', 'certificates', 'contact']
 const locales = [
   { path: BASE, lang: 'en-US', h2: "Where I've worked" },
   { path: `${BASE}pt-br`, lang: 'pt-BR', h2: 'Onde trabalhei' },
@@ -205,4 +205,51 @@ test('a quick double theme click switches twice without console errors', async (
   await page.waitForTimeout(900)
   expect(await html.evaluate((el) => el.classList.contains('dark'))).toBe(startsDark)
   expect(errors).toEqual([])
+})
+
+test('experience timeline fills as the page scrolls', async ({ page }) => {
+  await page.goto(BASE)
+  await page.waitForLoadState('networkidle')
+  const fill = page.locator('#experience .fill')
+  const height = () => fill.evaluate((el) => el.getBoundingClientRect().height)
+  await page.evaluate(() => window.scrollTo(0, document.getElementById('experience')!.offsetTop - 600))
+  await page.waitForTimeout(150)
+  const before = await height()
+  await page.evaluate(() => window.scrollBy(0, 600))
+  await expect.poll(height).toBeGreaterThan(before)
+  await expect(page.locator('#experience .row.on').first()).toBeVisible()
+})
+
+test('a skill lights up its connections and opens a transmission', async ({ page }, info) => {
+  await page.goto(BASE)
+  await page.locator('#skills').scrollIntoViewIfNeeded()
+  const live = page.locator('#skills [aria-live="polite"]')
+  if (info.project.name === 'mobile') {
+    await page.locator('#skills .pill', { hasText: /^\s*Vue\s*$/ }).tap()
+    await expect(page.locator('#skills .pill.hot')).toHaveCount(1)
+    await expect(page.locator('#skills .pill.nb').first()).toBeVisible()
+  } else {
+    await expect(page.locator('#skills .graph.ready')).toBeVisible()
+    await page.locator('#skills .node', { hasText: /^\s*Vue\s*$/ }).hover()
+    await expect(page.locator('#skills .node.hot')).toHaveCount(1)
+    expect(await page.locator('#skills .node.nb').count()).toBeGreaterThan(0)
+  }
+  await expect(live).toContainText(/Vue · used in .*Often paired with/)
+})
+
+test('the certificate view switch is remembered', async ({ page }) => {
+  await page.goto(BASE)
+  const list = page.getByRole('button', { name: 'List', exact: true })
+  await expect(page.getByRole('button', { name: 'Cards', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  await list.click()
+  await expect(list).toHaveAttribute('aria-pressed', 'true')
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'List', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  await expect(page.locator('#certificates .list')).toBeAttached()
 })

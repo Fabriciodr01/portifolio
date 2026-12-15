@@ -1,16 +1,23 @@
 <script setup lang="ts">
 const { data: profile } = await useProfile()
 const { data } = await useAsyncData('page-content', async () => {
-  const [experience, projects, education, certificates] = await Promise.all([
+  const [experience, projects, education, certificates, skills] = await Promise.all([
     queryCollection('experience').first(),
     queryCollection('projects').first(),
     queryCollection('education').first(),
     queryCollection('certificates').all(),
+    queryCollection('skills').first(),
   ])
-  return { experience, projects, education, certificates }
+  return { experience, projects, education, certificates, skills }
 })
 
-if (!profile.value || !data.value?.experience || !data.value.projects || !data.value.education) {
+if (
+  !profile.value ||
+  !data.value?.experience ||
+  !data.value.projects ||
+  !data.value.education ||
+  !data.value.skills
+) {
   throw createError({ statusCode: 500, statusMessage: 'Content missing', fatal: true })
 }
 
@@ -42,6 +49,12 @@ function useSchemaPerson() {
     <SectionHero :profile="profile" />
     <SectionProjects :projects="data.projects!" />
     <SectionExperience :experience="data.experience!" />
+    <SectionSkills
+      :experience="data.experience!"
+      :projects="data.projects!"
+      :certificates="data.certificates"
+      :skills="data.skills!"
+    />
     <SectionCertificates
       :certificates="data.certificates"
       :education="data.education!"

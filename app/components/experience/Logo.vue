@@ -6,15 +6,15 @@ defineProps<{ company: ExperienceCollectionItem['companies'][number] }>()
 
 <template>
   <div
-    class="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-[14px] border border-border sm:size-14"
+    class="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-[14px] border border-border"
     :style="{ background: company.logoBg ?? 'var(--chip)' }"
   >
     <NuxtImg
       v-if="company.logo"
       :src="asset(company.logo)"
       :alt="`${company.company} logo`"
-      width="56"
-      height="56"
+      width="48"
+      height="48"
       loading="lazy"
       class="size-[78%] object-contain"
     />

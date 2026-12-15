@@ -24,215 +24,214 @@ function duration(start: string, end?: string) {
 function range(r: Role) {
   return `${l.month(r.start)} – ${r.end ? l.month(r.end) : t('experience.present')}`
 }
-function companySpan(c: Company) {
-  const start = c.roles.map((r) => r.start).sort()[0]!
-  const ends = c.roles.map((r) => r.end)
-  const end = ends.includes(undefined) ? undefined : (ends as string[]).sort().at(-1)
-  return duration(start, end)
-}
 
-const companies = computed(() => props.experience.companies)
+/** One timeline row per role, newest first (companies and their roles are stored newest first). */
+const rows = computed(() =>
+  props.experience.companies.flatMap((c) => c.roles.map((role) => ({ company: c, role }))),
+)
 
-/** Orange dot: the ongoing role, or the newest one when none is ongoing. */
-const current = computed<[number, number]>(() => {
-  for (const [ci, c] of companies.value.entries()) {
-    const ri = c.roles.findIndex((r) => !r.end)
-    if (ri >= 0) return [ci, ri]
-  }
-  return [0, 0]
-})
-// The line starts at the first dot (measured, since the first company may open with a header).
+// The line sits under the end of the title ("…worked"): its x is the title's text width (min 300px).
+const titleText = ref<HTMLElement>()
 const timeline = ref<HTMLElement>()
-const lineTop = ref(38)
-function measure() {
-  const root = timeline.value
-  const dot = root?.querySelector<HTMLElement>('.dot')
-  if (root && dot) {
-    lineTop.value = dot.getBoundingClientRect().top - root.getBoundingClientRect().top + dot.offsetHeight / 2
-  }
-  updateFade()
+const lx = ref(400)
+function measureTitle() {
+  if (titleText.value) lx.value = Math.max(300, Math.round(titleText.value.getBoundingClientRect().width))
 }
-// Fade the bottom edge while there is more to scroll.
-const scroller = ref<HTMLElement>()
-const moreBelow = ref(false)
-function updateFade() {
-  const s = scroller.value
-  if (s) moreBelow.value = s.scrollTop + s.clientHeight < s.scrollHeight - 4
-}
-// Pinned scroll: the section sticks below the header while the page's own scroll moves the
-// history inside the card; once the history ends, the section lets go. The track is made taller
-// by the hidden history (mapped 1:1) plus a hold zone at each end: a stretch of page scroll where
-// the section stays pinned and nothing moves, so one flick at the top or bottom of the history
-// does not throw the section off-centre. Nothing captures the wheel.
-const track = ref<HTMLElement>()
-const pin = ref<HTMLElement>()
-const trackH = ref<number>()
-let hidden = 0
-let hold = 0
-function sync() {
-  const s = scroller.value
-  if (!s || !track.value || !pin.value) return
-  const stickTop = parseFloat(getComputedStyle(pin.value).top) || 0
-  const pinned = stickTop - track.value.getBoundingClientRect().top
-  s.scrollTop = Math.min(hidden, Math.max(0, pinned - hold))
-  updateFade()
-}
-function layout() {
-  measure()
-  const s = scroller.value
-  if (!s || !pin.value) return
-  hidden = s.scrollHeight - s.clientHeight
-  hold = hidden > 0 ? Math.min(200, window.innerHeight * 0.2) : 0
-  trackH.value = hidden > 0 ? pin.value.offsetHeight + hidden + 2 * hold : undefined
-  sync()
-}
-// Pinning (and the clipping it needs) starts only once JS runs; until then the whole history
-// shows in the normal flow, so nothing is cut off before hydration or without JS.
+
+// The orange fill follows the reading mark (55% down the viewport); each role lights up as it passes it.
+const rowEls = ref<HTMLElement[]>([])
+const fill = ref(0)
+const lit = ref<boolean[]>([])
 const ready = ref(false)
-const ro = import.meta.client ? new ResizeObserver(() => layout()) : undefined
-onMounted(async () => {
+let reduced = false
+let frame = 0
+function update() {
+  frame = 0
+  const tl = timeline.value
+  if (!tl) return
+  const box = tl.getBoundingClientRect()
+  const h = Math.max(0, box.height - 16)
+  if (reduced) {
+    fill.value = h
+    lit.value = rowEls.value.map(() => true)
+    return
+  }
+  const mark = window.innerHeight * 0.55
+  fill.value = Math.max(0, Math.min(1, (mark - box.top - 8) / (h || 1))) * h
+  lit.value = rowEls.value.map((el) => el.getBoundingClientRect().top + 10 < mark)
+}
+function schedule() {
+  if (!frame) frame = requestAnimationFrame(update)
+}
+
+const ro = import.meta.client
+  ? new ResizeObserver(() => {
+      measureTitle()
+      schedule()
+    })
+  : undefined
+onMounted(() => {
+  reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   ready.value = true
-  window.addEventListener('scroll', sync, { passive: true })
-  await nextTick()
-  layout()
-  // The track grew after the browser jumped to a #hash in the static page: jump again.
-  const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)))
-  if (target && target.id !== 'experience') target.scrollIntoView({ behavior: 'instant' })
-  ro?.observe(timeline.value!)
-  ro?.observe(pin.value!)
+  measureTitle()
+  update()
+  document.fonts?.ready.then(() => {
+    measureTitle()
+    schedule()
+  })
+  window.addEventListener('scroll', schedule, { passive: true })
+  window.addEventListener('resize', schedule)
+  if (titleText.value) ro?.observe(titleText.value)
+  if (timeline.value) ro?.observe(timeline.value)
 })
 onBeforeUnmount(() => {
   ro?.disconnect()
-  window.removeEventListener('scroll', sync)
+  cancelAnimationFrame(frame)
+  window.removeEventListener('scroll', schedule)
+  window.removeEventListener('resize', schedule)
 })
 
-const isCurrent = (ci: number, ri: number) => current.value[0] === ci && current.value[1] === ri
+/** Before hydration (or without JS) every row is fully shown. */
+const isOn = (i: number) => !ready.value || lit.value[i] === true
 </script>
 
 <template>
-  <section id="experience" aria-labelledby="experience-title" class="container-page pb-32 sm:pb-40 lg:pb-48">
-    <!-- Title + card fit the screen below the header (shared --section-gap above and below);
-         the timeline scrolls inside so its content keeps its size. -->
-    <div ref="track" :style="{ height: trackH ? `${trackH}px` : undefined }">
-      <div ref="pin" class="pin flex flex-col" :class="{ 'is-ready': ready }">
-        <UiSectionTitle :title="t('sections.experience')" heading-id="experience-title" />
-
-        <div v-reveal class="card relative flex min-h-0 flex-col overflow-hidden">
-          <div ref="scroller" class="min-h-0 overflow-hidden px-5 py-2 sm:px-8">
-            <!-- One continuous timeline for every company; only the text blocks are divided. -->
-            <div ref="timeline" class="relative">
-              <span
-                class="timeline-line absolute bottom-0 left-[7px] w-0.5"
-                :style="{ top: `${lineTop}px` }"
-                aria-hidden="true"
-              />
-              <article v-for="(c, ci) in companies" :key="c.company" class="relative pl-8 sm:pl-10">
-                <div class="py-6 sm:py-7" :class="ci > 0 ? 'border-t border-border' : ''">
-                  <!-- One role: the role is the heading (LinkedIn's single-position layout). -->
-                  <template v-if="c.roles.length === 1">
-                    <div class="relative flex gap-4 sm:gap-5">
-                      <span
-                        class="dot absolute top-[6px] -left-8 sm:-left-10"
-                        :class="{ 'is-current': isCurrent(ci, 0) }"
-                        aria-hidden="true"
-                      />
-                      <ExperienceLogo :company="c" />
-                      <div class="min-w-0">
-                        <h3 class="text-xl leading-snug font-semibold tracking-[-0.02em] sm:text-[22px]">
-                          {{ l.t(c.roles[0]!.title) }}
-                        </h3>
-                        <p class="mt-0.5 text-[15px] text-muted">{{ c.company }}</p>
-                        <p class="mt-0.5 font-mono text-[13px] text-muted">
-                          {{ range(c.roles[0]!) }} · {{ duration(c.roles[0]!.start, c.roles[0]!.end) }} ·
-                          {{ l.t(c.location) }}
-                        </p>
-                      </div>
-                    </div>
-                    <div class="mt-4 sm:pl-[76px]">
-                      <ExperienceRoleBody :role="c.roles[0]!" />
-                    </div>
-                  </template>
-
-                  <!-- Several roles: company heading, then each role on the same line. -->
-                  <template v-else>
-                    <div class="flex gap-4 sm:gap-5">
-                      <ExperienceLogo :company="c" />
-                      <div class="min-w-0">
-                        <h3 class="text-xl leading-snug font-semibold tracking-[-0.02em] sm:text-[22px]">
-                          {{ c.company }}
-                        </h3>
-                        <p class="mt-0.5 text-[15px] text-muted">
-                          {{ companySpan(c) }} · {{ l.t(c.location) }}
-                        </p>
-                      </div>
-                    </div>
-                    <ol class="mt-5">
-                      <li v-for="(r, ri) in c.roles" :key="ri" class="relative pb-7 last:pb-0 sm:pl-[76px]">
-                        <span
-                          class="dot absolute top-[5px] -left-8 sm:-left-10"
-                          :class="{ 'is-current': isCurrent(ci, ri) }"
-                          aria-hidden="true"
-                        />
-                        <h4 class="text-lg leading-snug font-semibold">{{ l.t(r.title) }}</h4>
-                        <p class="mt-1 font-mono text-[13px] text-muted">
-                          {{ range(r) }} · {{ duration(r.start, r.end) }}
-                        </p>
-                        <div class="mt-3.5">
-                          <ExperienceRoleBody :role="r" />
-                        </div>
-                      </li>
-                    </ol>
-                  </template>
-                </div>
-              </article>
-            </div>
-          </div>
-          <span class="scroll-fade" :class="{ 'is-visible': moreBelow }" aria-hidden="true" />
-        </div>
-      </div>
+  <section id="experience" aria-labelledby="experience-title" class="container-page mb-[15vh]">
+    <div class="mb-8 sm:mb-10">
+      <h2 id="experience-title" class="section-title">
+        <span ref="titleText">{{ t('sections.experience') }}</span>
+      </h2>
     </div>
+
+    <ol ref="timeline" class="timeline relative" :style="{ '--lx': `${lx}px` }">
+      <span class="track" aria-hidden="true" />
+      <span class="fill" :style="{ height: `${fill}px` }" aria-hidden="true" />
+      <li
+        v-for="({ company, role }, i) in rows"
+        :key="`${company.company}-${role.start}`"
+        ref="rowEls"
+        class="row"
+        :class="{ on: isOn(i) }"
+      >
+        <span class="dot" aria-hidden="true" />
+        <div class="meta">
+          <ExperienceLogo :company="company" />
+          <div class="min-w-0">
+            <p class="text-[15px] text-muted">{{ company.company }} · {{ l.t(company.location) }}</p>
+            <h3 class="mt-0.5 mb-1 text-[22px] leading-tight font-semibold tracking-[-0.02em]">
+              {{ l.t(role.title) }}
+            </h3>
+            <p class="font-mono text-[13px] text-muted">
+              {{ range(role) }} · {{ duration(role.start, role.end) }}
+            </p>
+          </div>
+        </div>
+        <div class="desc">
+          <ExperienceRoleBody :role="role" />
+        </div>
+      </li>
+    </ol>
   </section>
 </template>
 
 <style scoped>
-/* Pin only where title + card can fit the screen; on very short windows everything just flows. */
-@media (min-height: 540px) {
-  .pin.is-ready {
-    position: sticky;
-    top: calc(var(--header-h) + var(--section-gap));
-    max-height: max(26rem, var(--section-fit));
-  }
-}
-.scroll-fade {
-  pointer-events: none;
+.track,
+.fill {
   position: absolute;
-  inset: auto 12px 0 0;
-  height: 72px;
-  background: linear-gradient(to bottom, transparent, var(--surface));
-  opacity: 0;
-  transition: opacity 200ms;
+  left: 11px;
+  top: 6px;
+  width: 2px;
+  border-radius: 2px;
 }
-.scroll-fade.is-visible {
+.track {
+  bottom: 6px;
+  background: var(--border);
+}
+.fill {
+  background: var(--accent);
+  box-shadow: 0 0 12px rgb(255 122 26 / 0.45);
+}
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  padding: 0 0 56px 44px;
+  opacity: 0.45;
+  transition: opacity 400ms;
+}
+.row:last-child {
+  padding-bottom: 0;
+}
+.row.on {
   opacity: 1;
 }
-@media (prefers-reduced-motion: reduce) {
-  .scroll-fade {
-    transition: none;
+.dot {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--border);
+  transition:
+    border-color 300ms,
+    transform 300ms;
+}
+.dot::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border);
+  transition: background 300ms;
+}
+.row.on .dot {
+  border-color: var(--accent);
+  transform: scale(1.08);
+}
+.row.on .dot::after {
+  background: var(--accent);
+}
+.meta {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+@media (min-width: 900px) {
+  .track,
+  .fill {
+    left: var(--lx);
+    margin-left: -1px;
+  }
+  .row {
+    grid-template-columns: calc(var(--lx) - 44px) minmax(0, 640px);
+    column-gap: 88px;
+    padding-left: 0;
+  }
+  .dot {
+    left: var(--lx);
+    margin-left: -12px;
+  }
+  .meta {
+    grid-column: 1;
+    grid-row: 1;
+    flex-direction: row-reverse;
+    text-align: right;
+  }
+  .desc {
+    grid-column: 2;
+    grid-row: 1;
   }
 }
-.timeline-line {
-  background: linear-gradient(to bottom, var(--border) 85%, transparent);
-}
-.dot {
-  width: 16px;
-  height: 16px;
-  border-radius: 9999px;
-  border: 3px solid var(--surface);
-  background: var(--text-soft);
-  box-shadow: 0 0 0 1px var(--text-soft);
-}
-.dot.is-current {
-  background: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent);
+@media (prefers-reduced-motion: reduce) {
+  .row,
+  .dot,
+  .dot::after {
+    transition: none;
+  }
 }
 </style>

@@ -8,13 +8,13 @@
     "mainNav": "Main navigation",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "available": "Available for new roles",
     "photo": "Photo of {name}"
   },
   "nav": {
     "hero": "Home",
     "projects": "Projects",
     "experience": "Experience",
+    "skills": "Skills",
     "certificates": "Certificates",
     "contact": "Contact"
   },
@@ -37,6 +37,7 @@
   "sections": {
     "projects": "Projects",
     "experience": "Where I've worked",
+    "skills": "What I work with",
     "certificates": "Certificates & education",
     "contact": "Have a product in mind?"
   },
@@ -63,12 +64,24 @@
     "years": "{n} yr | {n} yrs",
     "months": "{n} mo | {n} mos"
   },
+  "skills": {
+    "intro": "Skills sit close to the ones I've used them with. Hover or tap one to see its connections.",
+    "all": "All",
+    "filter": "Filter skills",
+    "idle": "Hover or tap a skill to open a transmission",
+    "usedIn": "used in {list}.",
+    "pairedWith": "Often paired with {list}.",
+    "node": "{name}, used in {n}",
+    "byGroup": "Skills by group"
+  },
   "certificates": {
     "degree": "Degree",
-    "verify": "Verify",
     "credential": "Credential ID",
-    "showAll": "Show all ({n})",
-    "showLess": "Show less"
+    "view": "Certificate view",
+    "list": "List",
+    "cards": "Cards",
+    "verified": "Verified",
+    "scrollRegion": "Certificates and education"
   },
   "contact": {
     "lead": "I'm open to full-stack, front-end and mobile roles. Email is the fastest way to reach me.",
